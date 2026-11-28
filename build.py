@@ -149,7 +149,7 @@ FAQS = [
     ("Do you work with architects and developers?", "Yes. I usually collaborate with architecture studios, developers and interior designers: they bring the project and I turn it into images."),
 ]
 
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1F3F7'/%3E%3Crect x='14' y='44' width='9' height='9' fill='%231E33FF'/%3E%3C/svg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1F3F7'/%3E%3Crect x='14' y='44' width='9' height='9' fill='%23F03C0E'/%3E%3C/svg%3E"
 
 
 # ---------------------------------------------------------------- shared
