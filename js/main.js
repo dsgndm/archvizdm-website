@@ -791,3 +791,20 @@ var DM_ES = document.documentElement.lang === "es";
     });
   });
 })();
+
+/* ===== Stacked project names always on one line: shrink long names to fit ===== */
+(function () {
+  "use strict";
+  var ts = [].slice.call(document.querySelectorAll(".stk-t"));
+  if (!ts.length) return;
+  function fit() {
+    ts.forEach(function (el) {
+      el.style.fontSize = "";
+      var room = el.parentNode.clientWidth, w = el.scrollWidth;
+      if (w > room) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / w * .98) + "px";
+    });
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 120); });
+})();
