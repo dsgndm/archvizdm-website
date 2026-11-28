@@ -886,7 +886,7 @@ def project_page(p):
     if n_int: delivered.append(f"{n_int} " + t("interior still" if n_int == 1 else "interior stills"))
     if p.get("video") is not None: delivered.append(t("1 video, Full HD"))
     meta = ([(t("Type"), t(p["type"]))] if SHOW_TYPE else []) + [
-            (t("Scope"), " · ".join(t(x) for x in scope)), (t("Software"), p["software"]), (t("Client"), p["client"])]
+            (t("Scope"), " · ".join(t(x) for x in scope)), (t("Software"), p["software"]), (t("Client"), t(p["client"]))]
     dl = "".join(f'<div><dt class="mono">{k}</dt><dd>{e(v)}</dd></div>' for k, v in meta)
 
     text = "".join(f"<p>{e(x)}</p>" for x in (p.get("brief"), p.get("approach")) if x) or f"<p>{e(p['summary'])}</p>"

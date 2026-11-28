@@ -196,6 +196,52 @@
       ]
     },
     {
+      "folder": "perez-galdos",
+      "tier": "major",
+      "type": "Residential",
+      "year": "",
+      "title": "Residencial Pérez Galdós",
+      "location": "Santander, Cantabria",
+      "client": "Private client",
+      "software": "3ds Max · D5 Render · Photoshop",
+      "card": {
+        "w": 2400,
+        "h": 1350,
+        "ratio": "16:9"
+      },
+      "passes": false,
+      "video": null,
+      "summary": "Two residential blocks and three detached houses in a privileged part of Santander, outside and inside.",
+      "description": "Residencial Pérez Galdós is a development of two residential blocks and three detached houses in Santander, shown from the street, the gardens and inside the homes.",
+      "brief": "A complete set of images to present Residencial Pérez Galdós, a development of two residential blocks and three detached houses in a privileged part of Santander, known for its sunset views: the classical façades and the glazed entrance, the gardens and terraces of the houses, the street, and the interiors of the homes.",
+      "approach": "Pale stone façades with classical proportions, wrought-iron balconies and a glazed entrance hall, in warm late-afternoon light. Outside, the views move from the blocks on the street to the gardens, porches and terraces of the three houses. Inside, a calm palette of light oak, marble and soft fabrics runs through the living room, kitchen, bedrooms and bathrooms, with people in the scenes so each room feels lived in.",
+      "exterior": [
+        "wide",
+        "tall",
+        "full",
+        "half",
+        "half",
+        "half",
+        "half",
+        "full"
+      ],
+      "interior": [
+        "full",
+        "half",
+        "half",
+        "half",
+        "half",
+        "full",
+        "tall",
+        "tall",
+        "tall"
+      ],
+      "spread": [
+        "exterior-01.jpg",
+        "interior-01.jpg"
+      ]
+    },
+    {
       "folder": "amura",
       "tier": "major",
       "title": "Amura",
