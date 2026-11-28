@@ -778,3 +778,16 @@ var DM_ES = document.documentElement.lang === "es";
     }, { threshold: [0, .6, 1] }).observe(it);
   });
 })();
+
+/* ===== Home services accordion: one open at a time ===== */
+(function () {
+  "use strict";
+  var rows = [].slice.call(document.querySelectorAll(".s1-row"));
+  rows.forEach(function (r) {
+    r.querySelector(".s1-h").addEventListener("click", function () {
+      var open = !r.classList.contains("open");
+      rows.forEach(function (o) { o.classList.remove("open"); o.querySelector(".s1-h").setAttribute("aria-expanded", "false"); });
+      if (open) { r.classList.add("open"); r.querySelector(".s1-h").setAttribute("aria-expanded", "true"); }
+    });
+  });
+})();

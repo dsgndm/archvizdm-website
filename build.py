@@ -447,18 +447,21 @@ def compare_block():
 
 
 def figures():
-    """Key figures: big numbers that count up when they appear, each with a short line of context."""
+    """Key figures told as one sentence; the numbers are highlighted and count up when they appear."""
     def val(v):
         if v.strip().startswith("["):
-            return ph(v)
-        num_part = "".join(ch for ch in v if ch.isdigit())
-        rest = v.replace(num_part, "", 1) if num_part else v
-        return f'<span class="cnt" data-to="{num_part}" data-pad="{len(num_part)}">{num_part}</span>{e(rest)}' if num_part else e(v)
-    figs = "".join(f'<div class="nf"><strong>{val(x["value"])}</strong><span class="mono">{e(x["label"])}</span>{f"<p>{e(x[chr(110)+chr(111)+chr(116)+chr(101)])}</p>" if x.get("note") else ""}</div>' for x in SITE["stats"][:4])
-    return f"""<section class="numbers">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="mono label">({t("In figures")})</span><h2 class="display">{t("The studio in figures")}</h2></div></div>
-    <div class="nfs rv">{figs}</div>
+            return f'<span class="ph">{e(v)}</span>'
+        d = "".join(ch for ch in v if ch.isdigit())
+        rest = v.replace(d, "", 1) if d else v
+        return f'<span class="cnt" data-to="{d}" data-pad="{len(d)}">{d}</span>{e(rest)}' if d else e(v)
+    v = [f"<b>{val(x['value'])}</b>" for x in SITE["stats"][:4]]
+    if LANG == "es":
+        line = f"{v[0]} años visualizando arquitectura, {v[1]} proyectos entregados, {v[2]} rondas de revisión en cada precio y {v[3]} clientes que vuelven a contar conmigo."
+    else:
+        line = f"{v[0]} years visualizing architecture, {v[1]} projects delivered, {v[2]} rounds of revisions in every price — and {v[3]} clients who keep coming back."
+    return f"""<section class="numbers f3">
+  <div class="wrap"><span class="mono label">({t("In figures")})</span>
+    <p class="f3-p rv">{line}</p>
   </div>
 </section>"""
 
@@ -480,26 +483,30 @@ def service_pic(n, sv):
     return pr, pic
 
 
+SERVICE_PICS = [("infantes-15", "exterior-01.jpg"), ("penaherbosa-27", "interior-01.jpg"), ("amura", "hero.jpg"), ("abra-de-la-marina", "exterior-07.jpg")]
+
+
 def services_strip():
-    """Home: services as a typographic list; the image beside it changes to match the service you point at."""
-    rows, pics = [], []
+    """Home: services as an accordion. One open at a time: description, an image from the work and a link."""
+    rows = []
     for n, sv in enumerate(SVCS[:4]):
-        pr, pic = service_pic(n, sv)
-        pics.append(f'<img class="sl-img{" on" if n == 0 else ""}" data-i="{n}" src="{img(pr, pic)}"{rs(pr, pic, "(max-width:900px) 100vw, 40vw")} alt="" width="1200" height="1500" loading="lazy">')
-        rows.append(f"""      <a class="sl-row{' on' if n == 0 else ''}" data-i="{n}" href="{pg('services/' + sv['slug'] + '.html')}">
-        <span class="sl-t">{e(sv['short'])}</span>
-        <span class="sl-d"><span>{e(sv['lead'])}</span></span>
-        <img class="sl-mimg" src="{img(pr, pic)}"{rs(pr, pic, "40vw")} alt="" width="1200" height="1500" loading="lazy">
-      </a>""")
-    return f"""<section class="svc-list">
+        f, pic = SERVICE_PICS[n] if n < len(SERVICE_PICS) else ("", "")
+        pr = next((x for x in DATA if x["folder"] == f), None)
+        if not pr or not (ROOT / "assets" / "projects" / f / pic).exists():
+            pr, pic = service_pic(n, sv)
+        op = n == 0
+        rows.append(f"""      <div class="s1-row{' open' if op else ''}">
+        <button class="s1-h" type="button" aria-expanded="{'true' if op else 'false'}" aria-controls="s1-{n}"><span class="s1-t">{e(sv['short'])}</span><span class="s1-x" aria-hidden="true"></span></button>
+        <div class="s1-b" id="s1-{n}"><div class="s1-bi">
+          <div class="s1-txt"><p>{e(sv['lead'])}</p><a class="ulink" href="{pg('services/' + sv['slug'] + '.html')}">{t("Learn more")} →</a></div>
+          <img class="s1-img" src="{img(pr, pic)}"{rs(pr, pic, "(max-width:700px) 100vw, 45vw")} alt="" width="1800" height="1012" loading="lazy">
+        </div></div>
+      </div>""")
+    return f"""<section class="svc-list s1">
   <div class="wrap">
     <div class="sl-top rv"><span class="mono label">({t("Services")})</span><a class="mono ulink" href="{pg('services.html')}">{t("All services →")}</a></div>
-    <div class="sl-grid rv">
-      <div class="sl-rows">
+    <div class="s1-list rv">
 {chr(10).join(rows)}
-      </div>
-      <div class="sl-side" aria-hidden="true"><div class="sl-pic">{''.join(pics)}</div>
-        <div class="sl-caps">{''.join(f'<p class="sl-cap{" on" if n == 0 else ""}">{e(sv["lead"])}</p>' for n, sv in enumerate(SVCS[:4]))}</div></div>
     </div>
   </div>
 </section>"""
@@ -515,14 +522,17 @@ def pricing_hook():
 </section>"""
 
 
-def work_stack(n_max=5):
+HOME_STACK_SKIP = {"amura"}  # hidden from the home for now (image being reworked)
+
+
+def work_stack(n_max=4):
     """Home: the featured projects as full screens that stack over each other while scrolling (js/main.js, .stk).
     The first screen is the opening of the site; a hint invites to scroll."""
     def pics(p):
         c = ["hero.jpg", "exterior-01.jpg", "interior-01.jpg", "exterior-02.jpg", "interior-02.jpg"]
         return [x for x in c if (ROOT / "assets" / "projects" / p["folder"] / x).exists()][:4]
     items = []
-    for n, p in enumerate(MAJOR[:n_max]):
+    for n, p in enumerate([x for x in MAJOR if x["folder"] not in HOME_STACK_SKIP][:n_max]):
         ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
                       f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
                       f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
