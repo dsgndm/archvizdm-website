@@ -1,4 +1,4 @@
-# dsgn·dm archviz — web (home + proyectos)
+# archviz·dm — web (home + proyectos)
 
 Sitio estático (HTML/CSS/JS, sin framework). Abre `index.html` o sirve la carpeta (Vercel, Netlify…).
 

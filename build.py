@@ -83,7 +83,7 @@ def ab(base):
     return base + ("../" if LANG == "es" else "")
 
 # ----- Brand & contact settings (edit here) -----
-SITE_NAME = "dsgn·dm archviz"
+SITE_NAME = "archviz·dm"
 MAIN_SITE = "https://dsgndm.vercel.app"
 BEHANCE = "https://www.behance.net/dsgndm"
 EMAIL = "dsgndm@proton.me"
@@ -101,8 +101,8 @@ ANALYTICS_ID = ""
 # Micro-animations on/off (False = static site, no motion at all)
 ANIMATIONS = True
 # Logo: assets/brand/logo.svg (stacked wordmark). {root} is replaced with the path to the site root.
-LOGO = ('<img class="logo-img logo-l" src="{root}assets/brand/logo.svg" alt="dsgn·dm archviz" width="120" height="32">'
-        '<img class="logo-img logo-d" src="{root}assets/brand/logo-dark.svg" alt="dsgn·dm archviz" width="120" height="32">'
+LOGO = ('<img class="logo-img logo-l" src="{root}assets/brand/logo.svg" alt="archviz·dm" width="120" height="32">'
+        '<img class="logo-img logo-d" src="{root}assets/brand/logo-dark.svg" alt="archviz·dm" width="120" height="32">'
         '<img class="logo-img logo-w" src="{root}assets/brand/logo-white.svg" alt="" width="120" height="32">')
 logo = lambda base="": LOGO.replace("{root}", ab(base))
 # Studio portrait: transparent line drawing (PNG/WebP). Turned into particles on the page.
@@ -499,7 +499,7 @@ def services_strip():
         <button class="s1-h" type="button" aria-expanded="{'true' if op else 'false'}" aria-controls="s1-{n}"><span class="s1-t">{e(sv['short'])}</span><span class="s1-x" aria-hidden="true"></span></button>
         <div class="s1-b" id="s1-{n}"><div class="s1-bi">
           <div class="s1-txt"><p>{e(sv['lead'])}</p><a class="ulink" href="{pg('services/' + sv['slug'] + '.html')}">{t("Learn more")} →</a></div>
-          <img class="s1-img" src="{img(pr, pic)}"{rs(pr, pic, "(max-width:700px) 100vw, 45vw")} alt="" width="1800" height="1012" loading="lazy">
+          <ul class="s1-inc">{"".join(f"<li>{e(x)}</li>" for x in sv["includes"][:4])}</ul>
         </div></div>
       </div>""")
     return f"""<section class="svc-list s1">
@@ -522,7 +522,7 @@ def pricing_hook():
 </section>"""
 
 
-HOME_STACK_SKIP = {"amura"}  # hidden from the home for now (image being reworked)
+HOME_STACK = ["abra-de-la-marina", "perez-galdos", "acacio", "quinta-atlantica"]  # projects on the home, in this order
 
 
 def work_stack(n_max=4):
@@ -532,7 +532,8 @@ def work_stack(n_max=4):
         c = ["hero.jpg", "exterior-01.jpg", "interior-01.jpg", "exterior-02.jpg", "interior-02.jpg"]
         return [x for x in c if (ROOT / "assets" / "projects" / p["folder"] / x).exists()][:4]
     items = []
-    for n, p in enumerate([x for x in MAJOR if x["folder"] not in HOME_STACK_SKIP][:n_max]):
+    stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
+    for n, p in enumerate(stack[:n_max]):
         ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
                       f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
                       f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
@@ -543,7 +544,7 @@ def work_stack(n_max=4):
     </a>''')
     gap = '\n    <div class="stk-gap" aria-hidden="true"></div>\n'
     return f'''<section class="stk-sec" id="top">
-  <h1 class="sr-only">{t("dsgn·dm archviz — Architectural visualization")}</h1>
+  <h1 class="sr-only">{t("archviz·dm — Architectural visualization")}</h1>
   <div class="stk" id="work">
 {gap.join(items)}{gap}  </div>
   <div class="wrap"><a class="all-link rv" href="{pg("projects.html")}"><span>{t("All projects")}</span><span class="mono">{num(len(DATA))}</span><span class="ar" aria-hidden="true">→</span></a></div>
@@ -553,7 +554,7 @@ def work_stack(n_max=4):
 def index_page():
     works = "\n".join(spread(p, n) for n, p in enumerate(MAJOR[:6]))
     svc_items = '<p class="tz-list mono">' + "".join(f'<a href="{pg("services/" + x["slug"] + ".html")}">{e(x["short"])}</a>' for x in SVCS[:4]) + "</p>"
-    return head(t("dsgn·dm archviz — Architectural visualization"),
+    return head(t("archviz·dm — Architectural visualization"),
                 t("Architectural visualization studio in Santander, Spain. Stills, animation and sales material for architects, developers and interior designers."),
                 path="index.html", ld=[org_ld()]) + header(cur="index.html") + f"""
 <main id="main">
@@ -602,7 +603,7 @@ def contact_full(base=""):
 
 
 def contact_page():
-    return head(t("Contact — dsgn·dm archviz"), t("Send plans, a location and a deadline. You will receive a closed proposal with a week-by-week schedule."),
+    return head(t("Contact — archviz·dm"), t("Send plans, a location and a deadline. You will receive a closed proposal with a week-by-week schedule."),
                 path="contact.html", ld=[crumbs([(t("Home"), "index.html"), (t("Contact"), "contact.html")])]) + header("", home="index.html", cur="contact.html") + f"""
 <main id="main" class="contact-page">
 {contact_full().replace('<h2 class="display rv">', '<h1 class="display rv">', 1).replace('</h2>', '</h1>', 1)}
@@ -620,7 +621,7 @@ def projects_page():
     filters = f'<div class="flts" role="group" aria-label="{t("Filter projects")}"><button class="flt on" type="button" data-f="all" aria-pressed="true">{t("All")}<sup>{len(DATA)}</sup></button>' + "".join(
         f'<button class="flt" type="button" data-f="{k}" aria-pressed="false">{lbl}<sup>{len(ps)}</sup></button>' for k, lbl, ps in scopes if ps) + '</div>'
     cards = "\n".join(pcard(p, heading="h2", alts=True) for p in DATA)
-    return head(t("Projects — dsgn·dm archviz"), t("All architectural visualization projects by dsgn·dm archviz: residential, interiors, exteriors, commercial and animation."), path="projects.html",
+    return head(t("Projects — archviz·dm"), t("All architectural visualization projects by archviz·dm: residential, interiors, exteriors, commercial and animation."), path="projects.html",
                 ld=[crumbs([(t("Home"), "index.html"), (t("Projects"), "projects.html")])]) + header("", home="index.html", cur="projects.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -747,7 +748,7 @@ def about_page():
           {"@context": "https://schema.org", "@type": "Person", "name": "Diego Moreno", "jobTitle": t("Architectural visualization artist"),
            "url": canon("about.html", LANG), "sameAs": [BEHANCE, MAIN_SITE], "worksFor": {"@type": "ProfessionalService", "name": SITE_NAME},
            "address": {"@type": "PostalAddress", "addressLocality": "Santander", "addressRegion": "Cantabria", "addressCountry": "ES"}}]
-    return head(t("About — dsgn·dm archviz"), t("Meet the studio behind dsgn·dm archviz: Diego Moreno, 16+ years of architectural visualization from Santander."),
+    return head(t("About — archviz·dm"), t("Meet the studio behind archviz·dm: Diego Moreno, 16+ years of architectural visualization from Santander."),
                 path="about.html", ld=ld) + header("", home="index.html", cur="about.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -764,7 +765,7 @@ def about_page():
     </figure>
     <div class="studio-copy rv">
       <div><p class="studio-lead">{t("Drawings become images that are <em>understood, felt</em> and approved.")}</p></div>
-      <p>{t("dsgn·dm archviz is the visualization studio of Diego Moreno, working independently from {link}Santander</a>. Over 16 years creating stills, animation and sales material for architects, developers and interior designers.").replace("{link}", '<a class="ulink" href="' + pg("services/3d-visualization-santander.html") + '">')}</p>
+      <p>{t("archviz·dm is the visualization studio of Diego Moreno, working independently from {link}Santander</a>. Over 16 years creating stills, animation and sales material for architects, developers and interior designers.").replace("{link}", '<a class="ulink" href="' + pg("services/3d-visualization-santander.html") + '">')}</p>
       <p>{t("Every project is handled by me personally, so the person you brief is the person who builds the images.")}</p>
       <dl class="spec mono">
         <dt>{t("Experience")}</dt><dd>16+ {t("years")}</dd>
@@ -905,7 +906,7 @@ def project_page(p):
     body += [passes_block(p, base), quote_block(p)]
 
     prv = DATA[(i - 1) % len(DATA)]
-    return head(t("{title} — {type} visualization | dsgn·dm archviz").format(title=p["title"], type=t(p["type"]).lower() if LANG == "es" else t(p["type"])), p.get("description") or p["summary"], base, path=f"projects/{p['slug']}.html", og=f"assets/projects/{p['folder']}/hero.jpg",
+    return head(t("{title} — {type} visualization | archviz·dm").format(title=p["title"], type=t(p["type"]).lower() if LANG == "es" else t(p["type"])), p.get("description") or p["summary"], base, path=f"projects/{p['slug']}.html", og=f"assets/projects/{p['folder']}/hero.jpg",
                 ld=[crumbs([(t("Home"), "index.html"), (t("Projects"), "projects.html"), (p["title"], f"projects/{p['slug']}.html")])]) + header(base, cur=f"projects/{p['slug']}.html") + f"""
 <main id="main">
 <section class="p-cover">
@@ -1001,7 +1002,7 @@ def process_page():
     P = SITE["pricing"]
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{t(q)}</summary><p>{t(a)}</p></details>' for n, (q, a) in enumerate(FAQS))
-    return head(t("Process — dsgn·dm archviz"), t("The phases of an architectural visualization project with dsgn·dm archviz, from the brief to the delivery of the final images."),
+    return head(t("Process — archviz·dm"), t("The phases of an architectural visualization project with archviz·dm, from the brief to the delivery of the final images."),
                 path="process.html", ld=[crumbs([(t("Home"), "index.html"), (t("Process"), "process.html")]), faq_ld()]) + header("", home="index.html", cur="process.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -1055,7 +1056,7 @@ def pricing_page():
     factors = "".join(f'<div class="factor"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in P["factors"])
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{t(q)}</summary><p>{t(a)}</p></details>' for n, (q, a) in enumerate(FAQS))
-    return head(t("Process & pricing — dsgn·dm archviz"), t("How an architectural visualization project works with dsgn·dm archviz, what is included, what affects the price and what to send to get a proposal."),
+    return head(t("Process & pricing — archviz·dm"), t("How an architectural visualization project works with archviz·dm, what is included, what affects the price and what to send to get a proposal."),
                 path="pricing.html", ld=[crumbs([(t("Home"), "index.html"), (t("Process & pricing"), "pricing.html")]), faq_ld()]) + header("", home="index.html", cur="process.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -1129,14 +1130,13 @@ def services_page():
     for n, sv in enumerate(SVCS[:4]):
         pr, pic = service_pic(n, sv)
         inc = "".join(f"<li>{e(x)}</li>" for x in sv["includes"][:4])
-        rows.append(f"""    <a class="svrow rv{' flip' if n % 2 else ''}" href="{pg('services/' + sv['slug'] + '.html')}">
-      <span class="frame"><img src="{img(pr, pic)}"{rs(pr, pic, '(max-width:900px) 100vw, 50vw')} alt="" width="1800" height="1200" loading="lazy"></span>
+        rows.append(f"""    <a class="svrow svtxt rv" href="{pg('services/' + sv['slug'] + '.html')}">
       <span class="sv-body"><span class="sv-top"><span class="sv-t">{e(sv['short'])}</span><span class="sv-lead">{e(sv['lead'])}</span></span>
         <span class="sv-bot"><ul class="mono">{inc}</ul><span class="mono sv-go">{t("Learn more")} <span class="ar">→</span></span></span></span>
     </a>""")
     local = SVCS[4] if len(SVCS) > 4 else None
     loc_line = f"""<section class="teaser"><div class="wrap tz rv"><span class="mono label">(Santander)</span><div class="tz-body"><p class="tz-lead">{e(local['lead'])}</p><a class="mono ulink" href="{pg('services/' + local['slug'] + '.html')}">{e(local['short'])} →</a></div></div></section>""" if local else ""
-    return head(t("Services — dsgn·dm archviz"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments, from Santander, Spain."),
+    return head(t("Services — archviz·dm"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments, from Santander, Spain."),
                 path="services.html", ld=[crumbs([(t("Home"), "index.html"), (t("Services"), "services.html")])]) + header("", home="index.html", cur="services.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -1167,7 +1167,7 @@ def service_page(sv):
           {"@context": "https://schema.org", "@type": "Service", "name": sv["title"], "description": sv["meta"], "areaServed": ["Cantabria", t("Spain")], "inLanguage": LANG,
            "provider": {"@type": "ProfessionalService", "name": SITE_NAME, "url": canon("index.html", LANG)}}]
     others = "".join(f'<a href="{posixpath.basename(pg("services/" + x["slug"] + ".html"))}">{e(x["short"])}</a>' for x in SVCS if x["slug"] != sv["slug"])
-    return head(f"{sv['title']} | dsgn·dm archviz", sv["meta"], base, path=path, ld=ld) + header(base, cur=path) + f"""
+    return head(f"{sv['title']} | archviz·dm", sv["meta"], base, path=path, ld=ld) + header(base, cur=path) + f"""
 <main id="main">
 <section class="p-top">
   <div class="wrap">

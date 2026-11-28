@@ -164,7 +164,7 @@
       "slug": "exterior-visualization",
       "short": "Exteriors",
       "title": "Exterior architectural visualization",
-      "meta": "Photorealistic exterior renders for architects and developers: facades, surroundings and photo-integration, by dsgn·dm archviz in Santander, Spain.",
+      "meta": "Photorealistic exterior renders for architects and developers: facades, surroundings and photo-integration, by archviz·dm in Santander, Spain.",
       "lead": "Images that place the building in its real context — light, vegetation, scale and street — before a single brick is laid.",
       "includes": [
         "Photorealistic stills for print and web",
@@ -200,7 +200,7 @@
       "slug": "interior-visualization",
       "short": "Interiors",
       "title": "Interior visualization",
-      "meta": "Interior renders that validate materials, furniture and light before construction. Architectural visualization by dsgn·dm archviz, Santander.",
+      "meta": "Interior renders that validate materials, furniture and light before construction. Architectural visualization by archviz·dm, Santander.",
       "lead": "Furnished, lit and styled spaces that let your client understand — and approve — an interior before anything is bought or built.",
       "includes": [
         "Furnished rooms with honest materials",
@@ -236,7 +236,7 @@
       "slug": "architectural-animation",
       "short": "Animation",
       "title": "Architectural animation",
-      "meta": "Full HD architectural walkthroughs and flythroughs with calm, deliberate camera work. dsgn·dm archviz, Santander, Spain.",
+      "meta": "Full HD architectural walkthroughs and flythroughs with calm, deliberate camera work. archviz·dm, Santander, Spain.",
       "lead": "Walkthroughs and flythroughs that show a building in motion, with calm camera work that follows the way people will actually move through it.",
       "includes": [
         "Full HD walkthroughs and flythroughs",
@@ -270,15 +270,15 @@
       "slug": "real-estate-sales-material",
       "short": "Sales material",
       "title": "Sales material for real estate",
-      "meta": "Colour floor plans, infographics and visual assets for real estate promotions. dsgn·dm archviz, Santander, Spain.",
-      "lead": "Colour floor plans, infographics and assets that turn a development into something easy to understand, present and sell.",
+      "meta": "Logos, brochures, colour floor plans, websites and landing pages for real estate developments. archviz·dm, Santander, Spain.",
+      "lead": "Everything a development needs to be presented and sold: the logo, brochures, plans and the website, all with the same look as the renders.",
       "includes": [
+        "Logo and visual identity for the development",
         "Colour floor plans and unit plans",
-        "Infographics with areas, orientation and amenities",
-        "Artwork for site hoardings and brochures",
-        "Assets for property portals and promotion websites",
-        "One consistent look across every piece",
-        "Print-ready and web files"
+        "Brochures, hoardings and printed sales material",
+        "Websites and landing pages for the development",
+        "Assets for property portals and social media",
+        "One consistent look across every piece"
       ],
       "usefulFor": [
         "Off-plan developments",
@@ -296,8 +296,8 @@
           "Yes. DWG or PDF plans are the usual starting point, and I redraw them into a clean, readable layout."
         ],
         [
-          "Do you design the brochure itself?",
-          "I produce the plans and visual assets and can lay out simple pieces. For larger brand pieces I deliver everything ready for your designer to place."
+          "Do you also design the brand and the website?",
+          "Yes. I design the logo and identity of the development, the printed pieces and the website or landing page, so everything shares the same look as the images."
         ]
       ]
     },

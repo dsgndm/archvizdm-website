@@ -46,7 +46,7 @@ var DM_ES = document.documentElement.lang === "es";
   watch(draws, { threshold: 0.3 });
 })();
 
-/* dsgn·dm archviz — behaviour (vanilla JS) */
+/* archviz·dm — behaviour (vanilla JS) */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
