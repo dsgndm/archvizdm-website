@@ -736,3 +736,45 @@ var DM_ES = document.documentElement.lang === "es";
     });
   });
 })();
+
+/* ===== Home: stacked project screens. The one underneath recedes while the next slides over it;
+   each screen cycles its images with the same wipe as the cards while it is in view. ===== */
+(function () {
+  "use strict";
+  var items = [].slice.call(document.querySelectorAll(".stk-item"));
+  if (!items.length) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hint = document.querySelector(".stk-hint"), raf = 0;
+  function frame() {
+    raf = 0;
+    var vh = innerHeight;
+    items.forEach(function (it, i) {
+      var nx = items[i + 1], inn = it.querySelector(".stk-in");
+      if (!nx || reduce) return;
+      var p = Math.min(1, Math.max(0, 1 - nx.getBoundingClientRect().top / vh));
+      inn.style.transform = p ? "scale(" + (1 - .08 * p) + ")" : "";
+      inn.style.filter = p ? "brightness(" + (1 - .55 * p) + ")" : "";
+    });
+    if (hint) hint.style.opacity = Math.max(0, .8 - scrollY / (vh * .25));
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
+  if (reduce) return;
+  items.forEach(function (it) {
+    var ims = [].slice.call(it.querySelectorAll(".stk-img")), k = 0, tm = null;
+    if (ims.length < 2) return;
+    function next() {
+      ims.forEach(function (x) { x.classList.remove("was", "intro"); });
+      ims[k].classList.remove("on"); ims[k].classList.add("was");
+      k = (k + 1) % ims.length;
+      ims[k].classList.add("on");
+      if (ims[k].loading === "lazy") ims[(k + 1) % ims.length].loading = "eager";
+    }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting && en.intersectionRatio > .6) { if (!tm) tm = setInterval(next, 4200); }
+        else { clearInterval(tm); tm = null; }
+      });
+    }, { threshold: [0, .6, 1] }).observe(it);
+  });
+})();

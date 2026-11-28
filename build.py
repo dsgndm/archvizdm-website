@@ -515,6 +515,31 @@ def pricing_hook():
 </section>"""
 
 
+def work_stack(n_max=5):
+    """Home: the featured projects as full screens that stack over each other while scrolling (js/main.js, .stk).
+    The first screen is the opening of the site; a hint invites to scroll."""
+    def pics(p):
+        c = ["hero.jpg", "exterior-01.jpg", "interior-01.jpg", "exterior-02.jpg", "interior-02.jpg"]
+        return [x for x in c if (ROOT / "assets" / "projects" / p["folder"] / x).exists()][:4]
+    items = []
+    for n, p in enumerate(MAJOR[:n_max]):
+        ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
+                      f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
+                      f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
+        hint = f'<span class="stk-hint" aria-hidden="true">{t("Scroll")}</span>' if n == 0 else ""
+        items.append(f'''    <a class="stk-item on-img{" stk-first" if n == 0 else ""}" href="{href(p)}" style="z-index:{n + 1}">
+      <span class="stk-in">{ims}</span><span class="hx-shade" aria-hidden="true"></span>
+      <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-m">{e(p["location"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
+    </a>''')
+    gap = '\n    <div class="stk-gap" aria-hidden="true"></div>\n'
+    return f'''<section class="stk-sec" id="top">
+  <h1 class="sr-only">{t("dsgn·dm archviz — Architectural visualization")}</h1>
+  <div class="stk" id="work">
+{gap.join(items)}{gap}  </div>
+  <div class="wrap"><a class="all-link rv" href="{pg("projects.html")}"><span>{t("All projects")}</span><span class="mono">{num(len(DATA))}</span><span class="ar" aria-hidden="true">→</span></a></div>
+</section>'''
+
+
 def index_page():
     works = "\n".join(spread(p, n) for n, p in enumerate(MAJOR[:6]))
     svc_items = '<p class="tz-list mono">' + "".join(f'<a href="{pg("services/" + x["slug"] + ".html")}">{e(x["short"])}</a>' for x in SVCS[:4]) + "</p>"
@@ -522,21 +547,8 @@ def index_page():
                 t("Architectural visualization studio in Santander, Spain. Stills, animation and sales material for architects, developers and interior designers."),
                 path="index.html", ld=[org_ld()]) + header(cur="index.html") + f"""
 <main id="main">
-{hero()}
+{work_stack()}
 
-{statement()}
-
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="mono label">({t("Work")})</span><h2 class="display">{t("Selected<br>work")}</h2></div></div>
-    <div class="fgrid fgrid-even">
-{works}
-    </div>
-    <a class="all-link rv" href="{pg("projects.html")}"><span>{t("All projects")}</span><span class="mono">{num(len(DATA))}</span><span class="ar" aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-{compare_block()}
 
 {figures()}
 
