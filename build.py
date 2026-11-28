@@ -15,7 +15,7 @@ SITE, SVCS = SITE_EN, SITE_EN["services"]
 LANG = "en"
 MISSING = set()
 SVC_ES_SLUG = {x["slug"]: x["slug_es"] for x in SITE_ES["services"]}
-ES_PAGES = {"projects.html": "proyectos.html", "pricing.html": "precios.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html"}
+ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html"}
 KINDS, DATA = CFG["kinds"], CFG["projects"]
 DATA_EN = DATA
 for _p in DATA:  # page URL = asset folder name, so both always match
@@ -253,14 +253,14 @@ def lang_links(cur):
 def NAV(base=""):
     """Main pages, same order in header, mobile menu and footer."""
     return [(t("Projects"), f"{base}{pg('projects.html')}"), (t("Services"), f"{base}{pg('services.html')}"), (t("About"), f"{base}{pg('about.html')}"),
-            (t("Process &amp; pricing"), f"{base}{pg('pricing.html')}"), (t("Contact"), f"{base}{pg('contact.html')}")]
+            (t("Process"), f"{base}{pg('process.html')}"), (t("Contact"), f"{base}{pg('contact.html')}")]
 
 
 def header(base="", home=None, cur=None):
     if home is None:
         home = f"{base}index.html" if base else ""
     links = NAV(base)
-    home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
+    home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"{' aria-current="page"' if cur == "index.html" else ""}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
     nav = home_i + "".join(f'<a href="{h}">{x}</a>' for x, h in links)
     desk, mob = lang_links(cur)
     return f"""<body id="page">
@@ -515,9 +515,9 @@ def services_strip():
 def pricing_hook():
     return f"""<section class="price-hook">
   <div class="wrap ph-row rv">
-    <div><span class="mono label">({t("Process &amp; pricing")})</span>
-      <p class="ph-lead">{t("A closed price and a week-by-week schedule, before we start.")}</p></div>
-    <a class="btn" href="{pg('pricing.html')}">{t("See how it works")} <span class="ar">→</span></a>
+    <div><span class="mono label">({t("Process")})</span>
+      <p class="ph-lead">{t("From the first plans to the final image, in seven clear steps.")}</p></div>
+    <a class="btn" href="{pg('process.html')}">{t("See the process")} <span class="ar">→</span></a>
   </div>
 </section>"""
 
@@ -982,6 +982,68 @@ def org_ld():
             "areaServed": ["Cantabria", t("Spain")], "sameAs": [BEHANCE, MAIN_SITE]}
 
 
+PHASES = [
+    ("Brief", "We start from your plans, elevations, materials and references. We agree how many images, which views and what each one has to tell, and you get a closed proposal with dates.", "Closed proposal and schedule"),
+    ("3D model", "I build the model in 3ds Max from the drawings: architecture, landscape and the surroundings that matter for each view.", "Model ready for cameras"),
+    ("Framing", "Before anything is rendered we fix the cameras with quick, untextured previews. This is where the composition of every image is decided.", "Approved framings"),
+    ("Materials & light", "Materials, vegetation, furniture and people go in, and the light is tuned in D5 Render: time of day, sky and atmosphere for each view.", "First full previews"),
+    ("Revisions", "You review numbered previews and comment on each image. Two revision rounds are included to adjust materials, light or details.", "Corrections applied"),
+    ("Render & post", "Final high-resolution render and retouching in Photoshop: colour, contrast and the small details that make an image feel real.", "Final images"),
+    ("Delivery", "Files ready for print, web and social media, in the sizes you need. If the project includes animation, it is produced from the same model.", "High-resolution files"),
+]
+
+
+def process_page():
+    phases = "\n".join(f"""      <li class="pz rv">
+        <span class="pz-n">{n + 1:02d}</span>
+        <div class="pz-b"><h3>{t(h)}</h3><p>{t(d)}</p><span class="pz-out"><i aria-hidden="true"></i>{t(o)}</span></div>
+      </li>""" for n, (h, d, o) in enumerate(PHASES))
+    P = SITE["pricing"]
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{t(q)}</summary><p>{t(a)}</p></details>' for n, (q, a) in enumerate(FAQS))
+    return head(t("Process — dsgn·dm archviz"), t("The phases of an architectural visualization project with dsgn·dm archviz, from the brief to the delivery of the final images."),
+                path="process.html", ld=[crumbs([(t("Home"), "index.html"), (t("Process"), "process.html")]), faq_ld()]) + header("", home="index.html", cur="process.html") + f"""
+<main id="main">
+<section class="p-top">
+  <div class="wrap">
+    <span class="mono label">({t("Process")})</span>
+    <h1 class="display">{t("From plans to image")}</h1>
+    <p class="lead rv">{t("Every project follows the same seven steps. You always know what comes next, what you will see and when you need to give your approval.")}</p>
+  </div>
+</section>
+
+<section class="pz-sec" style="padding-top:0">
+  <div class="wrap">
+    <ol class="pz-list"><span class="pz-line" aria-hidden="true"><i></i></span>
+{phases}
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap brief-grid">
+    <div class="rv"><span class="mono label">({t("Included")})</span></div>
+    <div class="brief-cols rv">
+      <div><p class="brief-lead" style="margin-bottom:28px">{t("Every project includes")}</p><ul class="mono">{li(P['included'])}</ul></div>
+      <div><span class="mono label">({t("What I need from you")})</span><ul class="mono">{li(P['needs'])}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="faq-aside rv"><span class="mono label">(FAQ)</span><h2 class="display">{t("Good<br>questions")}</h2></div>
+    <div class="faq-list rv">
+{faqs}
+    </div>
+  </div>
+</section>
+
+{contact_section()}
+</main>
+""" + footer("")
+
+
 def pricing_page():
     P = SITE["pricing"]
     steps = "\n".join(f'      <div class="step rv"><span class="mono n">{num(n + 1)}</span><h3>{t(h)}</h3><p>{t(d)}</p></div>' for n, (h, d) in enumerate(STEPS))
@@ -994,7 +1056,7 @@ def pricing_page():
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{t(q)}</summary><p>{t(a)}</p></details>' for n, (q, a) in enumerate(FAQS))
     return head(t("Process & pricing — dsgn·dm archviz"), t("How an architectural visualization project works with dsgn·dm archviz, what is included, what affects the price and what to send to get a proposal."),
-                path="pricing.html", ld=[crumbs([(t("Home"), "index.html"), (t("Process & pricing"), "pricing.html")]), faq_ld()]) + header("", home="index.html", cur="pricing.html") + f"""
+                path="pricing.html", ld=[crumbs([(t("Home"), "index.html"), (t("Process & pricing"), "pricing.html")]), faq_ld()]) + header("", home="index.html", cur="process.html") + f"""
 <main id="main">
 <section class="p-top">
   <div class="wrap">
@@ -1135,7 +1197,7 @@ def service_page(sv):
 <section class="cta-mini">
   <div class="wrap cta-row rv">
     <p class="display">{t("What would it cost?")}</p>
-    <a class="btn" href="{base}{pg("pricing.html")}">{t("Process &amp; pricing")} <span class="ar">→</span></a>
+    <a class="btn" href="{base}{pg("process.html")}">{t("Process")} <span class="ar">→</span></a>
   </div>
 </section>
 <section id="faq">
@@ -1157,7 +1219,7 @@ def seo_files():
         print("  ! SITE_URL is empty: canonical URLs, hreflang, social previews, structured data and sitemap.xml are skipped. Set it in build.py.")
         return
     set_lang("en")
-    logical = ["index.html", "projects.html", "services.html", "about.html", "pricing.html", "contact.html"] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
+    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
     ent = []
     for pth in logical:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{canon(pth, l)}"/>' for l in ("en", "es"))
@@ -1173,7 +1235,7 @@ def main():
         (ROOT / "print").mkdir(exist_ok=True)
         for d in ("projects", "services") if lang == "en" else ("proyectos", "servicios"):
             (out / d).mkdir(parents=True, exist_ok=True)
-        files = {loc("index.html", lang): index_page(), loc("projects.html", lang): projects_page(), loc("pricing.html", lang): pricing_page(),
+        files = {loc("index.html", lang): index_page(), loc("projects.html", lang): projects_page(), loc("process.html", lang): process_page(),
                  loc("about.html", lang): about_page(), loc("services.html", lang): services_page(), loc("contact.html", lang): contact_page()}
         for sv in SVCS:
             files[loc(f"services/{sv['slug']}.html", lang)] = service_page(sv)

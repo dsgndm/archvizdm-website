@@ -808,3 +808,20 @@ var DM_ES = document.documentElement.lang === "es";
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 120); });
 })();
+
+/* ===== Process page: the line fills and each phase lights up as you scroll past it ===== */
+(function () {
+  "use strict";
+  var list = document.querySelector(".pz-list");
+  if (!list) return;
+  var items = [].slice.call(list.querySelectorAll(".pz")), raf = 0;
+  function f() {
+    raf = 0;
+    var r = list.getBoundingClientRect(), mid = innerHeight * .6;
+    var p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    list.style.setProperty("--pf", p.toFixed(4));
+    items.forEach(function (it) { it.classList.toggle("on", it.getBoundingClientRect().top < mid); });
+  }
+  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(f); }, { passive: true });
+  addEventListener("resize", f); f();
+})();

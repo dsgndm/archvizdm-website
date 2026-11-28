@@ -1046,3 +1046,32 @@ main>section.teaser{padding:clamp(56px,6vw,96px) 0}
 .f3{padding-bottom:clamp(8px,2vw,32px)}
 .f3-p b,.f3-p .ph{white-space:nowrap}
 .stk-t{white-space:nowrap}
+
+/* ===== Home icon in the menu: the house fills in on hover ===== */
+.nav-home svg{overflow:visible;transition:transform .45s var(--ease)}
+.nav-home svg path{fill:currentColor;fill-opacity:0;transition:fill-opacity .35s var(--ease)}
+.nav-home:hover svg,.nav-home:focus-visible svg{transform:translateY(-2px)}
+.nav-home:hover svg path,.nav-home:focus-visible svg path,.nav-home[aria-current] svg path{fill-opacity:1}
+
+/* ===== Process page: seven phases on a line that fills while scrolling ===== */
+.pz-list{list-style:none;margin:clamp(12px,2vw,24px) 0 0;padding:0;position:relative}
+.pz-line{position:absolute;left:calc(clamp(64px,9vw,150px) / 2);top:12px;bottom:12px;width:1px;background:var(--hair)}
+.pz-line i{position:absolute;inset:0;background:var(--blue);transform-origin:top;transform:scaleY(var(--pf,0))}
+.pz{display:grid;grid-template-columns:clamp(64px,9vw,150px) minmax(0,1fr);column-gap:clamp(20px,4vw,72px);padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--hair);position:relative}
+.pz:last-child{border-bottom:1px solid var(--hair)}
+.pz-n{justify-self:center;position:relative;z-index:1;background:var(--bg);padding:6px 0;font-family:var(--display);font-weight:200;font-stretch:112%;font-size:clamp(40px,5.4vw,92px);line-height:.9;letter-spacing:-.04em;color:var(--muted);transition:color .6s var(--ease)}
+.pz.on .pz-n{color:var(--blue)}
+.pz-b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(20px,4vw,64px);row-gap:14px;align-items:start}
+.pz-b h3{font-family:var(--display);font-weight:200;font-stretch:112%;font-size:clamp(28px,3vw,52px);line-height:1;letter-spacing:-.03em;margin:0}
+.pz-b p{margin:0;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:52ch}
+.pz-out{grid-column:2;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.pz-out i{width:18px;height:1px;background:currentColor}
+.pz.on .pz-out{color:var(--ink)}
+@media (max-width:800px){
+  .pz{grid-template-columns:52px minmax(0,1fr);column-gap:16px}
+  .pz-line{left:26px}
+  .pz-n{font-size:36px}
+  .pz-b{grid-template-columns:1fr}
+  .pz-out{grid-column:1}
+  .pz-b p{font-size:15px}
+}
