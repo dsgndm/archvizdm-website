@@ -348,6 +348,42 @@
       ]
     },
     {
+      "folder": "acacio",
+      "tier": "major",
+      "type": "Residential",
+      "year": "",
+      "title": "Acacio",
+      "location": "Suances, Cantabria",
+      "client": "Inmobiliaria San Fernando",
+      "software": "3ds Max · D5 Render · Photoshop",
+      "card": {
+        "w": 2400,
+        "h": 1350,
+        "ratio": "16:9"
+      },
+      "passes": false,
+      "video": null,
+      "summary": "Four detached houses in Suances, between Los Locos and La Concha beaches, each with its own pool and terraces.",
+      "description": "Acacio is a group of four detached houses in Suances, shown from the pool, the terraces, the street and by night.",
+      "brief": "A set of exterior images to present Acacio, four detached houses in Suances between Los Locos and La Concha beaches: the private garden and pool, the covered porch and the terraces with views to the sea, the street front and the privacy of each house.",
+      "approach": "Crisp white volumes, timber soffits and decking and dark perforated screens under strong summer light. The views move from the pool and the covered porch up to the roof terrace, where the sea opens on the horizon, then out to the street to show the four houses together. Two dusk images close the set, with the porch and the pool lit from within.",
+      "exterior": [
+        "full",
+        "half",
+        "half",
+        "half",
+        "half",
+        "full",
+        "half",
+        "half"
+      ],
+      "interior": [],
+      "spread": [
+        "exterior-01.jpg",
+        "exterior-07.jpg"
+      ]
+    },
+    {
       "folder": "novalinas",
       "tier": "major",
       "title": "Novalinas",
