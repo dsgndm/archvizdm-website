@@ -344,8 +344,15 @@ var DM_ES = document.documentElement.lang === "es";
       d.delete("company");
       fetch(ep, { method: "POST", body: d, headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw 0; return r.json().catch(function () { return {}; }); })
-        .then(function (j) { if (j && String(j.success) === "false") throw 0; f.reset(); st.textContent = DM_ES ? "Gracias. Te responderé en breve." : "Thank you. I will get back to you soon."; })
-        .catch(function () { st.textContent = DM_ES ? "No se ha podido enviar. Inténtalo de nuevo en unos minutos." : "It could not be sent. Please try again in a few minutes."; });
+        .then(function (j) {
+          if (j && String(j.success) === "false") {
+            /* FormSubmit: the very first message only triggers the activation email to the site owner */
+            if (/activat/i.test(j.message || "")) { st.textContent = DM_ES ? "Formulario pendiente de activar: revisa el email de activación y vuelve a enviarlo." : "Form pending activation: check the activation email and send it again."; return; }
+            throw new Error(j.message || "");
+          }
+          f.reset(); st.textContent = DM_ES ? "Gracias. Te responderé en breve." : "Thank you. I will get back to you soon.";
+        })
+        .catch(function (err) { if (window.console) console.warn("Form:", err); st.textContent = DM_ES ? "No se ha podido enviar. Inténtalo de nuevo en unos minutos." : "It could not be sent. Please try again in a few minutes."; });
       return;
     }
     var L = DM_ES ? ["Nombre", "Email", "Proyecto", "Plazo", "Archivos", "Consulta de proyecto"] : ["Name", "Email", "Project", "Timeline", "Files", "Project enquiry"];
