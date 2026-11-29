@@ -154,7 +154,7 @@
       "slug": "exterior-visualization",
       "short": "Exteriors",
       "title": "Exterior architectural visualization",
-      "meta": "Photorealistic exterior renders for architects and developers: facades, surroundings and photo-integration, by archviz·dm in Santander, Spain.",
+      "meta": "Photorealistic exterior renders for architects and developers: facades, surroundings and photo-integration.",
       "lead": "Images that place the building in its real context — light, vegetation, scale and street — before a single brick is laid.",
       "includes": [
         "Photorealistic stills for print and web",
@@ -190,7 +190,7 @@
       "slug": "interior-visualization",
       "short": "Interiors",
       "title": "Interior visualization",
-      "meta": "Interior renders that validate materials, furniture and light before construction. Architectural visualization by archviz·dm, Santander.",
+      "meta": "Interior renders that validate materials, furniture and light before construction.",
       "lead": "Furnished, lit and styled spaces that let your client understand — and approve — an interior before anything is bought or built.",
       "includes": [
         "Furnished rooms with honest materials",
@@ -226,7 +226,7 @@
       "slug": "architectural-animation",
       "short": "Animation",
       "title": "Architectural animation",
-      "meta": "Full HD architectural walkthroughs and flythroughs with calm, deliberate camera work. archviz·dm, Santander, Spain.",
+      "meta": "Full HD architectural walkthroughs and flythroughs with calm, deliberate camera work.",
       "lead": "Walkthroughs and flythroughs that show a building in motion, with calm camera work that follows the way people will actually move through it.",
       "includes": [
         "Full HD walkthroughs and flythroughs",
@@ -260,7 +260,7 @@
       "slug": "real-estate-sales-material",
       "short": "Sales material",
       "title": "Sales material for real estate",
-      "meta": "Logos, brochures, colour floor plans, websites and landing pages for real estate developments. archviz·dm, Santander, Spain.",
+      "meta": "Logos, brochures, colour floor plans, websites and landing pages for real estate developments.",
       "lead": "Everything a development needs to be presented and sold: the logo, brochures, plans and the website, all with the same look as the renders.",
       "includes": [
         "Logo and visual identity for the development",
@@ -288,41 +288,6 @@
         [
           "Do you also design the brand and the website?",
           "Yes. I design the logo and identity of the development, the printed pieces and the website or landing page, so everything shares the same look as the images."
-        ]
-      ]
-    },
-    {
-      "slug": "3d-visualization-santander",
-      "short": "Santander & Cantabria",
-      "title": "3D architectural visualization in Santander & Cantabria",
-      "meta": "3D architectural visualization in Santander, Cantabria: renders, animation and sales material for architects, developers and interior designers.",
-      "lead": "A local visualization designer for architects, developers and interior designers in Cantabria, with a workflow that works just as well anywhere else in Spain.",
-      "includes": [
-        "Exterior and interior stills",
-        "Architectural animation",
-        "Colour plans and sales material",
-        "Meetings in Santander when they help the brief",
-        "A fully remote workflow for everything else"
-      ],
-      "usefulFor": [
-        "Architecture studios in Santander, Torrelavega and across Cantabria",
-        "Developers launching off-plan promotions",
-        "Interior designers and renovation companies",
-        "Projects in Asturias, the Basque Country and the rest of Spain"
-      ],
-      "types": [
-        "Residential",
-        "Exterior",
-        "Interiors"
-      ],
-      "faqs": [
-        [
-          "Do you work with clients outside Cantabria?",
-          "Yes. Brief, approvals and delivery all work remotely, so location is not a limit."
-        ],
-        [
-          "Can we meet in person?",
-          "Of course, in Santander and nearby when it helps with the brief. Otherwise calls and shared folders keep things moving."
         ]
       ]
     }

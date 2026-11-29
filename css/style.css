@@ -1230,7 +1230,115 @@ html:not([data-theme="dark"]) :is(.label,.mono.blue){color:#C93208}
 .stk-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}
 .stk-item .hx-shade{z-index:2}
 .stk-t,.stk-go{transition:color .5s var(--ease),border-color .5s var(--ease)}
-@media (hover:hover){
-  .stk-item:hover .stk-t{color:#FF6A3D}
-  .stk-item:hover .stk-go{color:#FF6A3D;border-color:#FF6A3D}
+
+/* ===== Nav: current section ===== */
+.nav-desktop a.on{color:var(--blue)}
+.nav-desktop a.on::after{transform:scaleX(1);background:var(--blue)}
+.site-header.over-img .nav-desktop a.on{color:#fff}
+.site-header.over-img .nav-desktop a.on::after{background:#fff}
+.mobile-menu a.on{color:var(--blue)}
+
+/* ===== Footer: no rules, quiet, the logo very large and nearly lost in the background ===== */
+.ft2{border:0!important;padding:clamp(64px,8vw,112px) 0 0;overflow:hidden;position:relative}
+.ft2 *{border-color:transparent}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.ft-cta{margin:0;font-family:var(--display);font-weight:200;font-stretch:112%;font-size:clamp(28px,3.2vw,48px);line-height:1.1;letter-spacing:-.03em;max-width:none}
+.ft-cta a{font-size:.5em;letter-spacing:0;font-weight:400;margin-left:.4em;vertical-align:middle;color:var(--blue)}
+.ft-nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+.ft-nav a{color:var(--ink);text-decoration:none;transition:color .3s}
+.ft-nav a:hover{color:var(--blue)}
+.ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);font-size:12.5px;color:var(--muted)}
+.ft-bottom a{color:var(--muted);text-decoration:none;transition:color .3s}
+.ft-bottom a:hover{color:var(--blue)}
+.ft-giant{width:calc(100% - var(--pad) * 2);margin:clamp(24px,3vw,40px) auto 0;aspect-ratio:1205/160;transform:translateY(22%);
+  background:color-mix(in srgb,var(--ink) 4.5%,transparent);
+  -webkit-mask:url(../assets/brand/logo-black.svg) center/contain no-repeat;mask:url(../assets/brand/logo-black.svg) center/contain no-repeat}
+html[data-theme="dark"] .ft-giant{background:color-mix(in srgb,#fff 6%,transparent)}
+@media (max-width:700px){
+  .ft-top{flex-direction:column;align-items:flex-start}
+  .ft-nav{gap:10px 22px}
+  .ft-bottom{flex-direction:column;gap:8px}
 }
+
+/* ===== One measure for running text on Services, About, Process and Contact ===== */
+:root{--measure:62ch;--body:clamp(16px,1.2vw,18px)}
+.sec-head{flex-direction:column;align-items:flex-start;gap:clamp(14px,1.6vw,22px)}
+.sec-sub{margin:0;max-width:var(--measure);font-size:var(--body);line-height:1.6;color:var(--ink-2);text-align:left}
+.p-top .lead,.contact-lead{max-width:var(--measure);font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.contact-grid{display:block}
+.studio-copy p{max-width:none;font-size:var(--body);line-height:1.65}
+.studio-copy .studio-lead{font-size:clamp(24px,2.4vw,36px);line-height:1.2}
+.svlist .svrow.svtxt .sv-lead{max-width:none;font-size:var(--body);line-height:1.6}
+.brief-cols p{max-width:none;font-size:var(--body);line-height:1.6}
+.pz-b p,.faq details p{max-width:var(--measure)}
+
+/* soft orange surface for the closing call to action */
+.cta-band{border-top:0;background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+html[data-theme="dark"] .cta-band{background:color-mix(in srgb,#FF6A3D 9%,var(--bg))}
+
+/* footer, calmer */
+.ft2{background:var(--bg)}
+.ft-logo{display:block;line-height:0}
+.ft-logo .logo-img{height:24px}
+.ft-giant{transform:translateY(14%)}
+.cta-band{background:#FCEEE7}
+html[data-theme="dark"] .cta-band{background:#26170F}
+@media (max-width:700px){
+  /* lighter on phones: fewer chips, a compact path */
+  .chips li:nth-child(n+5){display:none}
+  .jr{gap:28px}
+  .jr-c ol{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+  .jr-c li{border:0;padding:4px 0}
+  .jr-t{font-size:24px}
+  .jr-s{display:none}
+}
+
+/* ===== Closing call to action: full orange ===== */
+.cta-band{background:var(--blue)!important;color:#fff}
+.cta-band .display{color:#fff}
+.cta-band .display em{color:#0E1120}
+.cta-band .btn{background:#fff;color:#0E1120;border-color:#fff}
+.cta-band .btn:hover{background:#0E1120;color:#fff;border-color:#0E1120}
+html[data-theme="dark"] .cta-band{background:#F03C0E!important}
+
+/* ===== FAQ: answer fades in, icon turns ===== */
+details p{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+details:not([open]) p,details.closing p{opacity:0;transform:translateY(-6px)}
+details[open]:not(.closing) p{opacity:1;transform:none}
+details.closing summary::after{transform:none}
+
+/* ===== Process: each phase's deliverable as a card; the current one lights up ===== */
+.pz-out{grid-column:2;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:20px;row-gap:6px;align-items:center;justify-self:start;
+  width:min(100%,460px);margin-top:10px;padding:18px 22px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);
+  transition:background .6s var(--ease),border-color .6s var(--ease),color .6s var(--ease),transform .6s var(--ease)}
+.pz-ol{grid-column:1;font-size:11.5px;color:var(--blue);transition:color .6s var(--ease)}
+.pz-ot{grid-column:1;font-family:var(--display);font-weight:300;font-stretch:110%;font-size:clamp(19px,1.7vw,26px);line-height:1.15;letter-spacing:-.02em}
+.pz-oi{grid-column:2;grid-row:1/3;color:var(--muted);transition:color .6s var(--ease),transform .6s var(--ease)}
+.pz.on .pz-out{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.pz.on .pz-oi{color:var(--blue)}
+.pz.now .pz-out{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateX(6px)}
+.pz.now .pz-ol{color:rgba(255,255,255,.8)}
+.pz.now .pz-oi{color:#fff;transform:scale(1.15)}
+.pz-out i{display:none}
+@media (max-width:900px){.pz-out{grid-column:1;width:100%}.pz.now .pz-out{transform:none}}
+
+/* ===== Process: what's included / what I need — two strong cards ===== */
+.deal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.deal-card{position:relative;display:flex;flex-direction:column;gap:clamp(16px,1.6vw,22px);padding:clamp(28px,3.6vw,56px)}
+.deal-h{margin:0 0 clamp(8px,1vw,14px);font-family:var(--display);font-weight:200;font-stretch:112%;font-size:clamp(32px,3.6vw,60px);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.deal-card ul,.deal-card ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.deal-card li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:14px 0;font-size:var(--body);line-height:1.45}
+/* included: dark card, orange checks */
+.deal-in{background:#0E1120;color:#fff}
+.deal-in .label{color:#FF7A52}
+.deal-in li+li{box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+.deal-i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff}
+/* needs: outlined card, numbered, ends in the brief button */
+.deal-need{border:1px solid var(--ink);color:var(--ink)}
+.deal-need li+li{box-shadow:0 -1px 0 var(--hair)}
+.deal-n{font-family:var(--display);font-weight:200;font-stretch:112%;font-size:26px;line-height:1;letter-spacing:-.03em;color:var(--blue)}
+.deal-cta{align-self:flex-start;margin-top:auto}
+html[data-theme="dark"] .deal-in{background:#F03C0E}
+html[data-theme="dark"] .deal-in .label{color:#fff}
+html[data-theme="dark"] .deal-i{background:#fff;color:#F03C0E}
+@media (max-width:900px){.deal-grid{grid-template-columns:1fr}.deal-h{white-space:normal}}

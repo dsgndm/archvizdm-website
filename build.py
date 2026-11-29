@@ -92,7 +92,7 @@ PHONE = "637795740"
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
 SITE_URL = ""
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
-FORM_ENDPOINT = ""
+FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL  # FormSubmit: the first message sends an activation email to this address
 # Privacy-friendly analytics (no cookies, no consent banner needed). provider: "plausible" | "umami" | "cloudflare" | ""
 #   plausible -> ANALYTICS_ID = your domain (e.g. "archvizdm.com")
 #   umami     -> ANALYTICS_ID = website id        cloudflare -> ANALYTICS_ID = beacon token
@@ -154,7 +154,7 @@ FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 
 # ---------------------------------------------------------------- shared
 THEME = ("<script>(function(d){try{var m=localStorage.getItem('dm-theme')}catch(e){}"
-         "var t=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t)})(document.documentElement)</script>")
+         "var t=m||'light';d.setAttribute('data-theme',t)})(document.documentElement)</script>")
 GATE = ("<script>(function(d){d.classList.add('js');"
         "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
         "d.classList.add('anim');"
@@ -261,7 +261,10 @@ def header(base="", home=None, cur=None):
         home = f"{base}index.html" if base else ""
     links = NAV(base)
     home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"{' aria-current="page"' if cur == "index.html" else ""}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
-    nav = home_i + "".join(f'<a href="{h}">{x}</a>' for x, h in links)
+    sec = {"projects.html": 0, "services.html": 1, "about.html": 2, "process.html": 3, "contact.html": 4}
+    on = sec.get(cur) if cur in sec else (0 if (cur or "").startswith("projects/") else 1 if (cur or "").startswith("services/") else None)
+    cmark = lambda n: ' class="on" aria-current="page"' if n == on else ""
+    nav = home_i + "".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))
     desk, mob = lang_links(cur)
     return f"""<body id="page">
 <a class="skip" href="#main">{t("Skip to content")}</a>
@@ -271,21 +274,22 @@ def header(base="", home=None, cur=None):
   <div class="head-right">{desk}<button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><a class="btn head-cta" href="{base}{pg('contact.html')}">{t("Let’s talk")}</a></div>
   <button class="menu-btn" type="button" aria-label="{t('Open menu')}">{t("Menu")}</button>
 </header>
-<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}">{x}</a>' for x, h in links)}{mob}<div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><span>{t("Dark mode")}</span></div></div>
+<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))}{mob}<div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><span>{t("Dark mode")}</span></div></div>
 """
 
 
 def footer(base=""):
     nav = NAV(base)
     links = "".join(f'<a href="{h}">{x}</a>' for x, h in nav)
-    return f"""<footer class="site-footer">
+    return f"""<footer class="site-footer ft2">
   <div class="wrap">
-    <div class="foot-row">
-      <a class="logo" href="{base}index.html">{logo(base)}</a>
-      <nav class="foot-nav mono" aria-label="Footer">{links}</nav>
+    <div class="ft-top">
+      <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
+      <nav class="ft-nav" aria-label="Footer">{links}</nav>
     </div>
-    <div class="foot-bottom mono"><span>© 2026 {SITE_NAME} · Santander</span><span class="foot-ext"><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm ↗</a></span><a href="#page">{t("Back to top ↑")}</a></div>
+    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
   </div>
+  <div class="ft-giant" aria-hidden="true"></div>
 </footer>
 <a class="sticky-cta" href="{base}{pg('contact.html')}" aria-label="{t("Let’s talk")}">{t("Let’s talk")}</a>
 <script src="{ab(base)}js/main.js" defer></script>
@@ -590,7 +594,7 @@ def index_page():
     works = "\n".join(spread(p, n) for n, p in enumerate(MAJOR[:6]))
     svc_items = '<p class="tz-list mono">' + "".join(f'<a href="{pg("services/" + x["slug"] + ".html")}">{e(x["short"])}</a>' for x in SVCS[:4]) + "</p>"
     return head(t("archviz·dm — Architectural visualization"),
-                t("Architectural visualization by Diego Moreno, from Santander, Spain. Stills, animation and sales material for architects, developers and interior designers."),
+                t("Architectural visualization by Diego Moreno. Stills, animation and sales material for architects, developers and interior designers."),
                 path="index.html", ld=[org_ld()]) + header(cur="index.html") + f"""
 <main id="main">
 {work_stack()}
@@ -625,11 +629,6 @@ def contact_full(base=""):
     <h2 class="display rv">{t("Have a project in <em>mind?</em>")}</h2>
     <div class="contact-grid rv">
       <p class="contact-lead">{t("Send plans, a location and a deadline. You will receive a closed proposal with a week-by-week schedule.")}</p>
-      <div class="contact-list">
-        <div class="cblock"><span class="mono">Email</span><button class="reveal" type="button" data-kind="mail" data-reveal="{b64(EMAIL)}">{t("Reveal email")}</button></div>
-        <div class="cblock"><span class="mono">{t("Phone")}</span><button class="reveal" type="button" data-kind="tel" data-reveal="{b64(PHONE)}">{t("Reveal phone")}</button></div>
-        <div class="cblock"><span class="mono">UX/UI</span><a class="l ulink" href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a></div>
-      </div>
     </div>
     {quote_form()}
   </div>
@@ -781,7 +780,7 @@ def journey():
     return f"""<section class="journey" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="mono label">({t("Path")})</span><h2 class="display">{t("From MS-DOS<br>to real time")}</h2></div>
-      <p style="max-width:36ch;text-align:right">{t("I started with 3D Studio on MS-DOS and have stayed with 3ds Max through many versions, changing render engines along the way.")}</p></div>
+      <p class="sec-sub">{t("I started with 3D Studio on MS-DOS and have stayed with 3ds Max through many versions, changing render engines along the way.")}</p></div>
     <div class="jr rv">
 {cols}
     </div>
@@ -819,7 +818,7 @@ def about_page():
     </figure>
     <div class="studio-copy rv">
       <div><p class="studio-lead">{t("Drawings become images that are <em>understood, felt</em> and approved.")}</p></div>
-      <p>{t("I’m Diego Moreno, an architectural visualization designer working on my own from {link}Santander</a>. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", '<a class="ulink" href="' + pg("services/3d-visualization-santander.html") + '">')}</p>
+      <p>{t("I’m Diego Moreno, an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", "")}</p>
       <p>{t("Every project is handled by me personally, so the person you brief is the person who builds the images.")}</p>
       <dl class="spec mono">
         <dt>{t("Experience")}</dt><dd>20+ {t("years")}</dd>
@@ -836,7 +835,7 @@ def about_page():
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="mono label">({t("Principles")})</span><h2 class="display">{t("How I<br>see it")}</h2></div>
-      <p style="max-width:34ch;text-align:right">{t("Four ideas that guide every image, whatever the size of the project.")}</p></div>
+      <p class="sec-sub">{t("Four ideas that guide every image, whatever the size of the project.")}</p></div>
     <div class="services">
 {pr}
     </div>
@@ -1003,6 +1002,7 @@ def ph(t):
 def quote_form():
     opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
     return f"""<form class="quote rv" data-to="{b64(EMAIL)}" data-endpoint="{e(FORM_ENDPOINT)}">
+      <input type="hidden" name="_subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
       <span class="mono label">({t("Send a brief")})</span>
       <div class="q-grid">
         <label><span class="mono">{t("Name")}</span><input name="name" required autocomplete="name"></label>
@@ -1024,7 +1024,7 @@ def trust_section():
     return f"""<section id="proof">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="mono label">({t("Clients")})</span><h2 class="display">{t("Worked<br>with")}</h2></div>
-      <p style="max-width:34ch;text-align:right">{t("Architects, developers and interior designers who trust me with their projects.")}</p></div>
+      <p class="sec-sub">{t("Architects, developers and interior designers who trust me with their projects.")}</p></div>
     <div class="figs rv">{stats}</div>
     <div class="clients rv">{clients}</div>
     <div class="quotes rv">{quotes}</div>
@@ -1054,7 +1054,7 @@ PHASES = [
 def process_page():
     phases = "\n".join(f"""      <li class="pz rv">
         <span class="pz-n">{n + 1:02d}</span>
-        <div class="pz-b"><h3>{t(h)}</h3><p>{t(d)}</p><span class="pz-out"><i aria-hidden="true"></i>{t(o)}</span></div>
+        <div class="pz-b"><h3>{t(h)}</h3><p>{t(d)}</p><span class="pz-out"><span class="pz-ol mono">{t("Deliverable")}</span><span class="pz-ot">{t(o)}</span><svg class="pz-oi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </li>""" for n, (h, d, o) in enumerate(PHASES))
     P = SITE["pricing"]
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
@@ -1078,12 +1078,18 @@ def process_page():
   </div>
 </section>
 
-<section>
-  <div class="wrap brief-grid">
-    <div class="rv"><span class="mono label">({t("Included")})</span></div>
-    <div class="brief-cols rv">
-      <div><p class="brief-lead" style="margin-bottom:28px">{t("Every project includes")}</p><ul class="mono">{li(P['included'])}</ul></div>
-      <div><span class="mono label">({t("What I need from you")})</span><ul class="mono">{li(P['needs'])}</ul></div>
+<section class="deal">
+  <div class="wrap deal-grid">
+    <div class="deal-card deal-in rv">
+      <span class="mono label">({t("Included")})</span>
+      <h2 class="deal-h">{t("Every project includes")}</h2>
+      <ul>{"".join(f'<li><span class="deal-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{e(x)}</li>' for x in P['included'])}</ul>
+    </div>
+    <div class="deal-card deal-need rv">
+      <span class="mono label">({t("To get started")})</span>
+      <h2 class="deal-h">{t("What I need from you")}</h2>
+      <ol>{"".join(f'<li><span class="deal-n">{n + 1:02d}</span>{e(x)}</li>' for n, x in enumerate(P['needs']))}</ol>
+      <a class="btn deal-cta" href="{pg('contact.html')}">{t("Send the brief")} <span class="ar">→</span></a>
     </div>
   </div>
 </section>
@@ -1150,12 +1156,18 @@ def pricing_page():
   </div>
 </section>
 
-<section>
-  <div class="wrap brief-grid">
-    <div class="rv"><span class="mono label">({t("Included")})</span></div>
-    <div class="brief-cols rv">
-      <div><p class="brief-lead" style="margin-bottom:28px">{t("Every project includes")}</p><ul class="mono">{li(P['included'])}</ul></div>
-      <div><span class="mono label">({t("What I need from you")})</span><ul class="mono">{li(P['needs'])}</ul></div>
+<section class="deal">
+  <div class="wrap deal-grid">
+    <div class="deal-card deal-in rv">
+      <span class="mono label">({t("Included")})</span>
+      <h2 class="deal-h">{t("Every project includes")}</h2>
+      <ul>{"".join(f'<li><span class="deal-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{e(x)}</li>' for x in P['included'])}</ul>
+    </div>
+    <div class="deal-card deal-need rv">
+      <span class="mono label">({t("To get started")})</span>
+      <h2 class="deal-h">{t("What I need from you")}</h2>
+      <ol>{"".join(f'<li><span class="deal-n">{n + 1:02d}</span>{e(x)}</li>' for n, x in enumerate(P['needs']))}</ol>
+      <a class="btn deal-cta" href="{pg('contact.html')}">{t("Send the brief")} <span class="ar">→</span></a>
     </div>
   </div>
 </section>
@@ -1193,7 +1205,7 @@ def services_page():
     </a>""")
     local = SVCS[4] if len(SVCS) > 4 else None
     loc_line = f"""<section class="teaser"><div class="wrap tz rv"><span class="mono label">(Santander)</span><div class="tz-body"><p class="tz-lead">{e(local['lead'])}</p><a class="mono ulink" href="{pg('services/' + local['slug'] + '.html')}">{e(local['short'])} →</a></div></div></section>""" if local else ""
-    return head(t("Services — archviz·dm"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments, from Santander, Spain."),
+    return head(t("Services — archviz·dm"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments."),
                 path="services.html", ld=[crumbs([(t("Home"), "index.html"), (t("Services"), "services.html")])]) + header("", home="index.html", cur="services.html") + f"""
 <main id="main">
 <section class="p-top">

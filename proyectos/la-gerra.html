@@ -11,7 +11,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#F1F3F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<script>(function(d){try{var m=localStorage.getItem('dm-theme')}catch(e){}var t=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t)})(document.documentElement)</script>
+<script>(function(d){try{var m=localStorage.getItem('dm-theme')}catch(e){}var t=m||'light';d.setAttribute('data-theme',t)})(document.documentElement)</script>
 
 <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -25,11 +25,11 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header">
   <a class="logo logo-h" href="../index.html" aria-label="archviz·dm — inicio"><img class="logo-img logo-l" src="../assets/brand/logo.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-d" src="../assets/brand/logo-dark.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-w" src="../assets/brand/logo-white.svg" alt="" width="120" height="32"><span class="logo-tip" aria-hidden="true">← Inicio</span></a>
-  <nav class="nav-desktop" aria-label="Main"><a class="nav-home" href="../index.html" aria-label="Inicio"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a><a href="../proyectos.html">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a></nav>
+  <nav class="nav-desktop" aria-label="Main"><a class="nav-home" href="../index.html" aria-label="Inicio"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a><a href="../proyectos.html" class="on" aria-current="page">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a></nav>
   <div class="head-right"><span class="lang mono"><a href="../en/projects/la-gerra.html" lang="en" hreflang="en" aria-label="English">EN</a><i>/</i><span class="on" aria-current="true">ES</span></span><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="knob"></span></button><a class="btn head-cta" href="../contacto.html">Hablemos</a></div>
   <button class="menu-btn" type="button" aria-label="Abrir menú">Menú</button>
 </header>
-<div class="mobile-menu" aria-label="Menu"><a href="../index.html">Inicio</a><a href="../proyectos.html">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a><a class="mm-lang mono" href="../en/projects/la-gerra.html" lang="en" hreflang="en">English</a><div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="knob"></span></button><span>Modo oscuro</span></div></div>
+<div class="mobile-menu" aria-label="Menu"><a href="../index.html">Inicio</a><a href="../proyectos.html" class="on" aria-current="page">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a><a class="mm-lang mono" href="../en/projects/la-gerra.html" lang="en" hreflang="en">English</a><div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="knob"></span></button><span>Modo oscuro</span></div></div>
 
 <main id="main">
 <section class="p-cover">
@@ -101,14 +101,15 @@
   <button class="lb-next mono" type="button" aria-label="Siguiente">→</button>
   <span class="lb-count mono"></span>
 </div>
-<footer class="site-footer">
+<footer class="site-footer ft2">
   <div class="wrap">
-    <div class="foot-row">
-      <a class="logo" href="../index.html"><img class="logo-img logo-l" src="../assets/brand/logo.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-d" src="../assets/brand/logo-dark.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-w" src="../assets/brand/logo-white.svg" alt="" width="120" height="32"></a>
-      <nav class="foot-nav mono" aria-label="Footer"><a href="../proyectos.html">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a></nav>
+    <div class="ft-top">
+      <a class="ft-logo" href="../index.html" aria-label="archviz·dm"><img class="logo-img logo-l" src="../assets/brand/logo.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-d" src="../assets/brand/logo-dark.svg" alt="archviz·dm" width="120" height="32"><img class="logo-img logo-w" src="../assets/brand/logo-white.svg" alt="" width="120" height="32"></a>
+      <nav class="ft-nav" aria-label="Footer"><a href="../proyectos.html">Proyectos</a><a href="../servicios.html">Servicios</a><a href="../sobre-mi.html">Sobre mí</a><a href="../proceso.html">Proceso</a><a href="../contacto.html">Contacto</a></nav>
     </div>
-    <div class="foot-bottom mono"><span>© 2026 archviz·dm · Santander</span><span class="foot-ext"><a href="https://www.dsgndm.com" target="_blank" rel="noopener">dsgn·dm ↗</a></span><a href="#page">Volver arriba ↑</a></div>
+    <div class="ft-bottom mono"><span>© 2026 archviz·dm</span><a href="https://www.dsgndm.com" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">Volver arriba ↑</a></div>
   </div>
+  <div class="ft-giant" aria-hidden="true"></div>
 </footer>
 <a class="sticky-cta" href="../contacto.html" aria-label="Hablemos">Hablemos</a>
 <script src="../js/main.js" defer></script>

@@ -1,13 +1,69 @@
 {
   "redirects": [
-    { "source": "/es", "destination": "/", "permanent": true },
-    { "source": "/es/:path*", "destination": "/:path*", "permanent": true },
-    { "source": "/projects.html", "destination": "/en/projects.html", "permanent": true },
-    { "source": "/projects/:path*", "destination": "/en/projects/:path*", "permanent": true },
-    { "source": "/services.html", "destination": "/en/services.html", "permanent": true },
-    { "source": "/services/:path*", "destination": "/en/services/:path*", "permanent": true },
-    { "source": "/about.html", "destination": "/en/about.html", "permanent": true },
-    { "source": "/process.html", "destination": "/en/process.html", "permanent": true },
-    { "source": "/contact.html", "destination": "/en/contact.html", "permanent": true }
+    {
+      "source": "/servicios/visualizacion-3d-santander.html",
+      "destination": "/servicios.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/servicios/visualizacion-3d-santander.html",
+      "destination": "/servicios.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/3d-visualization-santander.html",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/3d-visualization-santander.html",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/en/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/en/projects/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/en/services/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/en/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/process.html",
+      "destination": "/en/process.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/en/contact.html",
+      "permanent": true
+    }
   ]
 }

@@ -341,9 +341,11 @@ var DM_ES = document.documentElement.lang === "es";
     var ep = f.dataset.endpoint;
     if (ep) {
       st.textContent = DM_ES ? "Enviando…" : "Sending…";
+      d.delete("company");
       fetch(ep, { method: "POST", body: d, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw 0; f.reset(); st.textContent = DM_ES ? "Gracias — te responderé en breve." : "Thank you — I will get back to you soon."; })
-        .catch(function () { st.textContent = DM_ES ? "Algo ha fallado. Inténtalo de nuevo o usa el email de arriba." : "Something went wrong. Please try again or use the email above."; });
+        .then(function (r) { if (!r.ok) throw 0; return r.json().catch(function () { return {}; }); })
+        .then(function (j) { if (j && String(j.success) === "false") throw 0; f.reset(); st.textContent = DM_ES ? "Gracias. Te responderé en breve." : "Thank you. I will get back to you soon."; })
+        .catch(function () { st.textContent = DM_ES ? "No se ha podido enviar. Inténtalo de nuevo en unos minutos." : "It could not be sent. Please try again in a few minutes."; });
       return;
     }
     var L = DM_ES ? ["Nombre", "Email", "Proyecto", "Plazo", "Archivos", "Consulta de proyecto"] : ["Name", "Email", "Project", "Timeline", "Files", "Project enquiry"];
@@ -378,10 +380,18 @@ var DM_ES = document.documentElement.lang === "es";
   "use strict";
   var b = document.querySelector(".sticky-cta");
   if (!b) return;
-  var contact = document.getElementById("contact"), inContact = false;
+  var zones = [].slice.call(document.querySelectorAll("#contact, .cta-band, .site-footer")), seen = [], inContact = false;
   function update() { b.classList.toggle("show", window.scrollY > 500 && !inContact); }
-  if (contact && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { inContact = es[0].isIntersecting; update(); }).observe(contact);
+  if (zones.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var i = seen.indexOf(en.target);
+        if (en.isIntersecting && i < 0) seen.push(en.target);
+        if (!en.isIntersecting && i > -1) seen.splice(i, 1);
+      });
+      inContact = seen.length > 0; update();
+    });
+    zones.forEach(function (z) { io.observe(z); });
   }
   window.addEventListener("scroll", update, { passive: true });
   update();
@@ -823,7 +833,9 @@ var DM_ES = document.documentElement.lang === "es";
     var r = list.getBoundingClientRect(), mid = innerHeight * .6;
     var p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
     list.style.setProperty("--pf", p.toFixed(4));
-    items.forEach(function (it) { it.classList.toggle("on", it.getBoundingClientRect().top < mid); });
+    var cur = -1;
+    items.forEach(function (it, i) { var on = it.getBoundingClientRect().top < mid; it.classList.toggle("on", on); if (on) cur = i; });
+    items.forEach(function (it, i) { it.classList.toggle("now", i === cur); });
   }
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(f); }, { passive: true });
   addEventListener("resize", f); f();
@@ -836,4 +848,35 @@ var DM_ES = document.documentElement.lang === "es";
   if (!/^(ext|int|vid)$/.test(h)) return;
   var b = document.querySelector('.flt[data-f="' + h + '"]');
   if (b) b.click();
+})();
+
+
+/* ===== FAQ: open and close with a soft height animation ===== */
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [].slice.call(document.querySelectorAll("details")).forEach(function (d) {
+    var s = d.querySelector("summary");
+    if (!s || !d.animate) return;
+    var an = null;
+    s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var from = d.offsetHeight, closing = d.open && !d.classList.contains("closing");
+      if (an) an.cancel();
+      d.style.overflow = "hidden";
+      if (closing) {
+        d.classList.add("closing");
+        var to = s.offsetHeight;
+      } else {
+        d.classList.remove("closing");
+        d.open = true;
+        var to = d.offsetHeight;
+      }
+      an = d.animate({ height: [from + "px", to + "px"] }, { duration: closing ? 380 : 480, easing: "cubic-bezier(.22,1,.36,1)" });
+      an.onfinish = function () {
+        an = null; d.style.overflow = "";
+        if (closing) { d.open = false; d.classList.remove("closing"); }
+      };
+    });
+  });
 })();

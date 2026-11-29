@@ -155,7 +155,7 @@
       "slug_es": "visualizacion-3d-exteriores",
       "short": "Exteriores",
       "title": "Visualización 3D de exteriores y fachadas",
-      "meta": "Renders fotorrealistas de exteriores para arquitectos y promotoras: fachadas, entorno e integración fotográfica. archviz·dm, Santander.",
+      "meta": "Renders fotorrealistas de exteriores para arquitectos y promotoras: fachadas, entorno e integración fotográfica.",
       "lead": "Imágenes que sitúan el edificio en su contexto real —luz, vegetación, escala y calle— antes de colocar el primer ladrillo.",
       "includes": [
         "Renders fotorrealistas para impresión y web",
@@ -192,7 +192,7 @@
       "slug_es": "visualizacion-3d-interiores",
       "short": "Interiores",
       "title": "Visualización 3D de interiores",
-      "meta": "Renders de interiores para validar materiales, mobiliario y luz antes de construir. archviz·dm, Santander.",
+      "meta": "Renders de interiores para validar materiales, mobiliario y luz antes de construir.",
       "lead": "Espacios amueblados, iluminados y estilizados para que tu cliente entienda —y apruebe— un interior antes de comprar o construir nada.",
       "includes": [
         "Estancias amuebladas con materiales honestos",
@@ -229,7 +229,7 @@
       "slug_es": "animacion-arquitectonica",
       "short": "Animación",
       "title": "Animación arquitectónica y recorridos virtuales",
-      "meta": "Recorridos virtuales y animaciones arquitectónicas en Full HD con cámara pausada y cuidada. archviz·dm, Santander.",
+      "meta": "Recorridos virtuales y animaciones arquitectónicas en Full HD con cámara pausada y cuidada.",
       "lead": "Recorridos y vuelos que muestran un edificio en movimiento, con una cámara pausada que sigue la forma en que las personas lo recorrerán de verdad.",
       "includes": [
         "Recorridos virtuales y vuelos en Full HD",
@@ -264,7 +264,7 @@
       "slug_es": "infografias-3d-promociones",
       "short": "Material comercial",
       "title": "Infografías 3D y material comercial para promociones inmobiliarias",
-      "meta": "Logos, folletos, planos comerciales en color, webs y landings para promociones inmobiliarias. archviz·dm, Santander.",
+      "meta": "Logos, folletos, planos comerciales en color, webs y landings para promociones inmobiliarias.",
       "lead": "Todo lo que una promoción necesita para presentarse y venderse: el logo, los folletos, los planos y la web, con el mismo aspecto que las infografías.",
       "includes": [
         "Logo e identidad visual de la promoción",
@@ -292,42 +292,6 @@
         [
           "¿Diseñas también la marca y la web?",
           "Sí. Diseño el logo y la identidad de la promoción, las piezas impresas y la web o landing, para que todo comparta el mismo aspecto que las imágenes."
-        ]
-      ]
-    },
-    {
-      "slug": "3d-visualization-santander",
-      "slug_es": "visualizacion-3d-santander",
-      "short": "Santander y Cantabria",
-      "title": "Infografías 3D y visualización arquitectónica en Santander y Cantabria",
-      "meta": "Infografía 3D en Santander, Cantabria: renders, animación y material comercial para arquitectos, promotoras y diseñadores de interiores.",
-      "lead": "Un diseñador de visualización local para arquitectos, promotoras y diseñadores de interiores en Cantabria, con un flujo de trabajo que funciona igual de bien en el resto de España.",
-      "includes": [
-        "Renders de exteriores e interiores",
-        "Animación arquitectónica",
-        "Planos en color y material comercial",
-        "Reuniones en Santander cuando ayudan al briefing",
-        "Un flujo de trabajo totalmente remoto para todo lo demás"
-      ],
-      "usefulFor": [
-        "Estudios de arquitectura en Santander, Torrelavega y toda Cantabria",
-        "Promotoras que lanzan promociones sobre plano",
-        "Interioristas y empresas de reformas",
-        "Proyectos en Asturias, el País Vasco y el resto de España"
-      ],
-      "types": [
-        "Residential",
-        "Exterior",
-        "Interiors"
-      ],
-      "faqs": [
-        [
-          "¿Trabajas con clientes de fuera de Cantabria?",
-          "Sí. El briefing, las aprobaciones y la entrega funcionan de forma remota, así que la ubicación no es un límite."
-        ],
-        [
-          "¿Podemos reunirnos en persona?",
-          "Por supuesto, en Santander y alrededores cuando ayude al briefing. Si no, las llamadas y las carpetas compartidas mantienen todo en marcha."
         ]
       ]
     }
