@@ -825,3 +825,12 @@ var DM_ES = document.documentElement.lang === "es";
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(f); }, { passive: true });
   addEventListener("resize", f); f();
 })();
+
+/* ===== Projects page: open with a filter from the URL (#ext, #int, #vid), e.g. coming from a service ===== */
+(function () {
+  "use strict";
+  var h = (location.hash || "").slice(1);
+  if (!/^(ext|int|vid)$/.test(h)) return;
+  var b = document.querySelector('.flt[data-f="' + h + '"]');
+  if (b) b.click();
+})();
