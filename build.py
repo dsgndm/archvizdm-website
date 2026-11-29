@@ -92,10 +92,11 @@ PHONE = "637795740"
 SITE_URL = ""
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
 FORM_ENDPOINT = ""
-# Privacy-friendly analytics (no cookies, no consent banner needed). provider: "plausible" | "umami" | "cloudflare" | ""
+# Privacy-friendly analytics (no cookies, no consent banner needed). provider: "plausible" | "umami" | "cloudflare" | "vercel" | ""
 #   plausible -> ANALYTICS_ID = your domain (e.g. "archvizdm.com")
 #   umami     -> ANALYTICS_ID = website id        cloudflare -> ANALYTICS_ID = beacon token
-ANALYTICS = ""
+#   vercel    -> ANALYTICS_ID not needed (automatically configured by Vercel)
+ANALYTICS = "vercel"
 ANALYTICS_ID = ""
 # Micro-animations on/off (False = static site, no motion at all)
 ANIMATIONS = True
@@ -161,7 +162,13 @@ GATE = ("<script>(function(d){d.classList.add('js');"
 
 
 def analytics_tag():
-    if not (ANALYTICS and ANALYTICS_ID):
+    if not ANALYTICS:
+        return ""
+    # Vercel doesn't require ANALYTICS_ID
+    if ANALYTICS == "vercel":
+        return ('<script>\n  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };\n</script>\n'
+                '<script defer src="/_vercel/insights/script.js"></script>')
+    if not ANALYTICS_ID:
         return ""
     return {
         "plausible": f'<script defer data-domain="{e(ANALYTICS_ID)}" src="https://plausible.io/js/script.js"></script>',
@@ -243,9 +250,11 @@ def lang_links(cur):
         if l == LANG:
             parts.append(f'<span class="on" aria-current="true">{l.upper()}</span>')
         else:
-            parts.append(f'<a href="{target}" lang="{l}" hreflang="{l}" aria-label="{"Español" if l == "es" else "English"}">{l.upper()}</a>')
+            aria_label = "Español" if l == "es" else "English"
+            parts.append(f'<a href="{target}" lang="{l}" hreflang="{l}" aria-label="{aria_label}">{l.upper()}</a>')
     desk = f'<span class="lang mono">{parts[0]}<i>/</i>{parts[1]}</span>'
-    mob = f'<a class="mm-lang mono" href="{target}" lang="{other}" hreflang="{other}">{"Español" if other == "es" else "English"}</a>'
+    mob_text = "Español" if other == "es" else "English"
+    mob = f'<a class="mm-lang mono" href="{target}" lang="{other}" hreflang="{other}">{mob_text}</a>'
     return desk, mob
 
 
@@ -259,7 +268,8 @@ def header(base="", home=None, cur=None):
     if home is None:
         home = f"{base}index.html" if base else ""
     links = NAV(base)
-    home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"{' aria-current="page"' if cur == "index.html" else ""}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
+    aria_current = ' aria-current="page"' if cur == "index.html" else ""
+    home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"{aria_current}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
     nav = home_i + "".join(f'<a href="{h}">{x}</a>' for x, h in links)
     desk, mob = lang_links(cur)
     return f"""<body id="page">
@@ -307,7 +317,7 @@ def hero():
         return None
     imgs = "".join(
         slide(p, n) or f'<img class="hx-img{" on" if n == 0 else ""}" src="{img(p, "hero.jpg")}"{rs(p, "hero.jpg", "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{e(p["title"])}" width="2400" height="1350"'
-        f'{' fetchpriority="high"' if n == 0 else " loading=lazy"}>' for n, p in enumerate(MAJOR))
+        f'{" fetchpriority=high" if n == 0 else " loading=lazy"}>' for n, p in enumerate(MAJOR))
     items = "".join(
         f'<button class="hx-item" type="button" data-title="{e(p["title"])}" data-dims="{e(p["location"])}" data-href="{href(p)}" aria-label="{e(p["title"])}"></button>'
         for n, p in enumerate(MAJOR))
@@ -357,7 +367,11 @@ def pcard(p, base="", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 3
 
 
 def sorter():
-    sort = "".join(f'<button class="ix-sort{" on" if k == "n" else ""}" type="button" data-sort="{k}" aria-pressed="{"true" if k == "n" else "false"}">{lbl}</button>' for k, lbl in (("n", t("Selection")), ("title", "A–Z"), ("loc", t("Location"))))
+    def sort_btn(k, lbl):
+        on_cls = " on" if k == "n" else ""
+        pressed = "true" if k == "n" else "false"
+        return f'<button class="ix-sort{on_cls}" type="button" data-sort="{k}" aria-pressed="{pressed}">{lbl}</button>'
+    sort = "".join(sort_btn(k, lbl) for k, lbl in (("n", t("Selection")), ("title", "A–Z"), ("loc", t("Location"))))
     return f'<div class="ix-sorts mono" role="group" aria-label="{t("Sort projects")}">{sort}</div>'
 
 def work_card(p, n):
@@ -568,9 +582,14 @@ def work_stack(n_max=4):
     items = []
     stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
     for n, p in enumerate(stack[:n_max]):
-        ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
-                      f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
-                      f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
+        def stk_img(k, x, n, p):
+            on_cls = " on" if k == 0 else ""
+            intro_cls = " intro" if n == 0 and k == 0 else ""
+            alt_text = e(p["title"]) if k == 0 else ""
+            loading_attr = "" if n == 0 and k == 0 else ' loading="lazy"'
+            fetchprio = ' fetchpriority="high"' if n == 0 and k == 0 else ""
+            return f'<img class="stk-img{on_cls}{intro_cls}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{alt_text}" width="2400" height="1350"{loading_attr} decoding="async"{fetchprio}>'
+        ims = "".join(stk_img(k, x, n, p) for k, x in enumerate(pics(p)))
         hint = f'<span class="stk-hint" aria-hidden="true">{t("Scroll")}</span>' if n == 0 else ""
         items.append(f'''    <a class="stk-item on-img{" stk-first" if n == 0 else ""}" href="{href(p)}" style="z-index:{n + 1}">
       <span class="stk-in">{ims}</span><span class="hx-shade" aria-hidden="true"></span>
@@ -684,9 +703,10 @@ def gallery_group(p, group, title, base, start_no):
         kd = KINDS[kind]
         total += kd["span"]
         name = f"{group}-{k:02d}.jpg"
+        sizes_attr = f"(max-width:700px) 100vw, {round(kd['span'] / 12 * 100)}vw"
         items.append(
             f'      <figure class="gi s{kd["span"]} rv"><button class="zoom" type="button" data-full="{img(p, name, base)}" aria-label="{t("Open image")} {no}">'
-            f'<img src="{img(p, name, base)}"{rs(p, name, f"(max-width:700px) 100vw, {round(kd["span"] / 12 * 100)}vw", base)} alt="{e(p["title"])} — {t(title).lower()} {k}" width="{kd["w"]}" height="{kd["h"]}" loading="lazy" style="aspect-ratio:{kd["w"]}/{kd["h"]}"></button></figure>')
+            f'<img src="{img(p, name, base)}"{rs(p, name, sizes_attr, base)} alt="{e(p["title"])} — {t(title).lower()} {k}" width="{kd["w"]}" height="{kd["h"]}" loading="lazy" style="aspect-ratio:{kd["w"]}/{kd["h"]}"></button></figure>')
         no += 1
     if total % 12:
         print(f"  ! {p['slug']} {group}: row spans add up to {total} (not a multiple of 12)")
