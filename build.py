@@ -92,7 +92,9 @@ PHONE = "637795740"
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
 SITE_URL = "https://archvizdm.com"
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
-FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL  # FormSubmit: the first message sends an activation email to this address
+# Web3Forms (recommended): get a free access key at https://web3forms.com with your email and paste it here.
+WEB3FORMS_KEY = "c2ffeb78-8d2c-48a5-9878-2d17cc78a758"
+FORM_ENDPOINT = "https://api.web3forms.com/submit" if WEB3FORMS_KEY else "https://formsubmit.co/ajax/" + EMAIL  # FormSubmit needs an activation link
 # Privacy-friendly analytics (no cookies, no consent banner needed). provider: "vercel" | "plausible" | "umami" | "cloudflare" | ""
 #   vercel    -> Vercel Web Analytics (enable it in the project's Analytics tab); ANALYTICS_ID not needed
 #   plausible -> ANALYTICS_ID = your domain (e.g. "archvizdm.com")
@@ -1083,7 +1085,7 @@ def ph(t):
 def quote_form():
     opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
     return f"""<form class="quote rv" data-to="{b64(EMAIL)}" data-endpoint="{e(FORM_ENDPOINT)}">
-      <input type="hidden" name="_subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+      {f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="from_name" value="archvizdm.com">' if WEB3FORMS_KEY else f'<input type="hidden" name="_subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'}
       <span class="mono label">({t("Send a brief")})</span>
       <div class="q-grid">
         <label><span class="mono">{t("Name")}</span><input name="name" required autocomplete="name"></label>
