@@ -752,8 +752,11 @@ var DM_ES = document.documentElement.lang === "es";
       var nx = items[i + 1], inn = it.querySelector(".stk-in");
       if (!nx || reduce) return;
       var p = Math.min(1, Math.max(0, 1 - nx.getBoundingClientRect().top / vh));
-      inn.style.transform = p ? "scale(" + (1 - .08 * p) + ")" : "";
-      inn.style.filter = p ? "brightness(" + (1 - .55 * p) + ")" : "";
+      /* always a value (never "" ↔ value): toggling creates and drops GPU layers, which flickers.
+         Darken with an overlay instead of filter:brightness on a full-screen image. */
+      inn.style.transform = "scale(" + (1 - .08 * p).toFixed(4) + ")";
+      var dim = it.querySelector(".stk-dim");
+      if (dim) dim.style.opacity = (.55 * p).toFixed(3);
     });
     if (hint) hint.style.opacity = Math.max(0, .8 - scrollY / (vh * .25));
   }

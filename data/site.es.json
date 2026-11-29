@@ -2,24 +2,14 @@
   "_note": "Spanish version of site.json. Same structure. 'slug' is the English key (do not change), 'slug_es' is the Spanish URL. Text in [ brackets ] is a placeholder.",
   "stats": [
     {
-      "value": "16+",
+      "value": "20",
       "label": "Años de experiencia",
       "note": "Visualizando arquitectura, interiores y promociones inmobiliarias."
     },
     {
-      "value": "[ 000 ]",
-      "label": "Proyectos entregados",
-      "note": "Desde una sola imagen hasta kits de venta completos."
-    },
-    {
-      "value": "02",
-      "label": "Rondas de cambios incluidas",
-      "note": "Incluidas en cada precio cerrado, antes de cualquier extra."
-    },
-    {
-      "value": "[ 00 ]",
-      "label": "Clientes recurrentes",
-      "note": "Promotoras y estudios que vuelven para la siguiente fase."
+      "value": "60",
+      "label": "Proyectos 3D",
+      "note": "Para clientes de toda España e internacionales."
     }
   ],
   "clients": [

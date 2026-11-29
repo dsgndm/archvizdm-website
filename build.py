@@ -58,29 +58,30 @@ def t(s):
 
 
 def loc(path, lang):
-    """Site-root-relative file for an English logical path ('projects/x.html') in the given language."""
+    """Site-root-relative file for an English logical path ('projects/x.html') in the given language.
+    Spanish is the default language and lives at the root; English lives under /en/."""
     if lang == "en":
-        return path
+        return "en/" + path
     if path == "index.html":
-        return "es/index.html"
+        return "index.html"
     if path in ES_PAGES:
-        return "es/" + ES_PAGES[path]
+        return ES_PAGES[path]
     if path.startswith("projects/"):
-        return "es/proyectos/" + path[len("projects/"):]
+        return "proyectos/" + path[len("projects/"):]
     if path.startswith("services/"):
-        return "es/servicios/" + SVC_ES_SLUG[path[len("services/"):-5]] + ".html"
+        return "servicios/" + SVC_ES_SLUG[path[len("services/"):-5]] + ".html"
     raise ValueError(path)
 
 
 def pg(path):
     """Link target relative to the current language root."""
     full = loc(path, LANG)
-    return full[3:] if LANG == "es" else full
+    return full[3:] if LANG == "en" else full
 
 
 def ab(base):
     """Prefix from the current page to the site root (assets, css, js)."""
-    return base + ("../" if LANG == "es" else "")
+    return base + ("../" if LANG == "en" else "")
 
 # ----- Brand & contact settings (edit here) -----
 SITE_NAME = "archviz·dm"
@@ -182,7 +183,7 @@ def abs_url(path):
 def canon(path, lang):
     """Public URL of a page (EN logical path) in a language."""
     f = loc(path, lang)
-    return abs_url({"index.html": "", "es/index.html": "es/"}.get(f, f))
+    return abs_url({"index.html": "", "en/index.html": "en/"}.get(f, f))
 
 
 def head(title, desc, base="", path=None, ld=None, og="assets/og.jpg"):
@@ -191,7 +192,7 @@ def head(title, desc, base="", path=None, ld=None, og="assets/og.jpg"):
     if SITE_URL and path is not None:
         url = canon(path, LANG)
         alt = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{canon(path, l)}">' for l in ("en", "es"))
-        alt += f'\n<link rel="alternate" hreflang="x-default" href="{canon(path, "en")}">'
+        alt += f'\n<link rel="alternate" hreflang="x-default" href="{canon(path, "es")}">'
         seo = (f'<link rel="canonical" href="{url}">{alt}\n<meta property="og:url" content="{url}">\n'
                f'<meta property="og:image" content="{abs_url(og)}">\n<meta name="twitter:card" content="summary_large_image">')
         if ld:
@@ -453,11 +454,11 @@ def figures():
         d = "".join(ch for ch in v if ch.isdigit())
         rest = v.replace(d, "", 1) if d else v
         return f'<span class="cnt" data-to="{d}" data-pad="{len(d)}">{d}</span>{e(rest)}' if d else e(v)
-    v = [f"<b>{val(x['value'])}</b>" for x in SITE["stats"][:4]]
+    v = [f"<b>{val(x['value'])}</b>" for x in SITE["stats"][:2]]
     if LANG == "es":
-        line = f"{v[0]} años visualizando arquitectura, {v[1]} proyectos entregados, {v[2]} rondas de revisión en cada precio y {v[3]} clientes que vuelven a contar conmigo."
+        line = f"Más de {v[0]} años visualizando arquitectura y más de {v[1]} proyectos 3D para clientes de toda España e internacionales: algunos de los estudios de arquitectura más prestigiosos, promotoras inmobiliarias y constructoras."
     else:
-        line = f"{v[0]} years visualizing architecture, {v[1]} projects delivered, {v[2]} rounds of revisions in every price — and {v[3]} clients who keep coming back."
+        line = f"Over {v[0]} years visualizing architecture and over {v[1]} 3D projects for clients across Spain and abroad: some of the most prestigious architecture studios, real-estate developers and construction companies."
     return f"""<section class="numbers f3">
   <div class="wrap"><span class="mono label">({t("In figures")})</span>
     <p class="f3-p rv">{line}</p>
@@ -573,7 +574,7 @@ def work_stack(n_max=4):
                       f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
         hint = f'<span class="stk-hint" aria-hidden="true">{t("Scroll")}</span>' if n == 0 else ""
         items.append(f'''    <a class="stk-item on-img{" stk-first" if n == 0 else ""}" href="{href(p)}" style="z-index:{n + 1}">
-      <span class="stk-in">{ims}</span><span class="hx-shade" aria-hidden="true"></span>
+      <span class="stk-in">{ims}</span><span class="stk-dim" aria-hidden="true"></span><span class="hx-shade" aria-hidden="true"></span>
       <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-m">{e(p["location"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
     </a>''')
     gap = '\n    <div class="stk-gap" aria-hidden="true"></div>\n'
@@ -821,7 +822,7 @@ def about_page():
       <p>{t("I’m Diego Moreno, an architectural visualization designer working on my own from {link}Santander</a>. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", '<a class="ulink" href="' + pg("services/3d-visualization-santander.html") + '">')}</p>
       <p>{t("Every project is handled by me personally, so the person you brief is the person who builds the images.")}</p>
       <dl class="spec mono">
-        <dt>{t("Experience")}</dt><dd>16+ {t("years")}</dd>
+        <dt>{t("Experience")}</dt><dd>20+ {t("years")}</dd>
         <dt>{t("Tools")}</dt><dd>3ds Max · D5 Render</dd>
         <dt>{t("Disciplines")}</dt><dd>{t("Exteriors")} · {t("Interiors")} · {t("Animation")} · {t("Sales material")}</dd>
         <dt>{t("Base")}</dt><dd>Santander, {t("Spain")}</dd>
@@ -887,7 +888,7 @@ def print_page():
     if MINOR: pages.append(f"""<section class="pg alt"><div class="lbl">({t("Archive")})</div><h2 style="margin-top:20px">{t("More<br>projects").replace("<br>", " ")}</h2><div class="agrid">{cards}</div></section>""")
     svc = "".join(f'<div><h3>{e(x["short"])}</h3><p>{e(x["lead"])}</p></div>' for x in SVCS[:4])
     pages.append(f"""<section class="pg"><div class="lbl">({t("Services")})</div><h2 style="margin-top:20px">{t("What<br>I do")}</h2><div class="svcs">{svc}</div>{foot(t("Services"))}</section>""")
-    web = (SITE_URL.replace("https://", "").replace("http://", "").rstrip("/") + "/" + ("es" if LANG == "es" else "")).rstrip("/") if SITE_URL else MAIN_SITE.replace("https://", "")
+    web = (SITE_URL.replace("https://", "").replace("http://", "").rstrip("/") + "/" + ("en" if LANG == "en" else "")).rstrip("/") if SITE_URL else MAIN_SITE.replace("https://", "")
     pages.append(f"""<section class="pg alt contact-pg"><div class="lbl">({t("Contact")})</div>
   <div class="big">{t("Have a project in <em>mind?</em>")}</div>
   <div class="rows"><div><span class="mut">Email</span><b>{e(EMAIL)}</b></div><div><span class="mut">{t("Phone")}</span><b>{e(PHONE)}</b></div><div><span class="mut">Web</span><b>{e(web)}</b></div></div>
@@ -1285,9 +1286,14 @@ def seo_files():
 
 
 def main():
-    for lang in ("en", "es"):
+    import shutil
+    for old in ("es", "projects", "services", "proyectos", "servicios", "en"):  # old layout (EN at root, ES in /es/) and stale pages
+        shutil.rmtree(ROOT / old, ignore_errors=True)
+    for old in ("projects.html", "services.html", "about.html", "process.html", "contact.html", "index.html") + tuple(ES_PAGES.values()):
+        (ROOT / old).unlink(missing_ok=True)
+    for lang in ("es", "en"):
         set_lang(lang)
-        out = ROOT / "es" if lang == "es" else ROOT
+        out = ROOT / "en" if lang == "en" else ROOT
         (ROOT / "print").mkdir(exist_ok=True)
         for d in ("projects", "services") if lang == "en" else ("proyectos", "servicios"):
             (out / d).mkdir(parents=True, exist_ok=True)

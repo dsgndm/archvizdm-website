@@ -51,8 +51,8 @@ Para logos de clientes, sustituye el texto en `clients` y, si quieres imagen, a�
 - `assets/og.jpg` 1200 × 630: imagen por defecto al compartir (los proyectos usan su propio hero).
 - `FORM_ENDPOINT`: URL de Formspree (o similar) para enviar el formulario sin abrir el correo. Vacío = abre el cliente de correo con el brief escrito.
 
-### Idiomas (EN por defecto + ES en /es/)
-`python3 build.py` genera las dos versiones. Inglés en la raíz; español en `es/` (`es/proyectos.html`, `es/precios.html`, `es/servicios/…`, `es/proyectos/<carpeta>.html`).
+### Idiomas (ES por defecto + EN en /en/)
+`python3 build.py` genera las dos versiones. Español en la raíz (`proyectos.html`, `servicios/…`, `proyectos/<carpeta>.html`, `sobre-mi.html`, `proceso.html`, `contacto.html`); inglés en `en/` (`en/projects.html`, `en/services/…`, `en/projects/<carpeta>.html`). `vercel.json` redirige las direcciones antiguas (`/es/…` y las páginas inglesas de la raíz).
 Dónde está cada texto en español:
 - `data/ui.es.json` — textos de interfaz (clave = texto en inglés, valor = español). Si añades un texto nuevo en `build.py`, el build avisa de lo que falte traducir.
 - `data/site.es.json` — servicios (incluido `slug_es`, la URL en español), tarifas, cifras, testimonios.
@@ -66,7 +66,7 @@ Selector EN / ES en la cabecera (y en el menú móvil), que lleva a la misma pá
 - **Caso de estudio y cita de cliente (opcional por proyecto):** `"story": {"challenge": "", "solution": "", "result": ""}` y `"quote": {"text": "", "name": "", "role": ""}` en `projects.json` (y su versión en `projects.es.json`).
 - **Tarifas:** formatos, extras y factores en `data/site.json` / `data/site.es.json` (`pricing`).
 - **Analítica sin cookies:** `ANALYTICS` y `ANALYTICS_ID` en `build.py` ("plausible", "umami" o "cloudflare").
-- **Página Studio:** `studio.html` / `es/estudio.html`. Retrato en `assets/brand/studio.jpg` (1200 × 1500).
+- **Sobre mí:** `sobre-mi.html` / `en/about.html`. Retrato de partículas a partir de `assets/brand/portrait.png`.
 - Modo cine (vídeo y lightbox oscuros), botón de contacto fijo en móvil y enlace "saltar al contenido" ya incluidos.
 
 ### Animación

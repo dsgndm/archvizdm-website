@@ -1224,3 +1224,13 @@ html:not([data-theme="dark"]) :is(.label,.mono.blue){color:#C93208}
   .logo-h:hover .logo-tip,.logo-h:focus-visible .logo-tip{opacity:1;transform:translate(0,-50%)}
 }
 @media (max-width:1100px){.logo-tip{display:none}}
+
+/* ===== Home stack: steadier layers (no flicker) + title colours on hover ===== */
+.stk-in{will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.stk-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}
+.stk-item .hx-shade{z-index:2}
+.stk-t,.stk-go{transition:color .5s var(--ease),border-color .5s var(--ease)}
+@media (hover:hover){
+  .stk-item:hover .stk-t{color:#FF6A3D}
+  .stk-item:hover .stk-go{color:#FF6A3D;border-color:#FF6A3D}
+}

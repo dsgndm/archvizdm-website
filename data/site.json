@@ -2,24 +2,14 @@
   "_note": "Editable content for the trust section, pricing page and service pages. Anything inside [ square brackets ] is a placeholder and is shown muted on the site. Run python3 build.py after editing.",
   "stats": [
     {
-      "value": "16+",
+      "value": "20",
       "label": "Years of experience",
       "note": "Visualizing architecture, interiors and real-estate developments."
     },
     {
-      "value": "[ 000 ]",
-      "label": "Projects delivered",
-      "note": "From a single image to complete sales kits."
-    },
-    {
-      "value": "02",
-      "label": "Revision rounds included",
-      "note": "Included in every closed price, before any extra cost."
-    },
-    {
-      "value": "[ 00 ]",
-      "label": "Repeat clients",
-      "note": "Developers and studios that come back for the next phase."
+      "value": "60",
+      "label": "3D projects",
+      "note": "For clients across Spain and abroad."
     }
   ],
   "clients": [
