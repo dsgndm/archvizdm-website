@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 chrome = sys.argv[sys.argv.index("--chrome") + 1] if "--chrome" in sys.argv else None
 _cache = {}
+THUMBS = [0, 3, 6, 9, 14, 17, 18]  # pages shown as thumbnails on the home (0 = cover)
 
 
 def small(route):
@@ -40,6 +41,14 @@ def main():
                 pg.screenshot(path=str(ROOT / "assets" / "brand" / "portfolio-cover.png"), clip={"x": 0, "y": 0, "width": 1920, "height": 1080})
                 Image.open(ROOT / "assets" / "brand" / "portfolio-cover.png").convert("RGB").resize((1200, 675), Image.LANCZOS).save(ROOT / "assets" / "brand" / "portfolio-cover.jpg", quality=82)
                 (ROOT / "assets" / "brand" / "portfolio-cover.png").unlink()
+            if lang == "es":  # page thumbnails for the home band
+                secs = pg.query_selector_all(".pg")
+                for k, idx in enumerate(THUMBS):
+                    if idx < len(secs):
+                        png = ROOT / "assets" / "brand" / f"portfolio-p{k + 1}.png"
+                        secs[idx].screenshot(path=str(png))
+                        Image.open(png).convert("RGB").resize((800, 450), Image.LANCZOS).save(png.with_suffix(".jpg"), quality=80)
+                        png.unlink()
             out = ROOT / f"archvizdm-portfolio-{lang}.pdf"
             pg.pdf(path=str(out), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
             print(f"{out.name}: {out.stat().st_size / 1e6:.1f} MB")

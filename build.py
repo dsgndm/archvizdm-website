@@ -93,10 +93,11 @@ PHONE = "637795740"
 SITE_URL = "https://archvizdm.com"
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
 FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL  # FormSubmit: the first message sends an activation email to this address
-# Privacy-friendly analytics (no cookies, no consent banner needed). provider: "plausible" | "umami" | "cloudflare" | ""
+# Privacy-friendly analytics (no cookies, no consent banner needed). provider: "vercel" | "plausible" | "umami" | "cloudflare" | ""
+#   vercel    -> Vercel Web Analytics (enable it in the project's Analytics tab); ANALYTICS_ID not needed
 #   plausible -> ANALYTICS_ID = your domain (e.g. "archvizdm.com")
 #   umami     -> ANALYTICS_ID = website id        cloudflare -> ANALYTICS_ID = beacon token
-ANALYTICS = ""
+ANALYTICS = "vercel"
 ANALYTICS_ID = ""
 # Micro-animations on/off (False = static site, no motion at all)
 ANIMATIONS = True
@@ -162,6 +163,9 @@ GATE = ("<script>(function(d){d.classList.add('js');"
 
 
 def analytics_tag():
+    if ANALYTICS == "vercel":
+        return ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>'
+                '<script defer src="/_vercel/insights/script.js"></script>')
     if not (ANALYTICS and ANALYTICS_ID):
         return ""
     return {
@@ -530,23 +534,39 @@ def services_strip():
 </section>"""
 
 
+PF_STYLE = "strip"  # home portfolio band: "strip" (dark band, moving page strip) | "row" (one large link line with fanned pages)
+
+
 def portfolio_band(base=""):
     """Home: download the portfolio PDF (made from the site by tools/make_pdf.py)."""
     other = "en" if LANG == "es" else "es"
     f = ROOT / pdf_name()
     size = f" · {f.stat().st_size / 1e6:.0f} MB" if f.exists() else ""
     pages = 4 + len(DATA) + len(PRINT_FULL)
-    return f"""<section class="pf-band">
-  <div class="wrap pf-grid rv">
-    <a class="pf-cover" href="{ab(base)}{pdf_name()}" download><img src="{ab(base)}assets/brand/portfolio-cover.jpg" alt="{t("Portfolio cover")}" width="1200" height="675" loading="lazy"></a>
-    <div class="pf-txt">
-      <span class="mono label">({t("Portfolio PDF")})</span>
-      <h2 class="pf-h">{t("Take the portfolio with you")}</h2>
-      <p>{t("A selection of projects, services and process in one PDF, ready to share with your team or your client.")}</p>
-      <div class="pf-acts"><a class="btn" href="{ab(base)}{pdf_name()}" download>{t("Download PDF")} <span class="ar">↓</span></a><a class="ulink" href="{ab(base)}{pdf_name(other)}" download>{"English version" if other == "en" else "Versión en español"} ↓</a></div>
-      <span class="pf-meta mono">PDF · {pages} {t("pages")}{size}</span>
-    </div>
+    meta = f"PDF · {pages} {t('pages')}{size}"
+    href, href_o = f"{ab(base)}{pdf_name()}", f"{ab(base)}{pdf_name(other)}"
+    other_l = "English version" if other == "en" else "Versión en español"
+    thumbs = [f"{ab(base)}assets/brand/portfolio-p{k}.jpg" for k in range(1, 8) if (ROOT / "assets" / "brand" / f"portfolio-p{k}.jpg").exists()]
+    if PF_STYLE == "row":
+        fan = "".join(f'<img src="{u}" alt="" width="800" height="450" loading="lazy" style="--k:{k}">' for k, u in enumerate(thumbs[:3]))
+        return f"""<section class="pf-row">
+  <div class="wrap">
+    <a class="pfr rv" href="{href}" download>
+      <span class="pfr-l"><span class="mono label">({t("Portfolio PDF")})</span><span class="pfr-t">{t("Download the portfolio")} <span class="ar">↓</span></span><span class="pfr-m mono">{meta}</span></span>
+      <span class="pfr-fan" aria-hidden="true">{fan}</span>
+    </a>
+    <a class="pfr-o mono ulink" href="{href_o}" download>{other_l} ↓</a>
   </div>
+</section>"""
+    strip = "".join(f'<img src="{u}" alt="" width="800" height="450" loading="lazy">' for u in thumbs)
+    return f"""<section class="pf-strip">
+  <div class="wrap pfs-top rv">
+    <div><span class="mono label">({t("Portfolio PDF")})</span><h2 class="pfs-h">{t("The portfolio, in one PDF")}</h2></div>
+    <div class="pfs-r"><p>{t("A selection of projects, services and process, ready to share with your team or your client.")}</p>
+      <div class="pf-acts"><a class="btn" href="{href}" download>{t("Download PDF")} <span class="ar">↓</span></a><a class="ulink" href="{href_o}" download>{other_l} ↓</a></div>
+      <span class="pf-meta mono">{meta}</span></div>
+  </div>
+  <a class="pfs-track" href="{href}" download aria-label="{t("Download PDF")}"><span class="pfs-run">{strip}{strip}</span></a>
 </section>"""
 
 
