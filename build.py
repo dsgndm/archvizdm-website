@@ -90,7 +90,7 @@ EMAIL = "dsgndm@proton.me"
 PHONE = "637795740"
 # Public address of the site, no trailing slash (e.g. "https://archvizdm.com"). Needed for canonical URLs,
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
-SITE_URL = ""
+SITE_URL = "https://archvizdm.com"
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
 FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL  # FormSubmit: the first message sends an activation email to this address
 # Privacy-friendly analytics (no cookies, no consent banner needed). provider: "plausible" | "umami" | "cloudflare" | ""

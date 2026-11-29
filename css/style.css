@@ -1342,3 +1342,16 @@ html[data-theme="dark"] .deal-in{background:#F03C0E}
 html[data-theme="dark"] .deal-in .label{color:#fff}
 html[data-theme="dark"] .deal-i{background:#fff;color:#F03C0E}
 @media (max-width:900px){.deal-grid{grid-template-columns:1fr}.deal-h{white-space:normal}}
+
+/* ===== Closing: intense orange band + dark footer ===== */
+html .cta-band{background:#F03C0E!important}
+html .ft2{background:#0E1120!important;color:#fff}
+html[data-theme="dark"] .ft2{background:#080808!important}
+html .ft2 .ft-bottom{color:rgba(255,255,255,.6)}
+html .ft2 .ft-bottom a{color:rgba(255,255,255,.75)}
+html .ft2 .ft-nav a:hover,html .ft2 .ft-bottom a:hover{color:#FF6A3D}
+html .ft2 .ft-logo .logo-w{display:none!important}
+html .ft2 .ft-logo .logo-d{display:block!important}
+html .ft2 .ft-giant{background:rgba(255,255,255,.05)}
+html .ft2 .ft-nav a{color:#fff}
+html .ft2 .ft-logo :is(.logo-l,.logo-w){display:none!important}
