@@ -287,7 +287,7 @@ def footer(base=""):
       <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
       <nav class="ft-nav" aria-label="Footer">{links}</nav>
     </div>
-    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
+    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
   </div>
   <div class="ft-giant" aria-hidden="true"></div>
 </footer>
@@ -530,6 +530,26 @@ def services_strip():
 </section>"""
 
 
+def portfolio_band(base=""):
+    """Home: download the portfolio PDF (made from the site by tools/make_pdf.py)."""
+    other = "en" if LANG == "es" else "es"
+    f = ROOT / pdf_name()
+    size = f" · {f.stat().st_size / 1e6:.0f} MB" if f.exists() else ""
+    pages = 4 + len(DATA) + len(PRINT_FULL)
+    return f"""<section class="pf-band">
+  <div class="wrap pf-grid rv">
+    <a class="pf-cover" href="{ab(base)}{pdf_name()}" download><img src="{ab(base)}assets/brand/portfolio-cover.jpg" alt="{t("Portfolio cover")}" width="1200" height="675" loading="lazy"></a>
+    <div class="pf-txt">
+      <span class="mono label">({t("Portfolio PDF")})</span>
+      <h2 class="pf-h">{t("Take the portfolio with you")}</h2>
+      <p>{t("A selection of projects, services and process in one PDF, ready to share with your team or your client.")}</p>
+      <div class="pf-acts"><a class="btn" href="{ab(base)}{pdf_name()}" download>{t("Download PDF")} <span class="ar">↓</span></a><a class="ulink" href="{ab(base)}{pdf_name(other)}" download>{"English version" if other == "en" else "Versión en español"} ↓</a></div>
+      <span class="pf-meta mono">PDF · {pages} {t("pages")}{size}</span>
+    </div>
+  </div>
+</section>"""
+
+
 def pricing_hook():
     return f"""<section class="price-hook">
   <div class="wrap ph-row rv">
@@ -606,6 +626,8 @@ def index_page():
 {services_strip()}
 
 {pricing_hook()}
+
+{portfolio_band()}
 
 {contact_section()}
 </main>
@@ -858,45 +880,84 @@ def about_page():
 """ + footer("")
 
 
+PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project (chosen for composition)
+    "villas-de-quintana": ("exterior-02.jpg", "exterior-01.jpg", "exterior-03.jpg"),
+    "perez-galdos": ("hero.jpg", "exterior-04.jpg", "interior-02.jpg"),
+    "acacio": ("hero.jpg", "exterior-02.jpg", "exterior-03.jpg"),
+    "quinta-atlantica": ("hero.jpg", "interior-03.jpg", "exterior-01.jpg"),
+    "penaherbosa-27": ("hero.jpg", "interior-04.jpg", "interior-08.jpg"),
+    "infantes-15": ("hero.jpg", "interior-02.jpg", "exterior-02.jpg"),
+    "la-gerra": ("exterior-02.jpg", "exterior-01.jpg", "interior-04.jpg"),
+    "amura": ("hero.jpg", "exterior-07.jpg", "exterior-04.jpg"),
+    "abra-de-la-marina": ("hero.jpg", "exterior-05.jpg", "exterior-04.jpg"),
+    "novalinas": ("hero.jpg", "exterior-03.jpg", "interior-01.jpg"),
+    "suances": ("hero.jpg", "exterior-03.jpg", "interior-03.jpg"),
+}
+PRINT_FULL = {"quinta-atlantica": "exterior-04.jpg", "penaherbosa-27": "interior-01.jpg", "abra-de-la-marina": "exterior-11.jpg", "acacio": "exterior-07.jpg"}  # full-bleed spreads
+
+
+def pdf_name(lang=None):
+    return f"archvizdm-portfolio-{lang or LANG}.pdf"
+
+
 def print_page():
-    """Printable 16:9 portfolio (rendered to PDF by tools/make_pdf.py). Not linked from the site."""
+    """Portfolio PDF (16:9, 1920 x 1080 px), rendered by tools/make_pdf.py from print/<lang>.html.
+    A summary of the site: cover, about, a selection of each project, services and process, contact."""
     B = "../"
-    def pimg(p, n):
-        return f'<img src="{B}assets/projects/{p["folder"]}/{n}" alt="">'
-    def existing(p, names):
-        return [n for n in names if (ROOT / "assets" / "projects" / p["folder"] / n).exists()]
-    foot = lambda k: f'<div class="foot"><span class="mut">{SITE_NAME}</span><span class="mut">{k}</span></div>'
-    pages = [f"""<section class="pg cover">
-  <div class="lbl">{t("Portfolio")}</div>
-  <h1>{t("Architecture, seen <em>before</em> it’s built.")}</h1>
-  <div class="tag"><a class="logo" href="#">{logo("../")}</a><p>{t("Architectural visualization by Diego Moreno. Stills, animation and sales material for architects, developers and interior designers.")}</p></div>
+    src = lambda p, n: f"{B}assets/projects/{p['folder']}/{n}"
+    web = SITE_URL.replace("https://", "").rstrip("/") if SITE_URL else "archvizdm.com"
+    logo_w = f'<img class="lg" src="{B}assets/brand/logo-white.svg" alt="archviz·dm">'
+    logo_k = f'<img class="lg" src="{B}assets/brand/logo.svg" alt="archviz·dm">'
+    foot = lambda k, dark=False: f'<div class="ft{" ftd" if dark else ""}"><span>archviz·dm</span><span>{k}</span></div>'
+    cover_p = next(p for p in DATA if p["folder"] == "villas-de-quintana")
+    pages = [f"""<section class="pg cov">
+  <img class="bg" src="{src(cover_p, 'hero.jpg')}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
+  <div class="cov-top">{logo_w}<span>{web}</span></div>
+  <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, seen <em>before</em> it’s built.")}</h1>
+    <p>Diego Moreno · {t("Architectural visualization")}</p></div>
 </section>"""]
-    for p in MAJOR:
-        shots = existing(p, [f"exterior-{i:02d}.jpg" for i in (1, 2)] + [f"interior-{i:02d}.jpg" for i in (1, 2)])[:3]
-        pages.append(f"""<section class="pg full">{pimg(p, 'hero.jpg')}
-  <div class="cap"><div><div class="mut">{e(p['location'])}</div><h2>{e(p['title'])}</h2></div><span class="mut">{e(p['location'])}</span></div>
+    jr = "".join(f'<div><span class="lbl">{t(g)}</span><p>{" · ".join(e(n) for n, _ in items)}</p></div>' for g, items in JOURNEY)
+    svcs = "".join(f'<li><b>{e(x["short"])}</b><span>{e(x["lead"])}</span></li>' for x in SVCS[:4])
+    pages.append(f"""<section class="pg about">
+  <div class="ab-l"><span class="lbl">({t("About")})</span><h2>{t("One person,<br>start to finish.")}</h2>
+    <p class="big">{t("Drawings become images that are <em>understood, felt</em> and approved.")}</p>
+    <p>{t("Over 20 years visualizing architecture and over 60 3D projects for clients across Spain and abroad: some of the most prestigious architecture studios, real-estate developers and construction companies.")}</p>
+    <div class="figs"><div><b>20+</b><span>{t("years of experience")}</span></div><div><b>60+</b><span>{t("3D projects")}</span></div></div></div>
+  <div class="ab-r"><span class="lbl">({t("Services")})</span><ul class="svc">{svcs}</ul>
+    <span class="lbl">({t("Path")})</span><div class="jr">{jr}</div></div>
+  {foot(t("About"))}
 </section>""")
-        if p.get("brief"):
-            gallery = "".join(pimg(p, n) for n in shots)
-            pages.append(f"""<section class="pg ptext">
-  <div class="col"><div class="lbl">({t("Brief")})</div><p>{e(p['brief'])}</p><div class="lbl">({t("Approach")})</div><p>{e(p['approach'])}</p>
-    <dl><dt>{t("Location")}</dt><dd>{e(p['location'])}</dd><dt>{t("Software")}</dt><dd>{e(p['software'])}</dd></dl></div>
-  <div class="shots">{gallery}</div>{foot(e(p['title']))}
+    for p in DATA:
+        picks = [n for n in PRINT_PICKS.get(p["folder"], ("hero.jpg",)) if (ROOT / "assets" / "projects" / p["folder"] / n).exists()]
+        if p["folder"] in PRINT_FULL:
+            pages.append(f"""<section class="pg full"><img class="bg" src="{src(p, PRINT_FULL[p['folder']])}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
+  <div class="full-cap"><span class="lbl">{e(p['location'])}</span><h2>{e(p['title'])}</h2></div>
 </section>""")
-    cards = "".join(f'<div>{pimg(p, "index.jpg")}<div class="cap"><span>{e(p["title"])}</span><span class="mut">{e(t(p["type"]))}</span></div></div>' for p in MINOR)
-    if MINOR: pages.append(f"""<section class="pg alt"><div class="lbl">({t("Archive")})</div><h2 style="margin-top:20px">{t("More<br>projects").replace("<br>", " ")}</h2><div class="agrid">{cards}</div></section>""")
-    svc = "".join(f'<div><h3>{e(x["short"])}</h3><p>{e(x["lead"])}</p></div>' for x in SVCS[:4])
-    pages.append(f"""<section class="pg"><div class="lbl">({t("Services")})</div><h2 style="margin-top:20px">{t("What<br>I do")}</h2><div class="svcs">{svc}</div>{foot(t("Services"))}</section>""")
-    web = (SITE_URL.replace("https://", "").replace("http://", "").rstrip("/") + "/" + ("en" if LANG == "en" else "")).rstrip("/") if SITE_URL else MAIN_SITE.replace("https://", "")
-    pages.append(f"""<section class="pg alt contact-pg"><div class="lbl">({t("Contact")})</div>
-  <div class="big">{t("Have a project in <em>mind?</em>")}</div>
-  <div class="rows"><div><span class="mut">Email</span><b>{e(EMAIL)}</b></div><div><span class="mut">{t("Phone")}</span><b>{e(PHONE)}</b></div><div><span class="mut">Web</span><b>{e(web)}</b></div></div>
+        side = "".join(f'<div class="ph"><img src="{src(p, n)}" alt=""></div>' for n in picks[1:3])
+        scope = " · ".join(t(s) for s, ok in (("Exteriors", p["exterior"]), ("Interiors", p["interior"]), ("Animation", p.get("video"))) if ok)
+        pages.append(f"""<section class="pg proj">
+  <div class="ph main"><img src="{src(p, picks[0])}" alt=""></div>
+  <div class="pr">
+    <div class="pr-t"><span class="lbl">{e(p['location'])}</span><h3>{e(p['title'])}</h3><p>{e(p['summary'])}</p><span class="sc">{scope}</span></div>
+    {side}
+  </div>
+</section>""")
+    steps = "".join(f'<li><b>{n + 1:02d}</b><span>{t(h)}</span><i>{t(o)}</i></li>' for n, (h, d, o) in enumerate(PHASES))
+    pages.append(f"""<section class="pg proc">
+  <span class="lbl">({t("Process")})</span><h2>{t("From the plans to the image")}</h2>
+  <ol class="steps">{steps}</ol>
+  {foot(t("Process"), True)}
+</section>""")
+    pages.append(f"""<section class="pg ctc">
+  <div class="cov-top">{logo_w}<span>{web}</span></div>
+  <div><h2>{t("Have a project in <em>mind?</em>")}</h2>
+  <div class="rows"><div><span>Email</span><b>{e(EMAIL)}</b></div><div><span>Web</span><b>{web}</b></div><div><span>{t("Base")}</span><b>Santander · {t("Spain")}</b></div></div></div>
 </section>""")
     return f"""<!doctype html>
 <html lang="{LANG}">
-<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{SITE_NAME} — {t("Portfolio")}</title>
-<link rel="stylesheet" href="{B}css/style.css"><link rel="stylesheet" href="{B}css/print.css"></head>
-<body id="page">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>archviz·dm — {t("Portfolio")}</title>
+<link rel="stylesheet" href="{B}css/print.css"></head>
+<body>
 {"".join(pages)}
 </body>
 </html>

@@ -74,3 +74,7 @@ Micro-animaciones: revelado de imágenes (máscara), titulares palabra a palabra
 Se desactivan solas con `prefers-reduced-motion`. Para apagarlas del todo: `ANIMATIONS = False` en `build.py` y `python3 build.py`.
 
 Logo: constante `LOGO` en `build.py`. Contacto y enlaces: cabecera de `build.py`.
+
+
+### Portfolio en PDF
+`python3 build.py && python3 tools/make_pdf.py` genera `archvizdm-portfolio-es.pdf` y `archvizdm-portfolio-en.pdf` (16:9) desde `print/es.html` y `print/en.html`, y la portada `assets/brand/portfolio-cover.jpg` que usa la home. Las fotos de cada proyecto se eligen en `PRINT_PICKS` y las páginas a sangre en `PRINT_FULL` (build.py). Después vuelve a ejecutar `python3 build.py` para que la home muestre el tamaño correcto del PDF.

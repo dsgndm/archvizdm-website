@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/portfolio-dsgndm-es.pdf",
+      "destination": "/archvizdm-portfolio-es.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-dsgndm-en.pdf",
+      "destination": "/archvizdm-portfolio-en.pdf",
+      "permanent": true
+    },
+    {
       "source": "/servicios/visualizacion-3d-santander.html",
       "destination": "/servicios.html",
       "permanent": true
