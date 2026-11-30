@@ -21,7 +21,7 @@ h1 em,h2 em,.big em{font-style:normal;color:var(--or)}
 .cov-top{position:absolute;left:var(--m);right:var(--m);top:60px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:#fff;z-index:2}
 .cov-b{position:absolute;left:var(--m);right:var(--m);bottom:84px;z-index:2}
 .cov-b .lbl{color:#fff;opacity:.85;margin-bottom:24px}
-.cov h1{color:#fff;font-size:132px;max-width:14ch}
+.cov h1{color:#fff;font-size:110px;white-space:nowrap;max-width:none}
 .cov h1 em{color:#fff}
 .cov-b p{margin:30px 0 0;font-size:24px;color:rgba(255,255,255,.9)}
 
@@ -46,15 +46,15 @@ h1 em,h2 em,.big em{font-style:normal;color:var(--or)}
 .full-cap .lbl{color:rgba(255,255,255,.9);margin-bottom:14px}
 .full-cap h2{color:#fff;font-size:150px}
 
-/* project composition: large image + text + two supporting shots */
-.proj{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding:var(--m)}
+/* project composition: large 16:9 image with its text below, two supporting shots on the right */
+.proj{display:grid;grid-template-columns:1100px 1fr;gap:20px;padding:72px}
+.pl{display:grid;grid-template-rows:619px 1fr;gap:28px;min-height:0}
 .ph{position:relative;overflow:hidden;background:#dfe3ea}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.main{height:100%}
-.pr{display:grid;grid-template-rows:auto 1fr 1fr;gap:20px;min-height:0}
-.pr-t{padding:4px 0 12px}
-.pr-t h3{font-size:68px;margin:12px 0 18px;white-space:nowrap}
-.pr-t p{margin:0 0 16px;font-size:19px;line-height:1.5;max-width:40ch}
+.pr{display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}
+.pr-t{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
+.pr-t h3{font-size:64px;margin:12px 0 0;white-space:nowrap}
+.pr-t p{margin:4px 0 14px;font-size:19px;line-height:1.5;max-width:44ch}
 .sc{font-size:15px;color:var(--muted)}
 
 /* process */
@@ -69,7 +69,7 @@ h1 em,h2 em,.big em{font-style:normal;color:var(--or)}
 
 /* contact */
 .ctc{background:var(--or);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:96px}
-.ctc h2{color:#fff;font-size:140px;max-width:12ch}
+.ctc h2{color:#fff;font-size:124px;white-space:nowrap;max-width:none}
 .ctc h2 em{color:var(--dark)}
 .rows{display:flex;gap:110px;margin-top:70px}
 .rows span{display:block;font-size:17px;color:rgba(255,255,255,.75);margin-bottom:8px}

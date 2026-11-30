@@ -936,7 +936,7 @@ def about_page():
 
 
 PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project (chosen for composition)
-    "villas-de-quintana": ("exterior-02.jpg", "exterior-01.jpg", "exterior-03.jpg"),
+    "villas-de-quintana": ("exterior-02.jpg", "exterior-01.jpg", "exterior-04.jpg"),
     "perez-galdos": ("hero.jpg", "exterior-04.jpg", "interior-02.jpg"),
     "acacio": ("hero.jpg", "exterior-02.jpg", "exterior-03.jpg"),
     "quinta-atlantica": ("hero.jpg", "interior-03.jpg", "exterior-01.jpg"),
@@ -948,6 +948,7 @@ PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project 
     "novalinas": ("hero.jpg", "exterior-03.jpg", "interior-01.jpg"),
     "suances": ("hero.jpg", "exterior-03.jpg", "interior-03.jpg"),
 }
+PRINT_POS = {}  # (folder, image) -> CSS object-position, to fine-tune a crop in the PDF
 PRINT_FULL = {"quinta-atlantica": "exterior-04.jpg", "penaherbosa-27": "interior-01.jpg", "abra-de-la-marina": "exterior-11.jpg", "acacio": "exterior-07.jpg"}  # full-bleed spreads
 
 
@@ -968,7 +969,7 @@ def print_page():
     pages = [f"""<section class="pg cov">
   <img class="bg" src="{src(cover_p, 'hero.jpg')}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
   <div class="cov-top">{logo_w}<span>{web}</span></div>
-  <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, seen <em>before</em> it’s built.")}</h1>
+  <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, <em>before</em> it’s built.")}</h1>
     <p>Diego Moreno · {t("Architectural visualization")}</p></div>
 </section>"""]
     jr = "".join(f'<div><span class="lbl">{t(g)}</span><p>{" · ".join(e(n) for n, _ in items)}</p></div>' for g, items in JOURNEY)
@@ -988,14 +989,14 @@ def print_page():
             pages.append(f"""<section class="pg full"><img class="bg" src="{src(p, PRINT_FULL[p['folder']])}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
   <div class="full-cap"><span class="lbl">{e(p['location'])}</span><h2>{e(p['title'])}</h2></div>
 </section>""")
-        side = "".join(f'<div class="ph"><img src="{src(p, n)}" alt=""></div>' for n in picks[1:3])
+        side = "".join(f'<div class="ph"><img src="{src(p, n)}" alt="" style="object-position:{PRINT_POS.get((p["folder"], n), "50% 50%")}"></div>' for n in picks[1:3])
         scope = " · ".join(t(s) for s, ok in (("Exteriors", p["exterior"]), ("Interiors", p["interior"]), ("Animation", p.get("video"))) if ok)
         pages.append(f"""<section class="pg proj">
-  <div class="ph main"><img src="{src(p, picks[0])}" alt=""></div>
-  <div class="pr">
-    <div class="pr-t"><span class="lbl">{e(p['location'])}</span><h3>{e(p['title'])}</h3><p>{e(p['summary'])}</p><span class="sc">{scope}</span></div>
-    {side}
+  <div class="pl">
+    <div class="ph main"><img src="{src(p, picks[0])}" alt="" style="object-position:{PRINT_POS.get((p['folder'], picks[0]), '50% 50%')}"></div>
+    <div class="pr-t"><div><span class="lbl">{e(p['location'])}</span><h3>{e(p['title'])}</h3></div><div><p>{e(p['summary'])}</p><span class="sc">{scope}</span></div></div>
   </div>
+  <div class="pr">{side}</div>
 </section>""")
     steps = "".join(f'<li><b>{n + 1:02d}</b><span>{t(h)}</span><i>{t(o)}</i></li>' for n, (h, d, o) in enumerate(PHASES))
     pages.append(f"""<section class="pg proc">
