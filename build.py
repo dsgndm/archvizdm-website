@@ -641,10 +641,9 @@ def work_stack(n_max=4):
   <h1 class="sr-only">{t("archviz·dm — Architectural visualization")}</h1>
   <div class="stk" id="work">
 {gap.join(items)}{gap}  </div>
-  <nav class="stk-rail" aria-label="{t("Featured")}">{"".join(f'<button type="button" class="sr-b{" on" if k == 0 else ""}" data-i="{k}"><span class="sr-l">{e(p["title"])}</span><i aria-hidden="true"></i></button>' for k, p in enumerate(stack[:n_max]))}</nav>
+  <nav class="stk-rail" aria-label="{t("Featured")}">{"".join(f'<button type="button" class="sr-b{" on" if k == 0 else ""}" data-i="{k}" aria-label="{e(p["title"])}">' + "".join('<i class="sr-s" aria-hidden="true"></i>' for _ in pics(p)) + '</button>' for k, p in enumerate(stack[:n_max]))}</nav>
   <div class="stk-ov">
-    <button class="stk-next" type="button" data-next="1"><span>{t("Scroll to see more")}</span><i aria-hidden="true"></i></button>
-    <a class="stk-all" href="{pg("projects.html")}">{t("All projects")} <b>{len(DATA)}</b> <span aria-hidden="true">→</span></a>
+    <button class="stk-next" type="button" data-next="1" aria-label="{t("Scroll to see more")}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
   </div>
 </section>
 {more_work([p["folder"] for p in stack[:n_max]])}'''

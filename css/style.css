@@ -1599,3 +1599,57 @@ html[data-theme="dark"] .ln-pack .deal-in .deal-i{background:transparent;color:#
 .sr-b:hover i{width:26px}
 .sr-b.on i{width:40px}
 @media (max-width:700px){.stk-cap{padding-left:40px}.sr-b i{width:10px}.sr-b.on i{width:22px}.sr-b:hover i{width:16px}}
+
+/* ===== Home stack: lines above the title (aligned with the logo), arrow on the right at title height ===== */
+.stk-cap{padding-left:0}
+.stk-rail{left:var(--pad);flex-direction:row;align-items:center;gap:8px}
+.sr-b{padding:8px 0}
+.sr-b i{width:22px;height:2px}
+.sr-b:hover i{width:30px}
+.sr-b.on i{width:48px}
+.stk-ov{height:auto;bottom:auto}
+.stk-next{position:fixed;left:auto;right:var(--pad);bottom:auto;transform:none;z-index:31;animation:none;transition:opacity .5s var(--ease)}
+.stk-next i{width:46px;height:46px}
+.stk-next i::after{top:14px;width:10px;height:10px}
+@keyframes stkBob{0%,100%{top:13px}50%{top:19px}}
+@media (max-width:700px){.stk-cap{padding-left:0}.sr-b i{width:16px}.sr-b.on i{width:32px}.stk-next{left:auto;align-items:center}.stk-next i{width:40px;height:40px}.stk-next i::after{top:12px}}
+.stk-ov{z-index:auto;position:static;height:0}
+@media (max-width:700px){.stk-cap{padding-right:56px}}
+
+/* ===== Home rail v3: rows (projects) × segments (slides) ===== */
+.stk-rail{flex-direction:column;align-items:flex-start;gap:4px}
+.sr-b{display:flex;flex-direction:row;gap:4px;padding:4px 0;opacity:.45;transition:opacity .4s var(--ease)}
+.sr-b:hover{opacity:.8}
+.sr-b.on{opacity:1}
+.sr-s{position:relative;display:block;width:18px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sr-b.on .sr-s{width:26px}
+.sr-b.done .sr-s{background:rgba(255,255,255,.75)}
+.sr-s::after{content:"";position:absolute;inset:0;background:#FF6A3D;transform:scaleX(0);transform-origin:left}
+.sr-s.full::after{transform:none;background:#fff}
+.sr-s.run::after{animation:srFill 4.2s linear forwards}
+.sr-s.hold::after{animation-play-state:paused}
+@keyframes srFill{to{transform:scaleX(1)}}
+.sr-b i:not(.sr-s){display:none}
+@media (max-width:700px){.sr-s{width:12px}.sr-b.on .sr-s{width:18px}}
+@media (prefers-reduced-motion:reduce){.sr-s.run::after{animation:none;transform:none}}
+.stk-rail .sr-b i.sr-s{width:18px;height:2px;background:rgba(255,255,255,.35);transition:width .4s var(--ease)}
+.stk-rail .sr-b.on i.sr-s{width:26px;background:rgba(255,255,255,.35)}
+.stk-rail .sr-b.done i.sr-s{background:rgba(255,255,255,.75)}
+.stk-rail .sr-b:hover i.sr-s{width:22px}
+.stk-rail .sr-b.on:hover i.sr-s{width:26px}
+@media (max-width:700px){.stk-rail .sr-b i.sr-s{width:12px}.stk-rail .sr-b.on i.sr-s{width:18px}}
+.sr-b{opacity:.7}
+.stk-rail .sr-b i.sr-s,.stk-rail .sr-b.on i.sr-s{background:rgba(255,255,255,.42);box-shadow:0 0 6px rgba(0,0,0,.25)}
+.stk-rail .sr-b.done .sr-s::after{animation:none;transform:none;background:rgba(255,255,255,.9)}
+/* arrow instead of chevron */
+.stk-next i{display:grid;place-items:center;color:#fff}
+.stk-next i::after{display:none}
+.stk-next svg{animation:stkArrow 1.8s ease-in-out infinite}
+.stk-next:hover i{color:#0E1120}
+@keyframes stkArrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.stk-next svg{animation:none}}
+/* "Ver proyecto": underline draws in on hover, like the menu */
+.stk-go{position:relative;border-bottom:0!important;padding-bottom:4px}
+.stk-go::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.stk-item:hover .stk-go::after,.stk-item:focus-visible .stk-go::after{transform:scaleX(1)}
+@media (hover:none){.stk-go::after{transform:scaleX(1);opacity:.6}}
