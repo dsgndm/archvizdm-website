@@ -1557,3 +1557,45 @@ html[data-theme="dark"] .ln-pack .deal-in .deal-i{background:transparent;color:#
 .rules li,.rules li:nth-child(2),.rules li:nth-child(3){background:transparent;color:var(--ink);border:1px solid var(--hair)}
 .rules li:nth-child(2){border-color:var(--blue)}
 .rules li:nth-child(2) b{color:var(--blue)}
+
+/* ===== Home: make it obvious there is more below the first screen ===== */
+.stk-sec{position:relative}
+.stk-n{grid-column:1/-1;font-size:12.5px;color:rgba(255,255,255,.82);margin-bottom:4px}
+.stk-ov{position:absolute;left:0;right:0;top:0;height:100svh;z-index:1;pointer-events:none}
+.stk-next,.stk-all{pointer-events:auto}
+.stk-next{position:absolute;left:50%;bottom:clamp(12px,2.2vh,24px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;font-size:12.5px;cursor:pointer;opacity:.9;animation:mgIn 1.6s var(--ease) .9s both}
+.stk-next i{display:block;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:50%;position:relative;transition:background .3s,border-color .3s}
+.stk-next i::after{content:"";position:absolute;left:50%;top:9px;width:8px;height:8px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:translateX(-50%) rotate(45deg);animation:stkBob 1.8s ease-in-out infinite}
+.stk-next:hover i{background:#fff}
+.stk-next:hover i::after{border-color:#0E1120}
+@keyframes stkBob{0%,100%{top:8px}50%{top:13px}}
+.stk-all{position:absolute;right:var(--pad);top:calc(var(--hh,72px) + 18px);display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;padding:9px 14px;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);background:rgba(14,17,32,.18);transition:background .3s,border-color .3s;animation:mgIn 1.6s var(--ease) 1.1s both}
+.stk-all b{font-weight:400;color:#FF6A3D}
+.stk-all:hover{background:rgba(14,17,32,.45);border-color:#fff}
+@media (max-width:700px){.stk-all{top:auto;bottom:clamp(14px,2.4vh,26px);right:var(--pad);font-size:12.5px;padding:7px 11px}.stk-next{left:var(--pad);transform:none;align-items:flex-start}.stk-next span{display:none}}
+@media (prefers-reduced-motion:reduce){.stk-next,.stk-all,.stk-next i::after{animation:none}}
+.stk-ov{transition:opacity .5s var(--ease)}
+
+/* ===== Home: side rail with one line per featured project ===== */
+.stk-rail{position:fixed;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.stk-rail.show{opacity:1;pointer-events:auto}
+.sr-b{display:flex;align-items:center;gap:12px;padding:6px;background:none;border:0;cursor:pointer;color:#fff;font:inherit}
+.sr-b i{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.55);transition:width .5s var(--ease),background .4s}
+.sr-l{font-size:12.5px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .4s var(--ease),transform .4s var(--ease);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.sr-b:hover i{background:#fff;width:34px}
+.sr-b:hover .sr-l,.sr-b.on .sr-l{opacity:1;transform:none}
+.sr-b.on i{width:52px;background:#FF6A3D}
+.sr-b.done i{background:rgba(255,255,255,.9)}
+@media (max-width:700px){.stk-rail{right:8px}.sr-l{display:none}.sr-b{padding:5px 4px}.sr-b i{width:14px}.sr-b.on i{width:28px}}
+@media (prefers-reduced-motion:reduce){.sr-b i,.sr-l{transition:none}}
+
+/* ===== Home stack, simplified: title + "view project" below; rail on the left, level with the title ===== */
+.stk-cap{grid-template-columns:1fr;padding-left:clamp(64px,6vw,92px);row-gap:14px}
+.stk-go{grid-column:1;grid-row:auto;justify-self:start}
+.stk-rail{right:auto;left:calc(var(--pad) - 6px);top:0;transform:none;align-items:flex-start}
+.sr-l{display:none}
+.sr-b{flex-direction:row}
+.sr-b i{width:16px}
+.sr-b:hover i{width:26px}
+.sr-b.on i{width:40px}
+@media (max-width:700px){.stk-cap{padding-left:40px}.sr-b i{width:10px}.sr-b.on i{width:22px}.sr-b:hover i{width:16px}}

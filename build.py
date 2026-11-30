@@ -631,16 +631,21 @@ def work_stack(n_max=4):
         ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
                       f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
                       f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
-        hint = f'<span class="stk-hint" aria-hidden="true">{t("Scroll")}</span>' if n == 0 else ""
+        hint = ""
         items.append(f'''    <a class="stk-item on-img{" stk-first" if n == 0 else ""}" href="{href(p)}" style="z-index:{n + 1}">
       <span class="stk-in">{ims}</span><span class="stk-dim" aria-hidden="true"></span><span class="hx-shade" aria-hidden="true"></span>
-      <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-m">{e(p["location"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
+      <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
     </a>''')
     gap = '\n    <div class="stk-gap" aria-hidden="true"></div>\n'
     return f'''<section class="stk-sec" id="top">
   <h1 class="sr-only">{t("archviz·dm — Architectural visualization")}</h1>
   <div class="stk" id="work">
 {gap.join(items)}{gap}  </div>
+  <nav class="stk-rail" aria-label="{t("Featured")}">{"".join(f'<button type="button" class="sr-b{" on" if k == 0 else ""}" data-i="{k}"><span class="sr-l">{e(p["title"])}</span><i aria-hidden="true"></i></button>' for k, p in enumerate(stack[:n_max]))}</nav>
+  <div class="stk-ov">
+    <button class="stk-next" type="button" data-next="1"><span>{t("Scroll to see more")}</span><i aria-hidden="true"></i></button>
+    <a class="stk-all" href="{pg("projects.html")}">{t("All projects")} <b>{len(DATA)}</b> <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 {more_work([p["folder"] for p in stack[:n_max]])}'''
 

@@ -820,7 +820,7 @@ var DM_ES = document.documentElement.lang === "es";
   function fit() {
     ts.forEach(function (el) {
       el.style.fontSize = "";
-      var room = el.parentNode.clientWidth, w = el.scrollWidth;
+      var pc = getComputedStyle(el.parentNode), room = el.parentNode.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight), w = el.scrollWidth;
       if (w > room) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / w * .98) + "px";
     });
   }
@@ -899,6 +899,48 @@ var DM_ES = document.documentElement.lang === "es";
         tabs.forEach(function (x, k) { x.classList.toggle("on", k === i); x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
         ims.forEach(function (x, k) { if (k === i) x.loading = "eager"; x.classList.toggle("on", k === i); });
       });
+    });
+  });
+})();
+
+/* ===== Home: "scroll to see more" jumps to the next featured screen ===== */
+(function () {
+  "use strict";
+  var b = document.querySelector(".stk-next"); if (!b) return;
+  b.addEventListener("click", function () {
+    var items = document.querySelectorAll(".stk-item");
+    var nx = items[1] || document.querySelector(".more-work");
+    var y = nx ? nx.getBoundingClientRect().top + window.scrollY : window.innerHeight;
+    window.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  /* fade the overlay out once the visitor has started scrolling */
+  var ov = document.querySelector(".stk-ov");
+  window.addEventListener("scroll", function () { ov.style.opacity = window.scrollY > window.innerHeight * .35 ? "0" : "1"; }, { passive: true });
+})();
+
+/* ===== Home: side rail — which featured project you are on, and how many are left ===== */
+(function () {
+  "use strict";
+  var rail = document.querySelector(".stk-rail"); if (!rail) return;
+  var bs = [].slice.call(rail.querySelectorAll(".sr-b")), items = [].slice.call(document.querySelectorAll(".stk-item")), stk = document.querySelector(".stk");
+  var raf = 0;
+  function upd() {
+    raf = 0;
+    var vh = window.innerHeight, r = stk.getBoundingClientRect(), cur = 0;
+    rail.classList.toggle("show", r.top < vh * .5 && r.bottom > vh * .6);
+    items.forEach(function (it, k) { if (it.getBoundingClientRect().top <= vh * .5) cur = k; });
+    bs.forEach(function (b, k) { b.classList.toggle("on", k === cur); b.classList.toggle("done", k < cur); b.setAttribute("aria-current", k === cur ? "true" : "false"); });
+    /* keep the rail level with the current title */
+    var tt = items[cur] && items[cur].querySelector(".stk-t");
+    if (tt) { var tr = tt.getBoundingClientRect(); rail.style.top = Math.round(tr.top + tr.height / 2 - rail.offsetHeight / 2) + "px"; }
+  }
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener("resize", upd); upd();
+  bs.forEach(function (b, k) {
+    b.addEventListener("click", function () {
+      var it = items[k]; if (!it) return;
+      var y = it.offsetTop + stk.getBoundingClientRect().top + window.scrollY - stk.offsetTop;
+      window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   });
 })();
