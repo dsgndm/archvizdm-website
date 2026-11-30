@@ -983,6 +983,8 @@ var DM_ES = document.documentElement.lang === "es";
   var n = ims.length, k = 0, DUR = 5000, tm = null, left = DUR, started = 0, inView = true, hover = false;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   hs.style.setProperty("--hs-dur", DUR / 1000 + "s");
+  var zoomMQ = matchMedia("(min-width:901px),(orientation:landscape)");
+  var t0 = [Date.now()];
   function paint(restart) {
     ts.forEach(function (t, i) { var on = i === k; t.classList.toggle("on", on); if (on) { t.removeAttribute("tabindex"); t.removeAttribute("aria-hidden"); } else { t.setAttribute("tabindex", "-1"); t.setAttribute("aria-hidden", "true"); } });
     ss.forEach(function (s, i) {
@@ -993,9 +995,11 @@ var DM_ES = document.documentElement.lang === "es";
   }
   function go(i) {
     if (i === k) return;
-    ims.forEach(function (x) { x.classList.remove("was", "intro"); });
+    ims.forEach(function (x) { x.classList.remove("was", "intro"); x.style.animation = ""; });
+    /* the outgoing image keeps zooming while the next one wipes in: same animation, resumed where it was */
+    if (zoomMQ.matches && !reduce) ims[k].style.animation = "hsZoom 7.5s linear both";   /* same name: the running zoom carries on */
     ims[k].classList.remove("on"); ims[k].classList.add("was");
-    k = (i + n) % n; ims[k].loading = "eager"; ims[k].classList.add("on");
+    k = (i + n) % n; ims[k].loading = "eager"; ims[k].classList.add("on"); t0[k] = Date.now();
     if (ims[(k + 1) % n]) ims[(k + 1) % n].loading = "eager";
     left = DUR; paint(true); schedule();
   }
@@ -1006,10 +1010,6 @@ var DM_ES = document.documentElement.lang === "es";
     tm = setTimeout(function () { go(k + 1); }, left);
   }
   function pause() { if (tm) { clearTimeout(tm); tm = null; left = Math.max(300, left - (Date.now() - started)); } hs.classList.add("paused"); }
-  hs.addEventListener("mouseenter", function () { hover = true; pause(); });
-  hs.addEventListener("mouseleave", function () { hover = false; schedule(); });
-  hs.addEventListener("focusin", function () { hover = true; pause(); });
-  hs.addEventListener("focusout", function () { hover = false; schedule(); });
   ss.forEach(function (s) { s.addEventListener("click", function () { go(+s.dataset.i); }); });
   new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) schedule(); else pause(); }, { threshold: .3 }).observe(hs);
   var nx = hs.querySelector(".hs-next");

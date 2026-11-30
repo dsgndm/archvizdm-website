@@ -595,7 +595,8 @@ def pricing_hook():
 </section>"""
 
 
-HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "quinta-atlantica"]  # projects on the home, in this order
+HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acacio"]
+HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
 def more_work(skip):
@@ -622,7 +623,8 @@ def more_work(skip):
 def hero_slider():
     """Home: one full-screen hero that cycles through the featured projects, one image each (js/main.js, .hs)."""
     stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
-    ims = "".join(f'<img class="stk-img{" on intro" if k == 0 else ""}" src="{img(p, "hero.jpg")}"{rs(p, "hero.jpg", "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{e(p["title"])}" width="2400" height="1350"{" fetchpriority=\"high\"" if k == 0 else " loading=\"lazy\""} decoding="async">' for k, p in enumerate(stack))
+    hi = lambda p: HOME_HERO_IMG.get(p["folder"], "hero.jpg")
+    ims = "".join(f'<img class="stk-img{" on intro" if k == 0 else ""}" src="{img(p, hi(p))}"{rs(p, hi(p), "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{e(p["title"])}" width="2400" height="1350"{" fetchpriority=\"high\"" if k == 0 else " loading=\"lazy\""} decoding="async">' for k, p in enumerate(stack))
     segs = "".join(f'<button type="button" class="hs-s{" on" if k == 0 else ""}" data-i="{k}" aria-label="{e(p["title"])}"><i></i></button>' for k, p in enumerate(stack))
     titles = "".join(f'<a class="hs-t{" on" if k == 0 else ""}" href="{href(p)}"{"" if k == 0 else " tabindex=\"-1\" aria-hidden=\"true\""}><span class="stk-t">{e(p["title"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></a>' for k, p in enumerate(stack))
     return f"""<section class="hs on-img" id="top">
@@ -630,8 +632,7 @@ def hero_slider():
   <div class="hs-cap">
     <h1 class="hs-h1">{t("Architectural visualization and 3D renders")}</h1>
     <div class="hs-segs" role="group" aria-label="{t("Featured")}">{segs}</div>
-    <div class="hs-row"><div class="hs-titles">{titles}</div>
-      <button class="stk-next hs-next" type="button" aria-label="{t("Scroll to see more")}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div>
+    <div class="hs-row"><div class="hs-titles">{titles}</div></div>
   </div>
 </section>
 {more_work([p["folder"] for p in stack])}"""

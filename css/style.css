@@ -1686,3 +1686,15 @@ html[data-theme="dark"] .ln-pack .deal-in .deal-i{background:transparent;color:#
 .studio-nofig .studio-copy>div:first-child{grid-column:1;grid-row:1/span 6}
 .studio-nofig .studio-lead{font-size:clamp(28px,3vw,46px);line-height:1.15}
 @media (max-width:900px){.studio-nofig .studio-copy{grid-template-columns:1fr}.studio-nofig .studio-copy>*,.studio-nofig .studio-copy>div:first-child{grid-column:1;grid-row:auto}}
+/* hero: the incoming image always sits on top, whatever its position in the list */
+.hs .stk-img{z-index:0}
+.hs .stk-img.was{z-index:1}
+.hs .stk-img.on{z-index:2}
+/* hero: slow, steady zoom that never comes to a stop while an image is on screen */
+@keyframes hsZoom{from{transform:scale(1)}to{transform:scale(1.075)}}
+@media (min-width:901px),(orientation:landscape){
+  .hs .stk-img.on{animation:fcWipe 1.25s var(--wipe) both,hsZoom 7.5s linear both}
+  .hs .stk-img.intro.on{animation:stkFade 1.6s var(--ease) both,hsZoom 7.5s linear both}
+  .hs .stk-img.was{animation:none}
+}
+@media (prefers-reduced-motion:reduce){.hs .stk-img.on,.hs .stk-img.intro.on{animation:none}}
