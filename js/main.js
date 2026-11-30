@@ -887,3 +887,18 @@ var DM_ES = document.documentElement.lang === "es";
     });
   });
 })();
+
+/* ===== Interiors landing: room tabs ===== */
+(function () {
+  "use strict";
+  [].slice.call(document.querySelectorAll(".rooms")).forEach(function (r) {
+    var tabs = [].slice.call(r.querySelectorAll(".rm-t")), ims = [].slice.call(r.querySelectorAll(".rm-i"));
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.dataset.i;
+        tabs.forEach(function (x, k) { x.classList.toggle("on", k === i); x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+        ims.forEach(function (x, k) { if (k === i) x.loading = "eager"; x.classList.toggle("on", k === i); });
+      });
+    });
+  });
+})();

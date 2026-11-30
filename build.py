@@ -1295,7 +1295,7 @@ LANDINGS = {
         "projects": ["villas-de-quintana", "quinta-atlantica", "abra-de-la-marina", "acacio", "la-gerra", "perez-galdos"],
         "hero": ("quinta-atlantica", "exterior-04.jpg"),
         "en": {
-            "nav": "For developers", "label": "For real-estate developers",
+            "nav": "Developers", "label": "For real-estate developers",
             "title": "3D visualization for real-estate developers — archviz·dm",
             "desc": "Renders, animation and sales material to sell a development off-plan: exteriors, communal areas, show-home interiors and everything the sales campaign needs.",
             "h1": "Sell your development <em>before</em> it exists.",
@@ -1316,7 +1316,7 @@ LANDINGS = {
             "cta": "Tell me about your development",
         },
         "es": {
-            "nav": "Para promotoras", "label": "Para promotoras inmobiliarias",
+            "nav": "Promotoras", "label": "Para promotoras inmobiliarias",
             "title": "Infografías 3D para promotoras inmobiliarias — archviz·dm",
             "desc": "Infografías, animación y material comercial para vender una promoción sobre plano: exteriores, zonas comunes, interiores tipo y todo lo que necesita la campaña de venta.",
             "h1": "Vende tu promoción <em>antes</em> de que exista.",
@@ -1342,7 +1342,7 @@ LANDINGS = {
         "projects": ["perez-galdos", "infantes-15", "amura", "novalinas", "penaherbosa-27", "suances"],
         "hero": ("infantes-15", "hero.jpg"),
         "en": {
-            "nav": "For architects", "label": "For architecture studios",
+            "nav": "Architects", "label": "For architecture studios",
             "title": "Architectural visualization for architecture studios — archviz·dm",
             "desc": "Renders and animation for architecture studios: images that explain the design to clients, competition juries and planning authorities, faithful to your materials and your intent.",
             "h1": "Your project, <em>as you</em> imagined it.",
@@ -1363,7 +1363,7 @@ LANDINGS = {
             "cta": "Tell me about your project",
         },
         "es": {
-            "nav": "Para arquitectos", "label": "Para estudios de arquitectura",
+            "nav": "Arquitectos", "label": "Para estudios de arquitectura",
             "title": "Visualización arquitectónica para estudios de arquitectura — archviz·dm",
             "desc": "Infografías y animación para estudios de arquitectura: imágenes que explican el diseño a clientes, jurados de concursos y administraciones, fieles a tus materiales y a tu idea.",
             "h1": "Tu proyecto, <em>tal como</em> lo has pensado.",
@@ -1440,7 +1440,7 @@ LANDINGS.update({
         "projects": ["penaherbosa-27", "quinta-atlantica", "la-gerra", "infantes-15", "perez-galdos", "suances"],
         "hero": ("penaherbosa-27", "interior-01.jpg"),
         "en": {
-            "nav": "Interior design", "label": "For interior designers and show homes",
+            "nav": "Interior designers", "label": "For interior designers and show homes",
             "title": "Interior visualization for interior designers and show homes — archviz·dm",
             "desc": "Interior renders for interior designers, developers and virtual show homes: finishes, furniture and natural light that help to decide and to sell.",
             "h1": "Interiors you <em>want to live in</em>.",
@@ -1461,7 +1461,7 @@ LANDINGS.update({
             "cta": "Tell me about the interior",
         },
         "es": {
-            "nav": "Interiorismo", "label": "Para interioristas y pisos piloto",
+            "nav": "Interioristas", "label": "Para interioristas y pisos piloto",
             "title": "Infografías de interiores para interioristas y pisos piloto — archviz·dm",
             "desc": "Infografías de interiores para interioristas, promotoras y pisos piloto virtuales: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
             "h1": "Interiores en los que <em>apetece vivir</em>.",
@@ -1532,6 +1532,135 @@ LANDINGS.update({
 })
 
 
+EXTRA_TXT = {
+    "developers": {
+        "en": {"l": "Planned back from the launch", "h": "What to prepare at each stage",
+               "steps": [("Before the launch", "Façade, aerial view and the development’s logo: the images that open the campaign and the conversations with investors."),
+                         ("Launch", "Website, portals and brochure: show-home interiors and communal areas join the exteriors."),
+                         ("During the works", "Hoardings, social media and a short animation keep the development visible while it is built."),
+                         ("Last homes", "New views of the homes still for sale, or a night view to refresh the campaign.")],
+               "ch": "Where the images are used", "chips": ["Development website", "Property portals", "Brochure and dossier", "Hoardings and fences", "Social media", "Sales office", "Investor presentation"]},
+        "es": {"l": "Planificado desde el lanzamiento", "h": "Qué preparar en cada etapa",
+               "steps": [("Antes del lanzamiento", "Fachada, vista aérea y logo de la promoción: las imágenes que abren la campaña y las conversaciones con inversores."),
+                         ("Lanzamiento", "Web, portales y folleto: a los exteriores se suman los interiores tipo y las zonas comunes."),
+                         ("Durante la obra", "Lonas, redes sociales y una animación corta mantienen la promoción visible mientras se construye."),
+                         ("Últimas viviendas", "Vistas nuevas de las viviendas que quedan por vender, o una vista nocturna para renovar la campaña.")],
+               "ch": "Dónde se usan las imágenes", "chips": ["Web de la promoción", "Portales inmobiliarios", "Folleto y dossier", "Lonas y vallas", "Redes sociales", "Oficina de ventas", "Presentación a inversores"]},
+    },
+    "builders": {
+        "en": {"l": "Large format", "h": "Images made for the site fence", "size": "Final size of the hoarding",
+               "p": "Tell me the final size of the hoarding and the images are rendered at the resolution it needs, so they stay sharp at several metres wide.",
+               "steps": [("Tender", "One or two strong views for the offer."), ("Works", "Hoardings and fences while the building goes up."), ("Handover", "Images for the owner, the buyers and your portfolio.")]},
+        "es": {"l": "Gran formato", "h": "Imágenes pensadas para la valla de obra", "size": "Tamaño final de la lona",
+               "p": "Dime el tamaño final de la lona y las imágenes se renderizan a la resolución que necesita, para que se vean nítidas a varios metros de ancho.",
+               "steps": [("Licitación", "Una o dos vistas potentes para la oferta."), ("Obra", "Lonas y vallas mientras se levanta el edificio."), ("Entrega", "Imágenes para la propiedad, los compradores y tu portfolio.")]},
+    },
+    "architects": {
+        "en": {"l": "Competitions", "h": "Planned back from the deadline",
+               "steps": [("Submission date", "The starting point: tell me the deadline in the first contact."), ("Views agreed", "We choose together which images the panels need."),
+                         ("Camera angles approved", "Framing and atmosphere are fixed before rendering."), ("Final images", "Delivered with time to lay out the panels.")],
+               "rule_l": "Your project, your criteria", "rules": [("You decide", "Materials, framing and the final look."), ("I propose", "Camera angles, light and atmosphere."), ("We agree", "Everything before the final renders.")]},
+        "es": {"l": "Concursos", "h": "Planificado desde la fecha de entrega",
+               "steps": [("Fecha de entrega", "El punto de partida: dime la fecha en el primer contacto."), ("Vistas acordadas", "Elegimos juntos qué imágenes necesitan los paneles."),
+                         ("Encuadres aprobados", "El encuadre y la atmósfera se cierran antes de renderizar."), ("Imágenes finales", "Entregadas con tiempo para maquetar los paneles.")],
+               "rule_l": "Tu proyecto, tu criterio", "rules": [("Tú decides", "Materiales, encuadres y el aspecto final."), ("Yo propongo", "Encuadres, luz y atmósfera."), ("Lo acordamos", "Todo, antes de los renders finales.")]},
+    },
+    "luxury": {
+        "en": {"l": "Day and night", "h": "The same house, at two moments", "day": "By day", "night": "By night",
+               "p": "A high-end home is also sold at night: the lit interior, the pool and the garden lights tell a different story from the daylight view.",
+               "mat_l": "Up close", "mat_h": "Materials you can almost touch", "mats": ["Stone and marble", "Timber", "Textiles", "Glass and light"]},
+        "es": {"l": "Día y noche", "h": "La misma casa, en dos momentos", "day": "De día", "night": "De noche",
+               "p": "Una vivienda de alto standing también se vende de noche: el interior iluminado, la piscina y las luces del jardín cuentan otra historia que la vista de día.",
+               "mat_l": "De cerca", "mat_h": "Materiales que casi se pueden tocar", "mats": ["Piedra y mármol", "Madera", "Textiles", "Vidrio y luz"]},
+    },
+    "interiors": {
+        "en": {"l": "Room by room", "h": "A whole home, inside", "p": "An interior set covers every room the buyer will ask about. This is a complete example, room by room.",
+               "rooms": ["Kitchen", "Dining room", "Main bedroom", "Second bedroom", "Bathroom", "Entrance"]},
+        "es": {"l": "Estancia a estancia", "h": "Una vivienda completa, por dentro", "p": "Un conjunto de interiores recorre todas las estancias por las que preguntará el comprador. Este es un ejemplo completo, estancia a estancia.",
+               "rooms": ["Cocina", "Comedor", "Dormitorio principal", "Segundo dormitorio", "Baño", "Recibidor"]},
+    },
+}
+
+
+def landing_extra(key):
+    """A block that only one landing has."""
+    c = EXTRA_TXT.get(key, {}).get(LANG)
+    if not c:
+        return ""
+    P = lambda f: next(p for p in DATA if p["folder"] == f)
+    pic = lambda f, n, sizes="(max-width:900px) 100vw, 50vw", cls="": f'<img{cls} src="{img(P(f), n)}"{rs(P(f), n, sizes)} alt="{e(P(f)["title"])}" loading="lazy">'
+    head_ = lambda: f'<div class="sec-head rv"><div><span class="mono label">({e(c["l"])})</span><h2 class="display">{e(c["h"])}</h2></div></div>'
+    if key == "developers":
+        steps = "".join(f'<li><span class="tl-dot" aria-hidden="true"></span><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in c["steps"])
+        chips = "".join(f"<li>{e(x)}</li>" for x in c["chips"])
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <ol class="tl rv">{steps}</ol>
+  <div class="ch rv"><span class="mono label">({e(c['ch'])})</span><ul class="chips">{chips}</ul></div>
+</div></section>"""
+    if key == "builders":
+        steps = "".join(f'<li><span class="ln-n">{n + 1:02d}</span><b>{e(a)}</b><p>{e(b)}</p></li>' for n, (a, b) in enumerate(c["steps"]))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <div class="hoard rv"><div class="hoard-f">{pic("quinta-atlantica", "hero.jpg", "100vw")}<span class="hoard-w mono">← {e(c['size'])} →</span></div></div>
+  <div class="hoard-b rv"><p class="sec-sub">{e(c['p'])}</p><ol class="ph3">{steps}</ol></div>
+</div></section>"""
+    if key == "architects":
+        steps = "".join(f'<li><span class="tl-dot" aria-hidden="true"></span><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in c["steps"])
+        rules = "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c["rules"])
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <ol class="tl tl-back rv">{steps}</ol>
+  <div class="rules rv"><span class="mono label">({e(c['rule_l'])})</span><ul>{rules}</ul></div>
+</div></section>"""
+    if key == "luxury":
+        crops = [("quinta-atlantica", "interior-03.jpg", "35% 88%"), ("quinta-atlantica", "interior-08.jpg", "62% 78%"), ("quinta-atlantica", "interior-05.jpg", "55% 72%"), ("quinta-atlantica", "interior-02.jpg", "62% 38%")]
+        mats = "".join(f'<figure class="mat"><span class="mat-f"><img src="{img(P(f), n)}" alt="" loading="lazy" style="--o:{pos}"></span><figcaption>{e(lbl)}</figcaption></figure>' for (f, n, pos), lbl in zip(crops, c["mats"]))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <div class="dn rv"><figure>{pic("abra-de-la-marina", "hero.jpg")}<figcaption class="mono">{e(c['day'])}</figcaption></figure><figure>{pic("abra-de-la-marina", "exterior-11.jpg")}<figcaption class="mono">{e(c['night'])}</figcaption></figure></div>
+  <p class="sec-sub rv" style="margin-top:22px">{e(c['p'])}</p>
+  <div class="sec-head rv" style="margin-top:clamp(64px,7vw,112px)"><div><span class="mono label">({e(c['mat_l'])})</span><h2 class="display">{e(c['mat_h'])}</h2></div></div>
+  <div class="mats rv">{mats}</div>
+</div></section>"""
+    if key == "interiors":
+        rooms = list(zip(c["rooms"], ["interior-03.jpg", "interior-04.jpg", "interior-05.jpg", "interior-06.jpg", "interior-08.jpg", "interior-02.jpg"]))
+        tabs = "".join(f'<button type="button" class="rm-t{" on" if n == 0 else ""}" data-i="{n}" aria-pressed="{"true" if n == 0 else "false"}">{e(r)}</button>' for n, (r, _) in enumerate(rooms))
+        imgs = "".join(f'<img class="rm-i{" on" if n == 0 else ""}" src="{img(P("quinta-atlantica"), f)}"{rs(P("quinta-atlantica"), f, "100vw")} alt="{e(r)}" loading="lazy">' for n, (r, f) in enumerate(rooms))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <p class="sec-sub rv" style="margin:-8px 0 28px">{e(c['p'])}</p>
+  <div class="rooms rv"><div class="rm-tabs mono" role="group">{tabs}</div><div class="rm-f">{imgs}</div><span class="rm-cap mono">Quinta Atlántica · Suances</span></div>
+</div></section>"""
+    return ""
+
+
+SPOTLIGHT = {"developers": ("quinta-atlantica", ["exterior-04.jpg", "interior-03.jpg", "interior-05.jpg"]),
+             "builders": ("la-gerra", ["exterior-01.jpg", "exterior-03.jpg", "exterior-02.jpg"]),
+             "architects": ("perez-galdos", ["exterior-04.jpg", "exterior-02.jpg", "interior-01.jpg"]),
+             "interiors": ("penaherbosa-27", ["interior-04.jpg", "interior-08.jpg", "interior-02.jpg"]),
+             "luxury": ("infantes-15", ["exterior-01.jpg", "interior-01.jpg", "interior-02.jpg"])}
+
+
+def spotlight(key):
+    """Landing block: one project told as a short case (brief + approach from the project data), with three images."""
+    if key not in SPOTLIGHT:
+        return ""
+    f, pics = SPOTLIGHT[key]
+    p = next(x for x in DATA if x["folder"] == f)
+    pics = [n for n in pics if (ROOT / "assets" / "projects" / f / n).exists()][:3]
+    ims = "".join(f'<span class="sp-i sp-i{k}"><img src="{img(p, n)}"{rs(p, n, "(max-width:900px) 100vw, 40vw")} alt="{e(p["title"])}" loading="lazy"></span>' for k, n in enumerate(pics))
+    return f"""<section class="spot" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({t("Case study")})</span><h2 class="display">{e(p['title'])}</h2></div></div>
+    <div class="sp-grid rv">
+      <div class="sp-ims">{ims}</div>
+      <div class="sp-txt">
+        <span class="mono sp-loc">{e(p['location'])}</span>
+        <div><span class="mono label">({t("The brief")})</span><p>{e(p['brief'])}</p></div>
+        <div><span class="mono label">({t("The approach")})</span><p>{e(p['approach'])}</p></div>
+        <a class="ulink" href="{href(p)}">{t("See the full project")} →</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 def landing_page(key):
     """Landing for one audience (developers / architects): pitch, uses, typical set, selected projects, FAQ."""
     L = LANDINGS[key]
@@ -1568,6 +1697,8 @@ def landing_page(key):
   </div>
 </section>
 
+{landing_extra(key)}
+
 <section class="deal" style="padding-top:0">
   <div class="wrap deal-grid ln-pack">
     <div class="deal-card deal-in rv">
@@ -1578,6 +1709,8 @@ def landing_page(key):
     <div class="ln-pic rv"><img src="{img(pp, pk[1])}"{rs(pp, pk[1], '(max-width:900px) 100vw, 50vw')} alt="{e(pp['title'])}" width="1200" height="800" loading="lazy"></div>
   </div>
 </section>
+
+{spotlight(key)}
 
 <section style="padding-top:0">
   <div class="wrap">
