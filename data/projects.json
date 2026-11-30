@@ -402,9 +402,9 @@
       "client": "Inmobiliaria San Fernando",
       "software": "3ds Max · D5 Render · AutoCAD · Photoshop · Magnific",
       "summary": "A residential development in the heart of Torrelavega, shown from its pedestrian square to the living room.",
-      "description": "Novalinas is a residential building in central Torrelavega, shown at street level, by night and from inside the home.",
+      "description": "Novalinas is a residential building in central Torrelavega, shown at street level and from inside the home.",
       "brief": "A set of images to present Novalinas, a new residential building in central Torrelavega, a few metres from the cathedral, between Novalinas and San Bartolomé streets: how it fits into the city, the public space around it and what the homes offer.",
-      "approach": "The views are taken at pedestrian height so the building is read as part of the street and the new square. The terracotta façades, black metal roofs and slatted balconies are shown in daylight and at dusk, when the lit windows and the square come to life. Inside, a bright, warm interior shows the homes lived in.",
+      "approach": "The views are taken at pedestrian height so the building is read as part of the street and the new square. The terracotta façades, black metal roofs and slatted balconies are shown in morning light, with the square full of life. Inside, a bright, warm interior shows the homes lived in.",
       "card": {
         "w": 2400,
         "h": 1350,
@@ -416,8 +416,8 @@
         "full"
       ],
       "interior": [
-        "wide",
-        "tall"
+        "half",
+        "half"
       ],
       "passes": false,
       "video": null,
