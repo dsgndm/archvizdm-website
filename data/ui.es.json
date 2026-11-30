@@ -181,7 +181,7 @@
  "Previews arrive as private links or PDFs with numbered views, so every comment can point to a specific image. Final files are delivered through a download link.": "Las previsualizaciones llegan como enlaces privados o PDF con las vistas numeradas, para que cada comentario señale una imagen concreta. Los archivos finales se entregan mediante un enlace de descarga.",
  "What if the design changes after approval?": "¿Y si el diseño cambia después de la aprobación?",
  "Corrections are part of the revision rounds. Changes to the design itself mean rebuilding parts of the model, so I quote them separately and tell you before doing any extra work.": "Las correcciones forman parte de las rondas de cambios. Los cambios en el propio diseño implican rehacer partes del modelo, así que los presupuesto aparte y te aviso antes de hacer ningún trabajo extra.",
- "Case study": "Caso de estudio",
+ "Case study": "Caso",
  "Challenge": "Reto",
  "Solution": "Solución",
  "Result": "Resultado",
@@ -287,5 +287,16 @@
  "Portfolio cover": "Portada del portfolio",
  "Download the portfolio": "Descarga el portfolio",
  "The portfolio, in one PDF": "El portfolio, en un PDF",
- "A selection of projects, services and process, ready to share with your team or your client.": "Una selección de proyectos, servicios y proceso, lista para compartir con tu equipo o con tu cliente."
+ "A selection of projects, services and process, ready to share with your team or your client.": "Una selección de proyectos, servicios y proceso, lista para compartir con tu equipo o con tu cliente.",
+ "Explore": "Explora",
+ "Who it’s for": "Para quién",
+ "Architectural visualization by Diego Moreno.": "Visualización arquitectónica de Diego Moreno.",
+ "The brief": "El encargo",
+ "The approach": "El enfoque",
+ "See the full project": "Ver el proyecto completo",
+ "Featured": "Destacados",
+ "Scroll to see more": "Desliza para ver más",
+ "Architectural visualization and 3D renders": "Visualización arquitectónica e infografías 3D",
+ "Architecture, <em>before</em> it’s built.": "Arquitectura, <em>antes</em> de construirse.",
+ "Language and theme": "Idioma y tema"
 }

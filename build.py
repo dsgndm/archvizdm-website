@@ -15,7 +15,9 @@ SITE, SVCS = SITE_EN, SITE_EN["services"]
 LANG = "en"
 MISSING = set()
 SVC_ES_SLUG = {x["slug"]: x["slug_es"] for x in SITE_ES["services"]}
-ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html"}
+ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html",
+            "for-developers.html": "para-promotoras.html", "for-architects.html": "para-arquitectos.html", "luxury-homes.html": "viviendas-de-lujo.html",
+            "interior-design.html": "interiorismo.html", "construction-companies.html": "constructoras.html"}
 KINDS, DATA = CFG["kinds"], CFG["projects"]
 DATA_EN = DATA
 for _p in DATA:  # page URL = asset folder name, so both always match
@@ -251,7 +253,7 @@ def lang_links(cur):
             parts.append(f'<span class="on" aria-current="true">{l.upper()}</span>')
         else:
             parts.append(f'<a href="{target}" lang="{l}" hreflang="{l}" aria-label="{"Español" if l == "es" else "English"}">{l.upper()}</a>')
-    desk = f'<span class="lang mono">{parts[0]}<i>/</i>{parts[1]}</span>'
+    desk = f'<span class="lang mono">{parts[1]}{parts[0]}</span>'
     mob = f'<a class="mm-lang mono" href="{target}" lang="{other}" hreflang="{other}">{"Español" if other == "es" else "English"}</a>'
     return desk, mob
 
@@ -277,23 +279,34 @@ def header(base="", home=None, cur=None):
 <header class="site-header">
   <a class="logo logo-h" href="{home or '#top'}" aria-label="{SITE_NAME} — {t('home')}">{logo(base)}<span class="logo-tip" aria-hidden="true">{t("Back to top ↑") if not home else t("← Home")}</span></a>
   <nav class="nav-desktop" aria-label="Main">{nav}</nav>
-  <div class="head-right">{desk}<button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><a class="btn head-cta" href="{base}{pg('contact.html')}">{t("Let’s talk")}</a></div>
+  <div class="head-right"><div class="prefs" role="group" aria-label="{t('Language and theme')}">{desk}{'<span class="pf-sep" aria-hidden="true"></span>' if desk else ''}<button class="theme-ic" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="ti" aria-hidden="true"></span></button></div><a class="btn head-cta" href="{base}{pg('contact.html')}">{t("Let’s talk")}</a></div>
   <button class="menu-btn" type="button" aria-label="{t('Open menu')}">{t("Menu")}</button>
 </header>
-<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))}{mob}<div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><span>{t("Dark mode")}</span></div></div>
+<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))}<div class="mm-prefs">{mob}<button class="theme-ic mm-theme" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="ti" aria-hidden="true"></span><span class="tm-l">{t("Dark mode")}</span></button></div></div>
 """
 
 
+LANDING_ORDER = ["developers", "builders", "architects", "interiors", "luxury"]
+
+
 def footer(base=""):
-    nav = NAV(base)
-    links = "".join(f'<a href="{h}">{x}</a>' for x, h in nav)
+    col = lambda title, items: f'<div class="ft-col"><span class="ft-h mono">{title}</span>{"".join(f"<a href=\"{h}\">{x}</a>" for x, h in items)}</div>'
+    explore = NAV(base)
+    who = [(e(LANDINGS[k][LANG]["nav"]), f"{base}{pg(LANDINGS[k]['file'])}") for k in LANDING_ORDER if k in LANDINGS]
+    svcs = [(e(sv["short"]), f"{base}{pg('services/' + sv['slug'] + '.html')}") for sv in SVCS[:4]]
     return f"""<footer class="site-footer ft2">
   <div class="wrap">
-    <div class="ft-top">
-      <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
-      <nav class="ft-nav" aria-label="Footer">{links}</nav>
+    <div class="ft-grid">
+      <div class="ft-brand2">
+        <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
+        <p>{t("Architectural visualization by Diego Moreno.")}</p>
+        <a class="ft-pdf" href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a>
+      </div>
+      {col(t("Explore"), explore)}
+      {col(t("Who it’s for"), who)}
+      {col(t("Services"), svcs)}
     </div>
-    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
+    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
   </div>
   <div class="ft-giant" aria-hidden="true"></div>
 </footer>
@@ -357,11 +370,11 @@ def alt_thumbs(p, sizes, base=""):
     return out
 
 
-def pcard(p, base="", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", heading="h3", alts=False):
+def pcard(p, base="", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", heading="h3", alts=False, pic="index.jpg"):
     """Project card used in every project grid: image, name, location and image count. No numbers."""
     count = len(p["exterior"]) + len(p["interior"])
     return f"""      <a class="pcard" href="{href(p, base)}" data-scope="{' '.join(k for k, ok in (('ext', p['exterior']), ('int', p['interior']), ('vid', p.get('video'))) if ok)}" data-n="{idx[p['slug']]}" data-title="{e(p['title'])}" data-loc="{e(p['location'])}" data-type="{e(t(p['type']))}">
-        <span class="frame"><img src="{img(p, 'index.jpg', base)}"{rs(p, 'index.jpg', sizes, base)} alt="{e(p['title'])}" width="1200" height="800" loading="lazy">{alt_thumbs(p, sizes, base) if alts else ""}</span>
+        <span class="frame"><img src="{img(p, pic, base)}"{rs(p, pic, sizes, base)} alt="{e(p['title'])}" width="1200" height="800" loading="lazy">{alt_thumbs(p, sizes, base) if alts else ""}</span>
         <span class="pc-cap"><{heading} class="pc-t">{e(p['title'])}</{heading}><span class="ar" aria-hidden="true">→</span>
           <span class="mono pc-m">{typ(p)}{e(p['location'])}</span></span>
       </a>"""
@@ -582,7 +595,8 @@ def pricing_hook():
 </section>"""
 
 
-HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "quinta-atlantica"]  # projects on the home, in this order
+HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acacio"]
+HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
 def more_work(skip):
@@ -606,6 +620,24 @@ def more_work(skip):
 </section>"""
 
 
+def hero_slider():
+    """Home: one full-screen hero that cycles through the featured projects, one image each (js/main.js, .hs)."""
+    stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
+    hi = lambda p: HOME_HERO_IMG.get(p["folder"], "hero.jpg")
+    ims = "".join(f'<img class="stk-img{" on intro" if k == 0 else ""}" src="{img(p, hi(p))}"{rs(p, hi(p), "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{e(p["title"])}" width="2400" height="1350"{" fetchpriority=\"high\"" if k == 0 else " loading=\"lazy\""} decoding="async">' for k, p in enumerate(stack))
+    segs = "".join(f'<button type="button" class="hs-s{" on" if k == 0 else ""}" data-i="{k}" aria-label="{e(p["title"])}"><i></i></button>' for k, p in enumerate(stack))
+    titles = "".join(f'<a class="hs-t{" on" if k == 0 else ""}" href="{href(p)}"{"" if k == 0 else " tabindex=\"-1\" aria-hidden=\"true\""}><span class="stk-t">{e(p["title"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></a>' for k, p in enumerate(stack))
+    return f"""<section class="hs on-img" id="top">
+  <span class="stk-in">{ims}</span><span class="hx-shade" aria-hidden="true"></span>
+  <div class="hs-cap">
+    <h1 class="hs-h1">{t("Architectural visualization and 3D renders")}</h1>
+    <div class="hs-segs" role="group" aria-label="{t("Featured")}">{segs}</div>
+    <div class="hs-row"><div class="hs-titles">{titles}</div></div>
+  </div>
+</section>
+{more_work([p["folder"] for p in stack])}"""
+
+
 def work_stack(n_max=4):
     """Home: the featured projects as full screens that stack over each other while scrolling (js/main.js, .stk).
     The first screen is the opening of the site; a hint invites to scroll."""
@@ -618,16 +650,20 @@ def work_stack(n_max=4):
         ims = "".join(f'<img class="stk-img{" on" if k == 0 else ""}{" intro" if n == 0 and k == 0 else ""}" src="{img(p, x)}"{rs(p, x, "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} '
                       f'alt="{e(p["title"]) if k == 0 else ""}" width="2400" height="1350"{"" if n == 0 and k == 0 else ' loading="lazy"'} decoding="async"'
                       f'{' fetchpriority="high"' if n == 0 and k == 0 else ""}>' for k, x in enumerate(pics(p)))
-        hint = f'<span class="stk-hint" aria-hidden="true">{t("Scroll")}</span>' if n == 0 else ""
+        hint = ""
         items.append(f'''    <a class="stk-item on-img{" stk-first" if n == 0 else ""}" href="{href(p)}" style="z-index:{n + 1}">
       <span class="stk-in">{ims}</span><span class="stk-dim" aria-hidden="true"></span><span class="hx-shade" aria-hidden="true"></span>
-      <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-m">{e(p["location"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
+      <span class="stk-cap"><span class="stk-t">{e(p["title"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></span>{hint}
     </a>''')
     gap = '\n    <div class="stk-gap" aria-hidden="true"></div>\n'
     return f'''<section class="stk-sec" id="top">
   <h1 class="sr-only">{t("archviz·dm — Architectural visualization")}</h1>
   <div class="stk" id="work">
 {gap.join(items)}{gap}  </div>
+  <nav class="stk-rail" aria-label="{t("Featured")}">{"".join(f'<button type="button" class="sr-b{" on" if k == 0 else ""}" data-i="{k}" aria-label="{e(p["title"])}">' + "".join('<i class="sr-s" aria-hidden="true"></i>' for _ in pics(p)) + '</button>' for k, p in enumerate(stack[:n_max]))}</nav>
+  <div class="stk-ov">
+    <button class="stk-next" type="button" data-next="1" aria-label="{t("Scroll to see more")}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  </div>
 </section>
 {more_work([p["folder"] for p in stack[:n_max]])}'''
 
@@ -639,7 +675,7 @@ def index_page():
                 t("Architectural visualization by Diego Moreno. Stills, animation and sales material for architects, developers and interior designers."),
                 path="index.html", ld=[org_ld()]) + header(cur="index.html") + f"""
 <main id="main">
-{work_stack()}
+{hero_slider()}
 
 
 {figures()}
@@ -856,10 +892,7 @@ def about_page():
 </section>
 
 <section style="padding-top:0">
-  <div class="wrap studio">
-    <figure class="studio-fig rv">
-      {portrait()}
-    </figure>
+  <div class="wrap studio studio-nofig">
     <div class="studio-copy rv">
       <div><p class="studio-lead">{t("Drawings become images that are <em>understood, felt</em> and approved.")}</p></div>
       <p>{t("I’m Diego Moreno, an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", "")}</p>
@@ -903,7 +936,7 @@ def about_page():
 
 
 PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project (chosen for composition)
-    "villas-de-quintana": ("exterior-02.jpg", "exterior-01.jpg", "exterior-03.jpg"),
+    "villas-de-quintana": ("exterior-02.jpg", "exterior-01.jpg", "exterior-04.jpg"),
     "perez-galdos": ("hero.jpg", "exterior-04.jpg", "interior-02.jpg"),
     "acacio": ("hero.jpg", "exterior-02.jpg", "exterior-03.jpg"),
     "quinta-atlantica": ("hero.jpg", "interior-03.jpg", "exterior-01.jpg"),
@@ -915,6 +948,7 @@ PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project 
     "novalinas": ("hero.jpg", "exterior-03.jpg", "interior-01.jpg"),
     "suances": ("hero.jpg", "exterior-03.jpg", "interior-03.jpg"),
 }
+PRINT_POS = {}  # (folder, image) -> CSS object-position, to fine-tune a crop in the PDF
 PRINT_FULL = {"quinta-atlantica": "exterior-04.jpg", "penaherbosa-27": "interior-01.jpg", "abra-de-la-marina": "exterior-11.jpg", "acacio": "exterior-07.jpg"}  # full-bleed spreads
 
 
@@ -935,7 +969,7 @@ def print_page():
     pages = [f"""<section class="pg cov">
   <img class="bg" src="{src(cover_p, 'hero.jpg')}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
   <div class="cov-top">{logo_w}<span>{web}</span></div>
-  <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, seen <em>before</em> it’s built.")}</h1>
+  <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, <em>before</em> it’s built.")}</h1>
     <p>Diego Moreno · {t("Architectural visualization")}</p></div>
 </section>"""]
     jr = "".join(f'<div><span class="lbl">{t(g)}</span><p>{" · ".join(e(n) for n, _ in items)}</p></div>' for g, items in JOURNEY)
@@ -955,14 +989,14 @@ def print_page():
             pages.append(f"""<section class="pg full"><img class="bg" src="{src(p, PRINT_FULL[p['folder']])}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
   <div class="full-cap"><span class="lbl">{e(p['location'])}</span><h2>{e(p['title'])}</h2></div>
 </section>""")
-        side = "".join(f'<div class="ph"><img src="{src(p, n)}" alt=""></div>' for n in picks[1:3])
+        side = "".join(f'<div class="ph"><img src="{src(p, n)}" alt="" style="object-position:{PRINT_POS.get((p["folder"], n), "50% 50%")}"></div>' for n in picks[1:3])
         scope = " · ".join(t(s) for s, ok in (("Exteriors", p["exterior"]), ("Interiors", p["interior"]), ("Animation", p.get("video"))) if ok)
         pages.append(f"""<section class="pg proj">
-  <div class="ph main"><img src="{src(p, picks[0])}" alt=""></div>
-  <div class="pr">
-    <div class="pr-t"><span class="lbl">{e(p['location'])}</span><h3>{e(p['title'])}</h3><p>{e(p['summary'])}</p><span class="sc">{scope}</span></div>
-    {side}
+  <div class="pl">
+    <div class="ph main"><img src="{src(p, picks[0])}" alt="" style="object-position:{PRINT_POS.get((p['folder'], picks[0]), '50% 50%')}"></div>
+    <div class="pr-t"><div><span class="lbl">{e(p['location'])}</span><h3>{e(p['title'])}</h3></div><div><p>{e(p['summary'])}</p><span class="sc">{scope}</span></div></div>
   </div>
+  <div class="pr">{side}</div>
 </section>""")
     steps = "".join(f'<li><b>{n + 1:02d}</b><span>{t(h)}</span><i>{t(o)}</i></li>' for n, (h, d, o) in enumerate(PHASES))
     pages.append(f"""<section class="pg proc">
@@ -1276,6 +1310,453 @@ def pricing_page():
 """ + footer("")
 
 
+LANDINGS = {
+    "developers": {
+        "file": "for-developers.html", "es_file": "para-promotoras.html",
+        "projects": ["villas-de-quintana", "quinta-atlantica", "abra-de-la-marina", "acacio", "la-gerra", "perez-galdos"],
+        "hero": ("quinta-atlantica", "exterior-04.jpg"),
+        "en": {
+            "nav": "Developers", "label": "For real-estate developers",
+            "title": "3D visualization for real-estate developers — archviz·dm",
+            "desc": "Renders, animation and sales material to sell a development off-plan: exteriors, communal areas, show-home interiors and everything the sales campaign needs.",
+            "h1": "Sell your development <em>before</em> it exists.",
+            "lead": "Images, animation and sales material to market off-plan: buyers see their home, their terrace and their view before the first stone is laid.",
+            "why_l": "What the images are for", "why_h": "One 3D model, the whole campaign",
+            "why": [("Off-plan sales", "Buyers decide on what they see. The images have to carry the finishes, the light and the views of the home they are buying."),
+                    ("Investors and financing", "A clear set of images explains the product to partners, banks and investors far better than a set of plans."),
+                    ("Web, portals and print", "The same model gives images for the development’s website, property portals, brochures, hoardings and social media."),
+                    ("Changes without starting over", "If finishes or layouts change during the campaign, the model is updated and the views are rendered again.")],
+            "pack_l": "A typical set", "pack_h": "What a development usually needs",
+            "pack": ["Street-level exteriors and an aerial view of the plot", "Communal areas: pool, gardens, entrance", "Show-home interiors: living room, kitchen, bedroom, bathroom",
+                     "A dusk or night view for the campaign", "A short animation for the web and social media", "Sales material: development logo, brochure, landing page"],
+            "work_l": "Developments", "work_h": "Selected developments",
+            "faq": [("How many images does a development need?", "It depends on the product, but a well-chosen set of six to ten views (exteriors, communal areas and a few interiors) covers most campaigns. I propose the shots in the first step."),
+                    ("Can I start with the basic design plans?", "Yes. Floor plans, elevations and sections in DWG or PDF are enough to start; the model is refined as the project advances."),
+                    ("Do you also design the development’s brand and website?", "Yes. Logo, brochure, landing page and pieces for portals and social media, all with the same look as the images."),
+                    ("How long does it take?", "It depends on the number of views. You get a closed proposal with a calendar before we start, with the camera angles approved before the final renders.")],
+            "cta": "Tell me about your development",
+        },
+        "es": {
+            "nav": "Promotoras", "label": "Para promotoras inmobiliarias",
+            "title": "Infografías 3D para promotoras inmobiliarias — archviz·dm",
+            "desc": "Infografías, animación y material comercial para vender una promoción sobre plano: exteriores, zonas comunes, interiores tipo y todo lo que necesita la campaña de venta.",
+            "h1": "Vende tu promoción <em>antes</em> de que exista.",
+            "lead": "Imágenes, animación y material de venta para comercializar sobre plano: que el comprador vea su casa, su terraza y su vista antes de la primera piedra.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Un modelo 3D, toda la campaña",
+            "why": [("Venta sobre plano", "El comprador decide por lo que ve. Las imágenes tienen que transmitir los acabados, la luz y las vistas de la vivienda que está comprando."),
+                    ("Inversores y financiación", "Un buen conjunto de imágenes explica el producto a socios, bancos e inversores mucho mejor que un juego de planos."),
+                    ("Web, portales e impresos", "El mismo modelo da imágenes para la web de la promoción, los portales inmobiliarios, folletos, vallas y redes sociales."),
+                    ("Cambios sin empezar de cero", "Si cambian los acabados o la distribución durante la campaña, se actualiza el modelo y se vuelven a renderizar las vistas.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una promoción",
+            "pack": ["Exteriores a pie de calle y una vista aérea de la parcela", "Zonas comunes: piscina, jardines, acceso", "Interiores tipo: salón, cocina, dormitorio, baño",
+                     "Una vista al atardecer o de noche para la campaña", "Una animación corta para la web y las redes", "Material comercial: logo de la promoción, folleto, landing"],
+            "work_l": "Promociones", "work_h": "Promociones seleccionadas",
+            "faq": [("¿Cuántas imágenes necesita una promoción?", "Depende del producto, pero un conjunto bien elegido de seis a diez vistas (exteriores, zonas comunes y algunos interiores) cubre la mayoría de campañas. Te propongo los encuadres en el primer paso."),
+                    ("¿Puedo empezar con los planos del proyecto básico?", "Sí. Con plantas, alzados y secciones en DWG o PDF se puede empezar; el modelo se ajusta a medida que avanza el proyecto."),
+                    ("¿Diseñas también la marca y la web de la promoción?", "Sí. Logo, folleto, landing y piezas para portales y redes, todo con la misma estética que las imágenes."),
+                    ("¿Cuánto se tarda?", "Depende del número de vistas. Antes de empezar recibes una propuesta cerrada con calendario, y los encuadres se aprueban antes de los renders finales.")],
+            "cta": "Cuéntame tu promoción",
+        },
+    },
+    "architects": {
+        "file": "for-architects.html", "es_file": "para-arquitectos.html",
+        "projects": ["perez-galdos", "infantes-15", "amura", "novalinas", "penaherbosa-27", "suances"],
+        "hero": ("infantes-15", "hero.jpg"),
+        "en": {
+            "nav": "Architects", "label": "For architecture studios",
+            "title": "Architectural visualization for architecture studios — archviz·dm",
+            "desc": "Renders and animation for architecture studios: images that explain the design to clients, competition juries and planning authorities, faithful to your materials and your intent.",
+            "h1": "Your project, <em>as you</em> imagined it.",
+            "lead": "Visualization for architecture studios: images that explain the design to clients, juries and authorities, faithful to your materials, your framing and your intent.",
+            "why_l": "What the images are for", "why_h": "From the drawings to the decision",
+            "why": [("Client presentations", "Most clients don’t read plans. A good image shows them what you have designed and speeds up the decisions."),
+                    ("Competitions", "Images with a clear idea behind them, planned back from the submission date so they arrive on time."),
+                    ("Planning and approvals", "Views from the street that show the real impact of the project on its surroundings."),
+                    ("Publication and your website", "Images for the project report, publications, your studio’s website and social media.")],
+            "pack_l": "How I work with studios", "pack_h": "An extension of your studio",
+            "pack": ["From your plans or your 3D model", "Materials, framing and atmosphere decided with you", "Camera angles approved before the final renders",
+                     "Two rounds of changes included", "Direct contact with the person making the images", "High-resolution files for print and web"],
+            "work_l": "Architecture", "work_h": "Selected projects",
+            "faq": [("Can you work from our 3D model?", "Yes. I can start from your plans or from your model, and bring it into 3ds Max to work on materials, light and camera."),
+                    ("Can you meet a competition deadline?", "Tell me the submission date in the first contact and we plan the work back from it, with the views agreed at the start."),
+                    ("Do you also do animation?", "Yes. Walkthroughs and short animations that show the building in motion, for presentations, juries and social media."),
+                    ("Who decides how the images look?", "You do. I propose the camera angles and the atmosphere; materials, framing and the final look are agreed with you before rendering.")],
+            "cta": "Tell me about your project",
+        },
+        "es": {
+            "nav": "Arquitectos", "label": "Para estudios de arquitectura",
+            "title": "Visualización arquitectónica para estudios de arquitectura — archviz·dm",
+            "desc": "Infografías y animación para estudios de arquitectura: imágenes que explican el diseño a clientes, jurados de concursos y administraciones, fieles a tus materiales y a tu idea.",
+            "h1": "Tu proyecto, <em>tal como</em> lo has pensado.",
+            "lead": "Visualización para estudios de arquitectura: imágenes que explican el diseño a clientes, jurados y administraciones, fieles a tus materiales, tus encuadres y tu idea.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "De los planos a la decisión",
+            "why": [("Presentación al cliente", "La mayoría de clientes no lee planos. Una buena imagen le enseña lo que has diseñado y agiliza las decisiones."),
+                    ("Concursos", "Imágenes con una idea clara detrás, planificadas desde la fecha de entrega para que lleguen a tiempo."),
+                    ("Licencias y aprobaciones", "Vistas desde la calle que muestran el impacto real del proyecto en su entorno."),
+                    ("Publicación y web del estudio", "Imágenes para la memoria, publicaciones, la web de tu estudio y las redes.")],
+            "pack_l": "Cómo trabajo con estudios", "pack_h": "Una extensión de tu estudio",
+            "pack": ["A partir de tus planos o tu modelo 3D", "Materiales, encuadres y atmósfera decididos contigo", "Encuadres aprobados antes de los renders finales",
+                     "Dos rondas de cambios incluidas", "Trato directo con quien hace las imágenes", "Archivos en alta resolución para imprenta y web"],
+            "work_l": "Arquitectura", "work_h": "Proyectos seleccionados",
+            "faq": [("¿Puedes trabajar a partir de nuestro modelo 3D?", "Sí. Puedo partir de tus planos o de tu modelo, y llevarlo a 3ds Max para trabajar materiales, luz y cámara."),
+                    ("¿Puedes ajustarte a la fecha de un concurso?", "Dime la fecha de entrega en el primer contacto y planificamos el trabajo hacia atrás, con las vistas acordadas desde el principio."),
+                    ("¿Haces también animación?", "Sí. Recorridos y animaciones cortas que muestran el edificio en movimiento, para presentaciones, jurados y redes."),
+                    ("¿Quién decide cómo son las imágenes?", "Tú. Yo propongo los encuadres y la atmósfera; los materiales, el encuadre y el aspecto final se acuerdan contigo antes de renderizar.")],
+            "cta": "Cuéntame tu proyecto",
+        },
+    },
+}
+
+LANDINGS.update({
+    "luxury": {
+        "file": "luxury-homes.html", "es_file": "viviendas-de-lujo.html",
+        "projects": ["villas-de-quintana", "infantes-15", "acacio", "abra-de-la-marina", "perez-galdos", "amura"],
+        "hero": ("acacio", "exterior-07.jpg"),
+        "en": {
+            "nav": "Luxury homes", "label": "For luxury homes and villas",
+            "title": "3D visualization for luxury homes and villas — archviz·dm",
+            "desc": "Renders for villas, chalets and high-end homes: materials, gardens, pools and views, shown at the time of day that shows them best.",
+            "h1": "Homes that sell <em>by their light</em>.",
+            "lead": "Villas, chalets and high-end homes visualized with the care they deserve: materials, gardens, pools and views, at the time of day that shows them best.",
+            "why_l": "What makes the difference", "why_h": "The detail is the argument",
+            "why": [("Materials up close", "Stone, timber, glass and textiles rendered so the buyer can almost touch them."),
+                    ("The right time of day", "Morning, sunset or night: every view at the moment that shows the house at its best."),
+                    ("Outdoors as much as indoors", "In a high-end home, the garden, the terrace and the pool weigh as much as the living room."),
+                    ("Few views, very well chosen", "For a single home, a short set of strong images works better than a long gallery.")],
+            "pack_l": "A typical set", "pack_h": "What a villa usually needs",
+            "pack": ["The main façade from the garden", "Pool and terrace", "The house at dusk with the lights on",
+                     "Living room and kitchen open to the outside", "Main bedroom and bathroom", "An aerial view of the plot"],
+            "work_l": "Homes", "work_h": "Villas and high-end homes",
+            "faq": [("Can you show the house at night?", "Yes. A dusk or night view with the interior lit is often the image that sells a high-end home best."),
+                    ("Who chooses the furniture and decoration?", "I propose a style that fits the architecture and the buyer, and we adjust it with your references before the final renders."),
+                    ("Is it worth it for a single home?", "Yes. A short set of four to six well-chosen views is enough to present a villa in a portal, a brochure or a private sale."),
+                    ("Can the images be used for buyers abroad?", "Yes. You receive high-resolution files for print and web, ready for international portals and presentations.")],
+            "cta": "Tell me about the home",
+        },
+        "es": {
+            "nav": "Viviendas de lujo", "label": "Para viviendas de lujo y villas",
+            "title": "Infografías 3D para viviendas de lujo y villas — archviz·dm",
+            "desc": "Infografías para villas, chalets y viviendas de alto standing: materiales, jardines, piscinas y vistas, a la hora del día que mejor los muestra.",
+            "h1": "Viviendas que se venden <em>por su luz</em>.",
+            "lead": "Villas, chalets y viviendas de alto standing visualizadas con el cuidado que merecen: materiales, jardines, piscinas y vistas, a la hora del día que mejor los muestra.",
+            "why_l": "Lo que marca la diferencia", "why_h": "El detalle es el argumento",
+            "why": [("Materiales de cerca", "Piedra, madera, vidrio y textiles representados para que el comprador casi pueda tocarlos."),
+                    ("La hora justa", "Mañana, atardecer o noche: cada vista en el momento que mejor enseña la casa."),
+                    ("Fuera tanto como dentro", "En una vivienda de alto standing, el jardín, la terraza y la piscina pesan tanto como el salón."),
+                    ("Pocas vistas, muy cuidadas", "Para una sola vivienda funciona mejor un conjunto corto de imágenes potentes que una galería larga.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una villa",
+            "pack": ["La fachada principal desde el jardín", "Piscina y terraza", "La casa al anochecer con las luces encendidas",
+                     "Salón y cocina abiertos al exterior", "Dormitorio y baño principales", "Una vista aérea de la parcela"],
+            "work_l": "Viviendas", "work_h": "Villas y viviendas de alto standing",
+            "faq": [("¿Puedes mostrar la casa de noche?", "Sí. Una vista al anochecer o de noche con el interior iluminado suele ser la imagen que mejor vende una vivienda de alto standing."),
+                    ("¿Quién elige el mobiliario y la decoración?", "Propongo un estilo acorde con la arquitectura y el comprador, y lo ajustamos con tus referencias antes de los renders finales."),
+                    ("¿Compensa para una sola vivienda?", "Sí. Con un conjunto corto de cuatro a seis vistas bien elegidas basta para presentar una villa en un portal, un dossier o una venta privada."),
+                    ("¿Sirven las imágenes para compradores extranjeros?", "Sí. Recibes archivos en alta resolución para impresión y web, listos para portales internacionales y presentaciones.")],
+            "cta": "Cuéntame la vivienda",
+        },
+    },
+    "interiors": {
+        "file": "interior-design.html", "es_file": "interiorismo.html",
+        "interiors_only": True, "pack_pic": ("quinta-atlantica", "interior-03.jpg"),
+        "projects": ["penaherbosa-27", "quinta-atlantica", "la-gerra", "infantes-15", "perez-galdos", "suances"],
+        "hero": ("penaherbosa-27", "interior-01.jpg"),
+        "en": {
+            "nav": "Interior designers", "label": "For interior designers and show homes",
+            "title": "Interior visualization for interior designers and show homes — archviz·dm",
+            "desc": "Interior renders for interior designers, developers and virtual show homes: finishes, furniture and natural light that help to decide and to sell.",
+            "h1": "Interiors you <em>want to live in</em>.",
+            "lead": "Interior visualization for interior designers, developers and show homes: finishes, furniture and natural light that help to decide and to sell.",
+            "why_l": "What the images are for", "why_h": "Decide before building",
+            "why": [("Choosing finishes", "Compare floors, worktops or tiles in the same view before ordering anything."),
+                    ("A virtual show home", "Show the furnished home to buyers without building a show flat."),
+                    ("Natural light", "How the space feels with daylight, sun through the curtains or warm evening light."),
+                    ("Lived-in, not empty", "Furniture, objects and people make the scale and the use of each room easy to understand.")],
+            "pack_l": "A typical set", "pack_h": "What an interior set usually includes",
+            "pack": ["Living and dining room", "Kitchen with its finishes", "Main bedroom",
+                     "Bathroom", "Close-ups of materials and details", "Finish options for the same view"],
+            "work_l": "Interiors", "work_h": "Selected interiors",
+            "faq": [("Can you show several finish options?", "Yes. The same view can be rendered with different materials so the client or the buyer can compare them."),
+                    ("Do you choose the furniture?", "I propose it following your style and references; if you work with specific brands or pieces, I use them."),
+                    ("Can you work from our material catalogue?", "Yes. Send me the references, samples or product codes and I recreate them in the scene."),
+                    ("Do you do interiors without exteriors?", "Yes. Many projects are interiors only: a show home, a refurbishment or a single room.")],
+            "cta": "Tell me about the interior",
+        },
+        "es": {
+            "nav": "Interioristas", "label": "Para interioristas y pisos piloto",
+            "title": "Infografías de interiores para interioristas y pisos piloto — archviz·dm",
+            "desc": "Infografías de interiores para interioristas, promotoras y pisos piloto virtuales: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
+            "h1": "Interiores en los que <em>apetece vivir</em>.",
+            "lead": "Visualización de interiores para interioristas, promotoras y pisos piloto: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Decidir antes de obrar",
+            "why": [("Elegir acabados", "Comparar suelos, encimeras o revestimientos en la misma vista antes de pedir nada."),
+                    ("Un piso piloto virtual", "Enseñar la vivienda amueblada a los compradores sin construir un piso piloto."),
+                    ("Luz natural", "Cómo se siente el espacio con luz de día, sol entre las cortinas o la luz cálida de la tarde."),
+                    ("Habitado, no vacío", "Muebles, objetos y personas hacen fácil entender la escala y el uso de cada estancia.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele incluir un conjunto de interiores",
+            "pack": ["Salón comedor", "Cocina con sus acabados", "Dormitorio principal",
+                     "Baño", "Detalles de materiales", "Opciones de acabados en una misma vista"],
+            "work_l": "Interiores", "work_h": "Interiores seleccionados",
+            "faq": [("¿Puedes mostrar varias opciones de acabados?", "Sí. La misma vista se puede renderizar con distintos materiales para que el cliente o el comprador los compare."),
+                    ("¿Eliges tú el mobiliario?", "Lo propongo siguiendo tu estilo y tus referencias; si trabajas con marcas o piezas concretas, uso esas."),
+                    ("¿Puedes trabajar con nuestro catálogo de materiales?", "Sí. Envíame las referencias, muestras o códigos de producto y los recreo en la escena."),
+                    ("¿Haces interiores sin exteriores?", "Sí. Muchos proyectos son solo de interiores: un piso piloto, una reforma o una sola estancia.")],
+            "cta": "Cuéntame el interior",
+        },
+    },
+    "builders": {
+        "file": "construction-companies.html", "es_file": "constructoras.html",
+        "projects": ["la-gerra", "abra-de-la-marina", "novalinas", "amura", "quinta-atlantica", "villas-de-quintana"],
+        "hero": ("la-gerra", "exterior-01.jpg"),
+        "en": {
+            "nav": "Construction companies", "label": "For construction companies",
+            "title": "3D visualization for construction companies — archviz·dm",
+            "desc": "Renders for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
+            "h1": "From the drawings <em>to the site</em>, everyone sees the same.",
+            "lead": "Visualization for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
+            "why_l": "What the images are for", "why_h": "One image, many audiences",
+            "why": [("Tenders and proposals", "Show the finished result in the offer, not only the plans and the budget."),
+                    ("Site hoardings", "Large-format images that present the building on site while it is being built."),
+                    ("Explaining the project", "Clear views help to explain the project to the owner, suppliers and the team."),
+                    ("Handover and portfolio", "Images for the developer, the buyers and your company’s own portfolio.")],
+            "pack_l": "A typical set", "pack_h": "What a construction company usually needs",
+            "pack": ["An aerial view of the whole development", "Street-level views", "Large-format images for hoardings",
+                     "Communal areas and entrance", "A short animation", "Files ready for print and web"],
+            "work_l": "Developments", "work_h": "Selected developments",
+            "faq": [("Can the images be printed on a large hoarding?", "Yes. Tell me the final size and the images are rendered at the resolution it needs."),
+                    ("Can you work from the execution drawings?", "Yes. Plans, elevations and sections in DWG or PDF, from the basic design to the execution project."),
+                    ("Can the same model serve several phases?", "Yes. The 3D model is kept, so new views or phases can be added later without starting over."),
+                    ("Can you meet a tender deadline?", "Tell me the submission date in the first contact and we plan the views back from it.")],
+            "cta": "Tell me about the project",
+        },
+        "es": {
+            "nav": "Constructoras", "label": "Para constructoras",
+            "title": "Infografías 3D para constructoras — archviz·dm",
+            "desc": "Infografías para constructoras: imágenes para licitaciones, lonas de obra, el equipo comercial y la propiedad, a partir de los planos del proyecto.",
+            "h1": "Del plano <em>a la obra</em>, todos ven lo mismo.",
+            "lead": "Visualización para constructoras: imágenes para licitaciones, lonas de obra, el equipo comercial y la propiedad, a partir de los planos del proyecto.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Una imagen, muchos públicos",
+            "why": [("Licitaciones y ofertas", "Enseñar el resultado terminado en la oferta, no solo los planos y el presupuesto."),
+                    ("Lonas y vallas de obra", "Imágenes de gran formato que presentan el edificio en la propia obra mientras se construye."),
+                    ("Explicar el proyecto", "Vistas claras que ayudan a explicar el proyecto a la propiedad, los proveedores y el equipo."),
+                    ("Entrega y portfolio", "Imágenes para la promotora, los compradores y el portfolio de tu propia empresa.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una constructora",
+            "pack": ["Una vista aérea de todo el conjunto", "Vistas a pie de calle", "Imágenes en gran formato para lonas",
+                     "Zonas comunes y acceso", "Una animación corta", "Archivos listos para imprenta y web"],
+            "work_l": "Promociones", "work_h": "Promociones seleccionadas",
+            "faq": [("¿Se pueden imprimir las imágenes en una lona grande?", "Sí. Dime el tamaño final y las imágenes se renderizan a la resolución que necesita."),
+                    ("¿Puedes trabajar con los planos de ejecución?", "Sí. Plantas, alzados y secciones en DWG o PDF, del proyecto básico al de ejecución."),
+                    ("¿El mismo modelo sirve para varias fases?", "Sí. El modelo 3D se conserva, así que se pueden añadir vistas o fases más adelante sin empezar de cero."),
+                    ("¿Puedes ajustarte a la fecha de una licitación?", "Dime la fecha de entrega en el primer contacto y planificamos las vistas hacia atrás.")],
+            "cta": "Cuéntame el proyecto",
+        },
+    },
+})
+
+
+EXTRA_TXT = {
+    "developers": {
+        "en": {"l": "Planned back from the launch", "h": "What to prepare at each stage",
+               "steps": [("Before the launch", "Façade, aerial view and the development’s logo: the images that open the campaign and the conversations with investors."),
+                         ("Launch", "Website, portals and brochure: show-home interiors and communal areas join the exteriors."),
+                         ("During the works", "Hoardings, social media and a short animation keep the development visible while it is built."),
+                         ("Last homes", "New views of the homes still for sale, or a night view to refresh the campaign.")],
+               "ch": "Where the images are used", "chips": ["Development website", "Property portals", "Brochure and dossier", "Hoardings and fences", "Social media", "Sales office", "Investor presentation"]},
+        "es": {"l": "Planificado desde el lanzamiento", "h": "Qué preparar en cada etapa",
+               "steps": [("Antes del lanzamiento", "Fachada, vista aérea y logo de la promoción: las imágenes que abren la campaña y las conversaciones con inversores."),
+                         ("Lanzamiento", "Web, portales y folleto: a los exteriores se suman los interiores tipo y las zonas comunes."),
+                         ("Durante la obra", "Lonas, redes sociales y una animación corta mantienen la promoción visible mientras se construye."),
+                         ("Últimas viviendas", "Vistas nuevas de las viviendas que quedan por vender, o una vista nocturna para renovar la campaña.")],
+               "ch": "Dónde se usan las imágenes", "chips": ["Web de la promoción", "Portales inmobiliarios", "Folleto y dossier", "Lonas y vallas", "Redes sociales", "Oficina de ventas", "Presentación a inversores"]},
+    },
+    "builders": {
+        "en": {"l": "Large format", "h": "Images made for the site fence", "size": "Final size of the hoarding",
+               "p": "Tell me the final size of the hoarding and the images are rendered at the resolution it needs, so they stay sharp at several metres wide.",
+               "steps": [("Tender", "One or two strong views for the offer."), ("Works", "Hoardings and fences while the building goes up."), ("Handover", "Images for the owner, the buyers and your portfolio.")]},
+        "es": {"l": "Gran formato", "h": "Imágenes pensadas para la valla de obra", "size": "Tamaño final de la lona",
+               "p": "Dime el tamaño final de la lona y las imágenes se renderizan a la resolución que necesita, para que se vean nítidas a varios metros de ancho.",
+               "steps": [("Licitación", "Una o dos vistas potentes para la oferta."), ("Obra", "Lonas y vallas mientras se levanta el edificio."), ("Entrega", "Imágenes para la propiedad, los compradores y tu portfolio.")]},
+    },
+    "architects": {
+        "en": {"l": "Competitions", "h": "Planned back from the deadline",
+               "steps": [("Submission date", "The starting point: tell me the deadline in the first contact."), ("Views agreed", "We choose together which images the panels need."),
+                         ("Camera angles approved", "Framing and atmosphere are fixed before rendering."), ("Final images", "Delivered with time to lay out the panels.")],
+               "rule_l": "Your project, your criteria", "rules": [("You decide", "Materials, framing and the final look."), ("I propose", "Camera angles, light and atmosphere."), ("We agree", "Everything before the final renders.")]},
+        "es": {"l": "Concursos", "h": "Planificado desde la fecha de entrega",
+               "steps": [("Fecha de entrega", "El punto de partida: dime la fecha en el primer contacto."), ("Vistas acordadas", "Elegimos juntos qué imágenes necesitan los paneles."),
+                         ("Encuadres aprobados", "El encuadre y la atmósfera se cierran antes de renderizar."), ("Imágenes finales", "Entregadas con tiempo para maquetar los paneles.")],
+               "rule_l": "Tu proyecto, tu criterio", "rules": [("Tú decides", "Materiales, encuadres y el aspecto final."), ("Yo propongo", "Encuadres, luz y atmósfera."), ("Lo acordamos", "Todo, antes de los renders finales.")]},
+    },
+    "luxury": {
+        "en": {"l": "Day and night", "h": "The same house, at two moments", "day": "By day", "night": "By night",
+               "p": "A high-end home is also sold at night: the lit interior, the pool and the garden lights tell a different story from the daylight view.",
+               "mat_l": "Up close", "mat_h": "Materials you can almost touch", "mats": ["Stone and marble", "Timber", "Textiles", "Glass and light"]},
+        "es": {"l": "Día y noche", "h": "La misma casa, en dos momentos", "day": "De día", "night": "De noche",
+               "p": "Una vivienda de alto standing también se vende de noche: el interior iluminado, la piscina y las luces del jardín cuentan otra historia que la vista de día.",
+               "mat_l": "De cerca", "mat_h": "Materiales que casi se pueden tocar", "mats": ["Piedra y mármol", "Madera", "Textiles", "Vidrio y luz"]},
+    },
+    "interiors": {
+        "en": {"l": "Room by room", "h": "A whole home, inside", "p": "An interior set covers every room the buyer will ask about. This is a complete example, room by room.",
+               "rooms": ["Kitchen", "Dining room", "Main bedroom", "Second bedroom", "Bathroom", "Entrance"]},
+        "es": {"l": "Estancia a estancia", "h": "Una vivienda completa, por dentro", "p": "Un conjunto de interiores recorre todas las estancias por las que preguntará el comprador. Este es un ejemplo completo, estancia a estancia.",
+               "rooms": ["Cocina", "Comedor", "Dormitorio principal", "Segundo dormitorio", "Baño", "Recibidor"]},
+    },
+}
+
+
+def landing_extra(key):
+    """A block that only one landing has."""
+    c = EXTRA_TXT.get(key, {}).get(LANG)
+    if not c:
+        return ""
+    P = lambda f: next(p for p in DATA if p["folder"] == f)
+    pic = lambda f, n, sizes="(max-width:900px) 100vw, 50vw", cls="": f'<img{cls} src="{img(P(f), n)}"{rs(P(f), n, sizes)} alt="{e(P(f)["title"])}" loading="lazy">'
+    head_ = lambda: f'<div class="sec-head rv"><div><span class="mono label">({e(c["l"])})</span><h2 class="display">{e(c["h"])}</h2></div></div>'
+    if key == "developers":
+        steps = "".join(f'<li><span class="tl-dot" aria-hidden="true"></span><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in c["steps"])
+        chips = "".join(f"<li>{e(x)}</li>" for x in c["chips"])
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <ol class="tl rv">{steps}</ol>
+  <div class="ch rv"><span class="mono label">({e(c['ch'])})</span><ul class="chips">{chips}</ul></div>
+</div></section>"""
+    if key == "builders":
+        steps = "".join(f'<li><span class="ln-n">{n + 1:02d}</span><b>{e(a)}</b><p>{e(b)}</p></li>' for n, (a, b) in enumerate(c["steps"]))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <div class="hoard rv"><div class="hoard-f">{pic("quinta-atlantica", "hero.jpg", "100vw")}<span class="hoard-w mono">← {e(c['size'])} →</span></div></div>
+  <div class="hoard-b rv"><p class="sec-sub">{e(c['p'])}</p><ol class="ph3">{steps}</ol></div>
+</div></section>"""
+    if key == "architects":
+        steps = "".join(f'<li><span class="tl-dot" aria-hidden="true"></span><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in c["steps"])
+        rules = "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c["rules"])
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <ol class="tl tl-back rv">{steps}</ol>
+  <div class="rules rv"><span class="mono label">({e(c['rule_l'])})</span><ul>{rules}</ul></div>
+</div></section>"""
+    if key == "luxury":
+        crops = [("quinta-atlantica", "interior-03.jpg", "35% 88%"), ("quinta-atlantica", "interior-08.jpg", "62% 78%"), ("quinta-atlantica", "interior-05.jpg", "55% 72%"), ("quinta-atlantica", "interior-02.jpg", "62% 38%")]
+        mats = "".join(f'<figure class="mat"><span class="mat-f"><img src="{img(P(f), n)}" alt="" loading="lazy" style="--o:{pos}"></span><figcaption>{e(lbl)}</figcaption></figure>' for (f, n, pos), lbl in zip(crops, c["mats"]))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <div class="dn rv"><figure>{pic("abra-de-la-marina", "hero.jpg")}<figcaption class="mono">{e(c['day'])}</figcaption></figure><figure>{pic("abra-de-la-marina", "exterior-11.jpg")}<figcaption class="mono">{e(c['night'])}</figcaption></figure></div>
+  <p class="sec-sub rv" style="margin-top:22px">{e(c['p'])}</p>
+  <div class="sec-head rv" style="margin-top:clamp(64px,7vw,112px)"><div><span class="mono label">({e(c['mat_l'])})</span><h2 class="display">{e(c['mat_h'])}</h2></div></div>
+  <div class="mats rv">{mats}</div>
+</div></section>"""
+    if key == "interiors":
+        rooms = list(zip(c["rooms"], ["interior-03.jpg", "interior-04.jpg", "interior-05.jpg", "interior-06.jpg", "interior-08.jpg", "interior-02.jpg"]))
+        tabs = "".join(f'<button type="button" class="rm-t{" on" if n == 0 else ""}" data-i="{n}" aria-pressed="{"true" if n == 0 else "false"}">{e(r)}</button>' for n, (r, _) in enumerate(rooms))
+        imgs = "".join(f'<img class="rm-i{" on" if n == 0 else ""}" src="{img(P("quinta-atlantica"), f)}"{rs(P("quinta-atlantica"), f, "100vw")} alt="{e(r)}" loading="lazy">' for n, (r, f) in enumerate(rooms))
+        return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
+  <p class="sec-sub rv" style="margin:-8px 0 28px">{e(c['p'])}</p>
+  <div class="rooms rv"><div class="rm-tabs mono" role="group">{tabs}</div><div class="rm-f">{imgs}</div><span class="rm-cap mono">Quinta Atlántica · Suances</span></div>
+</div></section>"""
+    return ""
+
+
+SPOTLIGHT = {"developers": ("quinta-atlantica", ["exterior-04.jpg", "interior-03.jpg", "interior-05.jpg"]),
+             "builders": ("la-gerra", ["exterior-01.jpg", "exterior-03.jpg", "exterior-02.jpg"]),
+             "architects": ("perez-galdos", ["exterior-04.jpg", "exterior-02.jpg", "interior-01.jpg"]),
+             "interiors": ("penaherbosa-27", ["interior-04.jpg", "interior-08.jpg", "interior-02.jpg"]),
+             "luxury": ("infantes-15", ["exterior-01.jpg", "interior-01.jpg", "interior-02.jpg"])}
+
+
+def spotlight(key):
+    """Landing block: one project told as a short case (brief + approach from the project data), with three images."""
+    if key not in SPOTLIGHT:
+        return ""
+    f, pics = SPOTLIGHT[key]
+    p = next(x for x in DATA if x["folder"] == f)
+    pics = [n for n in pics if (ROOT / "assets" / "projects" / f / n).exists()][:3]
+    ims = "".join(f'<span class="sp-i sp-i{k}"><img src="{img(p, n)}"{rs(p, n, "(max-width:900px) 100vw, 40vw")} alt="{e(p["title"])}" loading="lazy"></span>' for k, n in enumerate(pics))
+    return f"""<section class="spot" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({t("Case study")})</span><h2 class="display">{e(p['title'])}</h2></div></div>
+    <div class="sp-grid rv">
+      <div class="sp-ims">{ims}</div>
+      <div class="sp-txt">
+        <span class="mono sp-loc">{e(p['location'])}</span>
+        <div><span class="mono label">({t("The brief")})</span><p>{e(p['brief'])}</p></div>
+        <div><span class="mono label">({t("The approach")})</span><p>{e(p['approach'])}</p></div>
+        <a class="ulink" href="{href(p)}">{t("See the full project")} →</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def landing_page(key):
+    """Landing for one audience (developers / architects): pitch, uses, typical set, selected projects, FAQ."""
+    L = LANDINGS[key]
+    c = L[LANG]
+    hp = next(p for p in DATA if p["folder"] == L["hero"][0])
+    projs = [p for f in L["projects"] for p in DATA if p["folder"] == f]
+    why = "".join(f'<li class="ln-w"><span class="ln-n">{n + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(c["why"]))
+    pack = "".join(f'<li><span class="deal-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{e(x)}</li>' for x in c["pack"])
+    inner = L.get("interiors_only")
+    pic_of = lambda p: "index_int.jpg" if inner and (ROOT / "assets" / "projects" / p["folder"] / "index_int.jpg").exists() else "index.jpg"
+    cards = "\n".join(pcard(p, pic=pic_of(p)) for p in projs)
+    pk = L.get("pack_pic", (projs[1]["folder"], "index.jpg"))
+    pp = next(p for p in DATA if p["folder"] == pk[0])
+    faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{e(q)}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(c["faq"]))
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+    return head(c["title"], c["desc"], path=L["file"], ld=[crumbs([(t("Home"), "index.html"), (c["nav"], L["file"])]), ld], og=f"assets/projects/{hp['folder']}/{L['hero'][1]}") + header("", home="index.html", cur=L["file"]) + f"""
+<main id="main">
+<section class="ln-hero on-img">
+  <img class="ln-bg" src="{img(hp, L['hero'][1])}"{rs(hp, L['hero'][1], '100vw')} alt="{e(hp['title'])}" width="2400" height="1350" fetchpriority="high">
+  <span class="hx-shade" aria-hidden="true"></span>
+  <div class="wrap ln-cap">
+    <span class="mono label">({e(c['label'])})</span>
+    <h1>{c['h1']}</h1>
+    <p>{e(c['lead'])}</p>
+    <a class="btn" href="{pg('contact.html')}">{e(c['cta'])} <span class="ar">→</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c['why_l'])})</span><h2 class="display">{e(c['why_h'])}</h2></div></div>
+    <ol class="ln-why rv">{why}</ol>
+  </div>
+</section>
+
+{landing_extra(key)}
+
+<section class="deal" style="padding-top:0">
+  <div class="wrap deal-grid ln-pack">
+    <div class="deal-card deal-in rv">
+      <span class="mono label">({e(c['pack_l'])})</span>
+      <h2 class="deal-h">{e(c['pack_h'])}</h2>
+      <ul>{pack}</ul>
+    </div>
+    <div class="ln-pic rv"><img src="{img(pp, pk[1])}"{rs(pp, pk[1], '(max-width:900px) 100vw, 50vw')} alt="{e(pp['title'])}" width="1200" height="800" loading="lazy"></div>
+  </div>
+</section>
+
+{spotlight(key)}
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c['work_l'])})</span><h2 class="display">{e(c['work_h'])}</h2></div></div>
+    <div class="pgrid ix-body">
+{cards}
+    </div>
+    <a class="all-link rv" href="{pg('projects.html')}"><span>{t("All projects")}</span><span class="mono">{num(len(DATA))}</span><span class="ar" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="faq-aside rv"><span class="mono label">(FAQ)</span><h2 class="display">{t("Good<br>questions")}</h2></div>
+    <div class="faq-list rv">
+{faqs}
+    </div>
+  </div>
+</section>
+
+{contact_section()}
+</main>
+""" + footer("")
+
+
 def services_page():
     """Overview of the services: one large row per service, each with an image from the work, linking to its page."""
     rows = []
@@ -1286,6 +1767,7 @@ def services_page():
       <span class="sv-body"><span class="sv-top"><span class="sv-t"><span class="sv-n">{n + 1:02d}</span>{e(sv['short'])}</span><span class="sv-lead">{e(sv['lead'])}</span></span>
         <span class="sv-bot"><ul class="chips">{inc}</ul>{(lambda w: f'<span class="mono sv-work">{t("{n} projects in the portfolio").replace("{n}", str(w[1]))}</span>' if w else "")(svc_work(sv))}<span class="mono sv-go">{t("Learn more")} <span class="ar">→</span></span></span></span>
     </a>""")
+    aud = "".join(f'<a class="aud rv" href="{pg(L["file"])}"><span class="mono label">({e(L[LANG]["label"])})</span><span class="aud-t">{L[LANG]["h1"]}</span><span class="mono aud-go">{t("Learn more")} <span class="ar">→</span></span></a>' for L in (LANDINGS[k] for k in LANDING_ORDER))
     local = SVCS[4] if len(SVCS) > 4 else None
     loc_line = f"""<section class="teaser"><div class="wrap tz rv"><span class="mono label">(Santander)</span><div class="tz-body"><p class="tz-lead">{e(local['lead'])}</p><a class="mono ulink" href="{pg('services/' + local['slug'] + '.html')}">{e(local['short'])} →</a></div></div></section>""" if local else ""
     return head(t("Services — archviz·dm"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments."),
@@ -1303,6 +1785,7 @@ def services_page():
   </div>
 </section>
 {loc_line}
+<section class="aud-sec"><div class="wrap aud-grid">{aud}</div></section>
 {contact_section()}
 </main>
 """ + footer("")
@@ -1371,7 +1854,7 @@ def seo_files():
         print("  ! SITE_URL is empty: canonical URLs, hreflang, social previews, structured data and sitemap.xml are skipped. Set it in build.py.")
         return
     set_lang("en")
-    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
+    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [L["file"] for L in LANDINGS.values()] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
     ent = []
     for pth in logical:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{canon(pth, l)}"/>' for l in ("en", "es"))
@@ -1398,6 +1881,8 @@ def main():
             files[loc(f"services/{sv['slug']}.html", lang)] = service_page(sv)
         for p in DATA:
             files[loc(f"projects/{p['slug']}.html", lang)] = project_page(p)
+        for k, L in LANDINGS.items():
+            files[loc(L["file"], lang)] = landing_page(k)
         files[f"print/{lang}.html"] = print_page()
         for f, content in files.items():
             # section headings on one line: the <br> in "What<br>I do" becomes a space (they still wrap on small screens)
