@@ -15,7 +15,9 @@ SITE, SVCS = SITE_EN, SITE_EN["services"]
 LANG = "en"
 MISSING = set()
 SVC_ES_SLUG = {x["slug"]: x["slug_es"] for x in SITE_ES["services"]}
-ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html"}
+ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html",
+            "for-developers.html": "para-promotoras.html", "for-architects.html": "para-arquitectos.html", "luxury-homes.html": "viviendas-de-lujo.html",
+            "interior-design.html": "interiorismo.html", "construction-companies.html": "constructoras.html"}
 KINDS, DATA = CFG["kinds"], CFG["projects"]
 DATA_EN = DATA
 for _p in DATA:  # page URL = asset folder name, so both always match
@@ -284,16 +286,27 @@ def header(base="", home=None, cur=None):
 """
 
 
+LANDING_ORDER = ["developers", "builders", "architects", "interiors", "luxury"]
+
+
 def footer(base=""):
-    nav = NAV(base)
-    links = "".join(f'<a href="{h}">{x}</a>' for x, h in nav)
+    col = lambda title, items: f'<div class="ft-col"><span class="ft-h mono">{title}</span>{"".join(f"<a href=\"{h}\">{x}</a>" for x, h in items)}</div>'
+    explore = NAV(base)
+    who = [(e(LANDINGS[k][LANG]["nav"]), f"{base}{pg(LANDINGS[k]['file'])}") for k in LANDING_ORDER if k in LANDINGS]
+    svcs = [(e(sv["short"]), f"{base}{pg('services/' + sv['slug'] + '.html')}") for sv in SVCS[:4]]
     return f"""<footer class="site-footer ft2">
   <div class="wrap">
-    <div class="ft-top">
-      <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
-      <nav class="ft-nav" aria-label="Footer">{links}</nav>
+    <div class="ft-grid">
+      <div class="ft-brand2">
+        <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
+        <p>{t("Architectural visualization by Diego Moreno.")}</p>
+        <a class="ft-pdf" href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a>
+      </div>
+      {col(t("Explore"), explore)}
+      {col(t("Who it’s for"), who)}
+      {col(t("Services"), svcs)}
     </div>
-    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
+    <div class="ft-bottom mono"><span>© 2026 {SITE_NAME}</span><a href="{MAIN_SITE}" target="_blank" rel="noopener">dsgn·dm UX/UI ↗</a><a href="#page">{t("Back to top ↑")}</a></div>
   </div>
   <div class="ft-giant" aria-hidden="true"></div>
 </footer>
@@ -357,11 +370,11 @@ def alt_thumbs(p, sizes, base=""):
     return out
 
 
-def pcard(p, base="", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", heading="h3", alts=False):
+def pcard(p, base="", sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", heading="h3", alts=False, pic="index.jpg"):
     """Project card used in every project grid: image, name, location and image count. No numbers."""
     count = len(p["exterior"]) + len(p["interior"])
     return f"""      <a class="pcard" href="{href(p, base)}" data-scope="{' '.join(k for k, ok in (('ext', p['exterior']), ('int', p['interior']), ('vid', p.get('video'))) if ok)}" data-n="{idx[p['slug']]}" data-title="{e(p['title'])}" data-loc="{e(p['location'])}" data-type="{e(t(p['type']))}">
-        <span class="frame"><img src="{img(p, 'index.jpg', base)}"{rs(p, 'index.jpg', sizes, base)} alt="{e(p['title'])}" width="1200" height="800" loading="lazy">{alt_thumbs(p, sizes, base) if alts else ""}</span>
+        <span class="frame"><img src="{img(p, pic, base)}"{rs(p, pic, sizes, base)} alt="{e(p['title'])}" width="1200" height="800" loading="lazy">{alt_thumbs(p, sizes, base) if alts else ""}</span>
         <span class="pc-cap"><{heading} class="pc-t">{e(p['title'])}</{heading}><span class="ar" aria-hidden="true">→</span>
           <span class="mono pc-m">{typ(p)}{e(p['location'])}</span></span>
       </a>"""
@@ -1276,6 +1289,320 @@ def pricing_page():
 """ + footer("")
 
 
+LANDINGS = {
+    "developers": {
+        "file": "for-developers.html", "es_file": "para-promotoras.html",
+        "projects": ["villas-de-quintana", "quinta-atlantica", "abra-de-la-marina", "acacio", "la-gerra", "perez-galdos"],
+        "hero": ("quinta-atlantica", "exterior-04.jpg"),
+        "en": {
+            "nav": "For developers", "label": "For real-estate developers",
+            "title": "3D visualization for real-estate developers — archviz·dm",
+            "desc": "Renders, animation and sales material to sell a development off-plan: exteriors, communal areas, show-home interiors and everything the sales campaign needs.",
+            "h1": "Sell your development <em>before</em> it exists.",
+            "lead": "Images, animation and sales material to market off-plan: buyers see their home, their terrace and their view before the first stone is laid.",
+            "why_l": "What the images are for", "why_h": "One 3D model, the whole campaign",
+            "why": [("Off-plan sales", "Buyers decide on what they see. The images have to carry the finishes, the light and the views of the home they are buying."),
+                    ("Investors and financing", "A clear set of images explains the product to partners, banks and investors far better than a set of plans."),
+                    ("Web, portals and print", "The same model gives images for the development’s website, property portals, brochures, hoardings and social media."),
+                    ("Changes without starting over", "If finishes or layouts change during the campaign, the model is updated and the views are rendered again.")],
+            "pack_l": "A typical set", "pack_h": "What a development usually needs",
+            "pack": ["Street-level exteriors and an aerial view of the plot", "Communal areas: pool, gardens, entrance", "Show-home interiors: living room, kitchen, bedroom, bathroom",
+                     "A dusk or night view for the campaign", "A short animation for the web and social media", "Sales material: development logo, brochure, landing page"],
+            "work_l": "Developments", "work_h": "Selected developments",
+            "faq": [("How many images does a development need?", "It depends on the product, but a well-chosen set of six to ten views (exteriors, communal areas and a few interiors) covers most campaigns. I propose the shots in the first step."),
+                    ("Can I start with the basic design plans?", "Yes. Floor plans, elevations and sections in DWG or PDF are enough to start; the model is refined as the project advances."),
+                    ("Do you also design the development’s brand and website?", "Yes. Logo, brochure, landing page and pieces for portals and social media, all with the same look as the images."),
+                    ("How long does it take?", "It depends on the number of views. You get a closed proposal with a calendar before we start, with the camera angles approved before the final renders.")],
+            "cta": "Tell me about your development",
+        },
+        "es": {
+            "nav": "Para promotoras", "label": "Para promotoras inmobiliarias",
+            "title": "Infografías 3D para promotoras inmobiliarias — archviz·dm",
+            "desc": "Infografías, animación y material comercial para vender una promoción sobre plano: exteriores, zonas comunes, interiores tipo y todo lo que necesita la campaña de venta.",
+            "h1": "Vende tu promoción <em>antes</em> de que exista.",
+            "lead": "Imágenes, animación y material de venta para comercializar sobre plano: que el comprador vea su casa, su terraza y su vista antes de la primera piedra.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Un modelo 3D, toda la campaña",
+            "why": [("Venta sobre plano", "El comprador decide por lo que ve. Las imágenes tienen que transmitir los acabados, la luz y las vistas de la vivienda que está comprando."),
+                    ("Inversores y financiación", "Un buen conjunto de imágenes explica el producto a socios, bancos e inversores mucho mejor que un juego de planos."),
+                    ("Web, portales e impresos", "El mismo modelo da imágenes para la web de la promoción, los portales inmobiliarios, folletos, vallas y redes sociales."),
+                    ("Cambios sin empezar de cero", "Si cambian los acabados o la distribución durante la campaña, se actualiza el modelo y se vuelven a renderizar las vistas.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una promoción",
+            "pack": ["Exteriores a pie de calle y una vista aérea de la parcela", "Zonas comunes: piscina, jardines, acceso", "Interiores tipo: salón, cocina, dormitorio, baño",
+                     "Una vista al atardecer o de noche para la campaña", "Una animación corta para la web y las redes", "Material comercial: logo de la promoción, folleto, landing"],
+            "work_l": "Promociones", "work_h": "Promociones seleccionadas",
+            "faq": [("¿Cuántas imágenes necesita una promoción?", "Depende del producto, pero un conjunto bien elegido de seis a diez vistas (exteriores, zonas comunes y algunos interiores) cubre la mayoría de campañas. Te propongo los encuadres en el primer paso."),
+                    ("¿Puedo empezar con los planos del proyecto básico?", "Sí. Con plantas, alzados y secciones en DWG o PDF se puede empezar; el modelo se ajusta a medida que avanza el proyecto."),
+                    ("¿Diseñas también la marca y la web de la promoción?", "Sí. Logo, folleto, landing y piezas para portales y redes, todo con la misma estética que las imágenes."),
+                    ("¿Cuánto se tarda?", "Depende del número de vistas. Antes de empezar recibes una propuesta cerrada con calendario, y los encuadres se aprueban antes de los renders finales.")],
+            "cta": "Cuéntame tu promoción",
+        },
+    },
+    "architects": {
+        "file": "for-architects.html", "es_file": "para-arquitectos.html",
+        "projects": ["perez-galdos", "infantes-15", "amura", "novalinas", "penaherbosa-27", "suances"],
+        "hero": ("infantes-15", "hero.jpg"),
+        "en": {
+            "nav": "For architects", "label": "For architecture studios",
+            "title": "Architectural visualization for architecture studios — archviz·dm",
+            "desc": "Renders and animation for architecture studios: images that explain the design to clients, competition juries and planning authorities, faithful to your materials and your intent.",
+            "h1": "Your project, <em>as you</em> imagined it.",
+            "lead": "Visualization for architecture studios: images that explain the design to clients, juries and authorities, faithful to your materials, your framing and your intent.",
+            "why_l": "What the images are for", "why_h": "From the drawings to the decision",
+            "why": [("Client presentations", "Most clients don’t read plans. A good image shows them what you have designed and speeds up the decisions."),
+                    ("Competitions", "Images with a clear idea behind them, planned back from the submission date so they arrive on time."),
+                    ("Planning and approvals", "Views from the street that show the real impact of the project on its surroundings."),
+                    ("Publication and your website", "Images for the project report, publications, your studio’s website and social media.")],
+            "pack_l": "How I work with studios", "pack_h": "An extension of your studio",
+            "pack": ["From your plans or your 3D model", "Materials, framing and atmosphere decided with you", "Camera angles approved before the final renders",
+                     "Two rounds of changes included", "Direct contact with the person making the images", "High-resolution files for print and web"],
+            "work_l": "Architecture", "work_h": "Selected projects",
+            "faq": [("Can you work from our 3D model?", "Yes. I can start from your plans or from your model, and bring it into 3ds Max to work on materials, light and camera."),
+                    ("Can you meet a competition deadline?", "Tell me the submission date in the first contact and we plan the work back from it, with the views agreed at the start."),
+                    ("Do you also do animation?", "Yes. Walkthroughs and short animations that show the building in motion, for presentations, juries and social media."),
+                    ("Who decides how the images look?", "You do. I propose the camera angles and the atmosphere; materials, framing and the final look are agreed with you before rendering.")],
+            "cta": "Tell me about your project",
+        },
+        "es": {
+            "nav": "Para arquitectos", "label": "Para estudios de arquitectura",
+            "title": "Visualización arquitectónica para estudios de arquitectura — archviz·dm",
+            "desc": "Infografías y animación para estudios de arquitectura: imágenes que explican el diseño a clientes, jurados de concursos y administraciones, fieles a tus materiales y a tu idea.",
+            "h1": "Tu proyecto, <em>tal como</em> lo has pensado.",
+            "lead": "Visualización para estudios de arquitectura: imágenes que explican el diseño a clientes, jurados y administraciones, fieles a tus materiales, tus encuadres y tu idea.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "De los planos a la decisión",
+            "why": [("Presentación al cliente", "La mayoría de clientes no lee planos. Una buena imagen le enseña lo que has diseñado y agiliza las decisiones."),
+                    ("Concursos", "Imágenes con una idea clara detrás, planificadas desde la fecha de entrega para que lleguen a tiempo."),
+                    ("Licencias y aprobaciones", "Vistas desde la calle que muestran el impacto real del proyecto en su entorno."),
+                    ("Publicación y web del estudio", "Imágenes para la memoria, publicaciones, la web de tu estudio y las redes.")],
+            "pack_l": "Cómo trabajo con estudios", "pack_h": "Una extensión de tu estudio",
+            "pack": ["A partir de tus planos o tu modelo 3D", "Materiales, encuadres y atmósfera decididos contigo", "Encuadres aprobados antes de los renders finales",
+                     "Dos rondas de cambios incluidas", "Trato directo con quien hace las imágenes", "Archivos en alta resolución para imprenta y web"],
+            "work_l": "Arquitectura", "work_h": "Proyectos seleccionados",
+            "faq": [("¿Puedes trabajar a partir de nuestro modelo 3D?", "Sí. Puedo partir de tus planos o de tu modelo, y llevarlo a 3ds Max para trabajar materiales, luz y cámara."),
+                    ("¿Puedes ajustarte a la fecha de un concurso?", "Dime la fecha de entrega en el primer contacto y planificamos el trabajo hacia atrás, con las vistas acordadas desde el principio."),
+                    ("¿Haces también animación?", "Sí. Recorridos y animaciones cortas que muestran el edificio en movimiento, para presentaciones, jurados y redes."),
+                    ("¿Quién decide cómo son las imágenes?", "Tú. Yo propongo los encuadres y la atmósfera; los materiales, el encuadre y el aspecto final se acuerdan contigo antes de renderizar.")],
+            "cta": "Cuéntame tu proyecto",
+        },
+    },
+}
+
+LANDINGS.update({
+    "luxury": {
+        "file": "luxury-homes.html", "es_file": "viviendas-de-lujo.html",
+        "projects": ["villas-de-quintana", "infantes-15", "acacio", "abra-de-la-marina", "perez-galdos", "amura"],
+        "hero": ("acacio", "exterior-07.jpg"),
+        "en": {
+            "nav": "Luxury homes", "label": "For luxury homes and villas",
+            "title": "3D visualization for luxury homes and villas — archviz·dm",
+            "desc": "Renders for villas, chalets and high-end homes: materials, gardens, pools and views, shown at the time of day that shows them best.",
+            "h1": "Homes that sell <em>by their light</em>.",
+            "lead": "Villas, chalets and high-end homes visualized with the care they deserve: materials, gardens, pools and views, at the time of day that shows them best.",
+            "why_l": "What makes the difference", "why_h": "The detail is the argument",
+            "why": [("Materials up close", "Stone, timber, glass and textiles rendered so the buyer can almost touch them."),
+                    ("The right time of day", "Morning, sunset or night: every view at the moment that shows the house at its best."),
+                    ("Outdoors as much as indoors", "In a high-end home, the garden, the terrace and the pool weigh as much as the living room."),
+                    ("Few views, very well chosen", "For a single home, a short set of strong images works better than a long gallery.")],
+            "pack_l": "A typical set", "pack_h": "What a villa usually needs",
+            "pack": ["The main façade from the garden", "Pool and terrace", "The house at dusk with the lights on",
+                     "Living room and kitchen open to the outside", "Main bedroom and bathroom", "An aerial view of the plot"],
+            "work_l": "Homes", "work_h": "Villas and high-end homes",
+            "faq": [("Can you show the house at night?", "Yes. A dusk or night view with the interior lit is often the image that sells a high-end home best."),
+                    ("Who chooses the furniture and decoration?", "I propose a style that fits the architecture and the buyer, and we adjust it with your references before the final renders."),
+                    ("Is it worth it for a single home?", "Yes. A short set of four to six well-chosen views is enough to present a villa in a portal, a brochure or a private sale."),
+                    ("Can the images be used for buyers abroad?", "Yes. You receive high-resolution files for print and web, ready for international portals and presentations.")],
+            "cta": "Tell me about the home",
+        },
+        "es": {
+            "nav": "Viviendas de lujo", "label": "Para viviendas de lujo y villas",
+            "title": "Infografías 3D para viviendas de lujo y villas — archviz·dm",
+            "desc": "Infografías para villas, chalets y viviendas de alto standing: materiales, jardines, piscinas y vistas, a la hora del día que mejor los muestra.",
+            "h1": "Viviendas que se venden <em>por su luz</em>.",
+            "lead": "Villas, chalets y viviendas de alto standing visualizadas con el cuidado que merecen: materiales, jardines, piscinas y vistas, a la hora del día que mejor los muestra.",
+            "why_l": "Lo que marca la diferencia", "why_h": "El detalle es el argumento",
+            "why": [("Materiales de cerca", "Piedra, madera, vidrio y textiles representados para que el comprador casi pueda tocarlos."),
+                    ("La hora justa", "Mañana, atardecer o noche: cada vista en el momento que mejor enseña la casa."),
+                    ("Fuera tanto como dentro", "En una vivienda de alto standing, el jardín, la terraza y la piscina pesan tanto como el salón."),
+                    ("Pocas vistas, muy cuidadas", "Para una sola vivienda funciona mejor un conjunto corto de imágenes potentes que una galería larga.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una villa",
+            "pack": ["La fachada principal desde el jardín", "Piscina y terraza", "La casa al anochecer con las luces encendidas",
+                     "Salón y cocina abiertos al exterior", "Dormitorio y baño principales", "Una vista aérea de la parcela"],
+            "work_l": "Viviendas", "work_h": "Villas y viviendas de alto standing",
+            "faq": [("¿Puedes mostrar la casa de noche?", "Sí. Una vista al anochecer o de noche con el interior iluminado suele ser la imagen que mejor vende una vivienda de alto standing."),
+                    ("¿Quién elige el mobiliario y la decoración?", "Propongo un estilo acorde con la arquitectura y el comprador, y lo ajustamos con tus referencias antes de los renders finales."),
+                    ("¿Compensa para una sola vivienda?", "Sí. Con un conjunto corto de cuatro a seis vistas bien elegidas basta para presentar una villa en un portal, un dossier o una venta privada."),
+                    ("¿Sirven las imágenes para compradores extranjeros?", "Sí. Recibes archivos en alta resolución para impresión y web, listos para portales internacionales y presentaciones.")],
+            "cta": "Cuéntame la vivienda",
+        },
+    },
+    "interiors": {
+        "file": "interior-design.html", "es_file": "interiorismo.html",
+        "interiors_only": True, "pack_pic": ("quinta-atlantica", "interior-03.jpg"),
+        "projects": ["penaherbosa-27", "quinta-atlantica", "la-gerra", "infantes-15", "perez-galdos", "suances"],
+        "hero": ("penaherbosa-27", "interior-01.jpg"),
+        "en": {
+            "nav": "Interior design", "label": "For interior designers and show homes",
+            "title": "Interior visualization for interior designers and show homes — archviz·dm",
+            "desc": "Interior renders for interior designers, developers and virtual show homes: finishes, furniture and natural light that help to decide and to sell.",
+            "h1": "Interiors you <em>want to live in</em>.",
+            "lead": "Interior visualization for interior designers, developers and show homes: finishes, furniture and natural light that help to decide and to sell.",
+            "why_l": "What the images are for", "why_h": "Decide before building",
+            "why": [("Choosing finishes", "Compare floors, worktops or tiles in the same view before ordering anything."),
+                    ("A virtual show home", "Show the furnished home to buyers without building a show flat."),
+                    ("Natural light", "How the space feels with daylight, sun through the curtains or warm evening light."),
+                    ("Lived-in, not empty", "Furniture, objects and people make the scale and the use of each room easy to understand.")],
+            "pack_l": "A typical set", "pack_h": "What an interior set usually includes",
+            "pack": ["Living and dining room", "Kitchen with its finishes", "Main bedroom",
+                     "Bathroom", "Close-ups of materials and details", "Finish options for the same view"],
+            "work_l": "Interiors", "work_h": "Selected interiors",
+            "faq": [("Can you show several finish options?", "Yes. The same view can be rendered with different materials so the client or the buyer can compare them."),
+                    ("Do you choose the furniture?", "I propose it following your style and references; if you work with specific brands or pieces, I use them."),
+                    ("Can you work from our material catalogue?", "Yes. Send me the references, samples or product codes and I recreate them in the scene."),
+                    ("Do you do interiors without exteriors?", "Yes. Many projects are interiors only: a show home, a refurbishment or a single room.")],
+            "cta": "Tell me about the interior",
+        },
+        "es": {
+            "nav": "Interiorismo", "label": "Para interioristas y pisos piloto",
+            "title": "Infografías de interiores para interioristas y pisos piloto — archviz·dm",
+            "desc": "Infografías de interiores para interioristas, promotoras y pisos piloto virtuales: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
+            "h1": "Interiores en los que <em>apetece vivir</em>.",
+            "lead": "Visualización de interiores para interioristas, promotoras y pisos piloto: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Decidir antes de obrar",
+            "why": [("Elegir acabados", "Comparar suelos, encimeras o revestimientos en la misma vista antes de pedir nada."),
+                    ("Un piso piloto virtual", "Enseñar la vivienda amueblada a los compradores sin construir un piso piloto."),
+                    ("Luz natural", "Cómo se siente el espacio con luz de día, sol entre las cortinas o la luz cálida de la tarde."),
+                    ("Habitado, no vacío", "Muebles, objetos y personas hacen fácil entender la escala y el uso de cada estancia.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele incluir un conjunto de interiores",
+            "pack": ["Salón comedor", "Cocina con sus acabados", "Dormitorio principal",
+                     "Baño", "Detalles de materiales", "Opciones de acabados en una misma vista"],
+            "work_l": "Interiores", "work_h": "Interiores seleccionados",
+            "faq": [("¿Puedes mostrar varias opciones de acabados?", "Sí. La misma vista se puede renderizar con distintos materiales para que el cliente o el comprador los compare."),
+                    ("¿Eliges tú el mobiliario?", "Lo propongo siguiendo tu estilo y tus referencias; si trabajas con marcas o piezas concretas, uso esas."),
+                    ("¿Puedes trabajar con nuestro catálogo de materiales?", "Sí. Envíame las referencias, muestras o códigos de producto y los recreo en la escena."),
+                    ("¿Haces interiores sin exteriores?", "Sí. Muchos proyectos son solo de interiores: un piso piloto, una reforma o una sola estancia.")],
+            "cta": "Cuéntame el interior",
+        },
+    },
+    "builders": {
+        "file": "construction-companies.html", "es_file": "constructoras.html",
+        "projects": ["la-gerra", "abra-de-la-marina", "novalinas", "amura", "quinta-atlantica", "villas-de-quintana"],
+        "hero": ("la-gerra", "exterior-01.jpg"),
+        "en": {
+            "nav": "Construction companies", "label": "For construction companies",
+            "title": "3D visualization for construction companies — archviz·dm",
+            "desc": "Renders for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
+            "h1": "From the drawings <em>to the site</em>, everyone sees the same.",
+            "lead": "Visualization for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
+            "why_l": "What the images are for", "why_h": "One image, many audiences",
+            "why": [("Tenders and proposals", "Show the finished result in the offer, not only the plans and the budget."),
+                    ("Site hoardings", "Large-format images that present the building on site while it is being built."),
+                    ("Explaining the project", "Clear views help to explain the project to the owner, suppliers and the team."),
+                    ("Handover and portfolio", "Images for the developer, the buyers and your company’s own portfolio.")],
+            "pack_l": "A typical set", "pack_h": "What a construction company usually needs",
+            "pack": ["An aerial view of the whole development", "Street-level views", "Large-format images for hoardings",
+                     "Communal areas and entrance", "A short animation", "Files ready for print and web"],
+            "work_l": "Developments", "work_h": "Selected developments",
+            "faq": [("Can the images be printed on a large hoarding?", "Yes. Tell me the final size and the images are rendered at the resolution it needs."),
+                    ("Can you work from the execution drawings?", "Yes. Plans, elevations and sections in DWG or PDF, from the basic design to the execution project."),
+                    ("Can the same model serve several phases?", "Yes. The 3D model is kept, so new views or phases can be added later without starting over."),
+                    ("Can you meet a tender deadline?", "Tell me the submission date in the first contact and we plan the views back from it.")],
+            "cta": "Tell me about the project",
+        },
+        "es": {
+            "nav": "Constructoras", "label": "Para constructoras",
+            "title": "Infografías 3D para constructoras — archviz·dm",
+            "desc": "Infografías para constructoras: imágenes para licitaciones, lonas de obra, el equipo comercial y la propiedad, a partir de los planos del proyecto.",
+            "h1": "Del plano <em>a la obra</em>, todos ven lo mismo.",
+            "lead": "Visualización para constructoras: imágenes para licitaciones, lonas de obra, el equipo comercial y la propiedad, a partir de los planos del proyecto.",
+            "why_l": "Para qué sirven las imágenes", "why_h": "Una imagen, muchos públicos",
+            "why": [("Licitaciones y ofertas", "Enseñar el resultado terminado en la oferta, no solo los planos y el presupuesto."),
+                    ("Lonas y vallas de obra", "Imágenes de gran formato que presentan el edificio en la propia obra mientras se construye."),
+                    ("Explicar el proyecto", "Vistas claras que ayudan a explicar el proyecto a la propiedad, los proveedores y el equipo."),
+                    ("Entrega y portfolio", "Imágenes para la promotora, los compradores y el portfolio de tu propia empresa.")],
+            "pack_l": "Un conjunto tipo", "pack_h": "Lo que suele necesitar una constructora",
+            "pack": ["Una vista aérea de todo el conjunto", "Vistas a pie de calle", "Imágenes en gran formato para lonas",
+                     "Zonas comunes y acceso", "Una animación corta", "Archivos listos para imprenta y web"],
+            "work_l": "Promociones", "work_h": "Promociones seleccionadas",
+            "faq": [("¿Se pueden imprimir las imágenes en una lona grande?", "Sí. Dime el tamaño final y las imágenes se renderizan a la resolución que necesita."),
+                    ("¿Puedes trabajar con los planos de ejecución?", "Sí. Plantas, alzados y secciones en DWG o PDF, del proyecto básico al de ejecución."),
+                    ("¿El mismo modelo sirve para varias fases?", "Sí. El modelo 3D se conserva, así que se pueden añadir vistas o fases más adelante sin empezar de cero."),
+                    ("¿Puedes ajustarte a la fecha de una licitación?", "Dime la fecha de entrega en el primer contacto y planificamos las vistas hacia atrás.")],
+            "cta": "Cuéntame el proyecto",
+        },
+    },
+})
+
+
+def landing_page(key):
+    """Landing for one audience (developers / architects): pitch, uses, typical set, selected projects, FAQ."""
+    L = LANDINGS[key]
+    c = L[LANG]
+    hp = next(p for p in DATA if p["folder"] == L["hero"][0])
+    projs = [p for f in L["projects"] for p in DATA if p["folder"] == f]
+    why = "".join(f'<li class="ln-w"><span class="ln-n">{n + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(c["why"]))
+    pack = "".join(f'<li><span class="deal-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{e(x)}</li>' for x in c["pack"])
+    inner = L.get("interiors_only")
+    pic_of = lambda p: "index_int.jpg" if inner and (ROOT / "assets" / "projects" / p["folder"] / "index_int.jpg").exists() else "index.jpg"
+    cards = "\n".join(pcard(p, pic=pic_of(p)) for p in projs)
+    pk = L.get("pack_pic", (projs[1]["folder"], "index.jpg"))
+    pp = next(p for p in DATA if p["folder"] == pk[0])
+    faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{e(q)}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(c["faq"]))
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+    return head(c["title"], c["desc"], path=L["file"], ld=[crumbs([(t("Home"), "index.html"), (c["nav"], L["file"])]), ld], og=f"assets/projects/{hp['folder']}/{L['hero'][1]}") + header("", home="index.html", cur=L["file"]) + f"""
+<main id="main">
+<section class="ln-hero on-img">
+  <img class="ln-bg" src="{img(hp, L['hero'][1])}"{rs(hp, L['hero'][1], '100vw')} alt="{e(hp['title'])}" width="2400" height="1350" fetchpriority="high">
+  <span class="hx-shade" aria-hidden="true"></span>
+  <div class="wrap ln-cap">
+    <span class="mono label">({e(c['label'])})</span>
+    <h1>{c['h1']}</h1>
+    <p>{e(c['lead'])}</p>
+    <a class="btn" href="{pg('contact.html')}">{e(c['cta'])} <span class="ar">→</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c['why_l'])})</span><h2 class="display">{e(c['why_h'])}</h2></div></div>
+    <ol class="ln-why rv">{why}</ol>
+  </div>
+</section>
+
+<section class="deal" style="padding-top:0">
+  <div class="wrap deal-grid ln-pack">
+    <div class="deal-card deal-in rv">
+      <span class="mono label">({e(c['pack_l'])})</span>
+      <h2 class="deal-h">{e(c['pack_h'])}</h2>
+      <ul>{pack}</ul>
+    </div>
+    <div class="ln-pic rv"><img src="{img(pp, pk[1])}"{rs(pp, pk[1], '(max-width:900px) 100vw, 50vw')} alt="{e(pp['title'])}" width="1200" height="800" loading="lazy"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c['work_l'])})</span><h2 class="display">{e(c['work_h'])}</h2></div></div>
+    <div class="pgrid ix-body">
+{cards}
+    </div>
+    <a class="all-link rv" href="{pg('projects.html')}"><span>{t("All projects")}</span><span class="mono">{num(len(DATA))}</span><span class="ar" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="faq-aside rv"><span class="mono label">(FAQ)</span><h2 class="display">{t("Good<br>questions")}</h2></div>
+    <div class="faq-list rv">
+{faqs}
+    </div>
+  </div>
+</section>
+
+{contact_section()}
+</main>
+""" + footer("")
+
+
 def services_page():
     """Overview of the services: one large row per service, each with an image from the work, linking to its page."""
     rows = []
@@ -1286,6 +1613,7 @@ def services_page():
       <span class="sv-body"><span class="sv-top"><span class="sv-t"><span class="sv-n">{n + 1:02d}</span>{e(sv['short'])}</span><span class="sv-lead">{e(sv['lead'])}</span></span>
         <span class="sv-bot"><ul class="chips">{inc}</ul>{(lambda w: f'<span class="mono sv-work">{t("{n} projects in the portfolio").replace("{n}", str(w[1]))}</span>' if w else "")(svc_work(sv))}<span class="mono sv-go">{t("Learn more")} <span class="ar">→</span></span></span></span>
     </a>""")
+    aud = "".join(f'<a class="aud rv" href="{pg(L["file"])}"><span class="mono label">({e(L[LANG]["label"])})</span><span class="aud-t">{L[LANG]["h1"]}</span><span class="mono aud-go">{t("Learn more")} <span class="ar">→</span></span></a>' for L in (LANDINGS[k] for k in LANDING_ORDER))
     local = SVCS[4] if len(SVCS) > 4 else None
     loc_line = f"""<section class="teaser"><div class="wrap tz rv"><span class="mono label">(Santander)</span><div class="tz-body"><p class="tz-lead">{e(local['lead'])}</p><a class="mono ulink" href="{pg('services/' + local['slug'] + '.html')}">{e(local['short'])} →</a></div></div></section>""" if local else ""
     return head(t("Services — archviz·dm"), t("Architectural visualization services: exterior and interior renders, animation and sales material for developments."),
@@ -1303,6 +1631,7 @@ def services_page():
   </div>
 </section>
 {loc_line}
+<section class="aud-sec"><div class="wrap aud-grid">{aud}</div></section>
 {contact_section()}
 </main>
 """ + footer("")
@@ -1371,7 +1700,7 @@ def seo_files():
         print("  ! SITE_URL is empty: canonical URLs, hreflang, social previews, structured data and sitemap.xml are skipped. Set it in build.py.")
         return
     set_lang("en")
-    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
+    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [L["file"] for L in LANDINGS.values()] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
     ent = []
     for pth in logical:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{canon(pth, l)}"/>' for l in ("en", "es"))
@@ -1398,6 +1727,8 @@ def main():
             files[loc(f"services/{sv['slug']}.html", lang)] = service_page(sv)
         for p in DATA:
             files[loc(f"projects/{p['slug']}.html", lang)] = project_page(p)
+        for k, L in LANDINGS.items():
+            files[loc(L["file"], lang)] = landing_page(k)
         files[f"print/{lang}.html"] = print_page()
         for f, content in files.items():
             # section headings on one line: the <br> in "What<br>I do" becomes a space (they still wrap on small screens)
