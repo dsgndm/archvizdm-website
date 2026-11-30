@@ -253,7 +253,7 @@ def lang_links(cur):
             parts.append(f'<span class="on" aria-current="true">{l.upper()}</span>')
         else:
             parts.append(f'<a href="{target}" lang="{l}" hreflang="{l}" aria-label="{"Español" if l == "es" else "English"}">{l.upper()}</a>')
-    desk = f'<span class="lang mono">{parts[0]}<i>/</i>{parts[1]}</span>'
+    desk = f'<span class="lang mono">{parts[1]}{parts[0]}</span>'
     mob = f'<a class="mm-lang mono" href="{target}" lang="{other}" hreflang="{other}">{"Español" if other == "es" else "English"}</a>'
     return desk, mob
 
@@ -279,10 +279,10 @@ def header(base="", home=None, cur=None):
 <header class="site-header">
   <a class="logo logo-h" href="{home or '#top'}" aria-label="{SITE_NAME} — {t('home')}">{logo(base)}<span class="logo-tip" aria-hidden="true">{t("Back to top ↑") if not home else t("← Home")}</span></a>
   <nav class="nav-desktop" aria-label="Main">{nav}</nav>
-  <div class="head-right">{desk}<button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><a class="btn head-cta" href="{base}{pg('contact.html')}">{t("Let’s talk")}</a></div>
+  <div class="head-right"><div class="prefs" role="group" aria-label="{t('Language and theme')}">{desk}{'<span class="pf-sep" aria-hidden="true"></span>' if desk else ''}<button class="theme-ic" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="ti" aria-hidden="true"></span></button></div><a class="btn head-cta" href="{base}{pg('contact.html')}">{t("Let’s talk")}</a></div>
   <button class="menu-btn" type="button" aria-label="{t('Open menu')}">{t("Menu")}</button>
 </header>
-<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))}{mob}<div class="theme-row"><button class="theme-sw" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="knob"></span></button><span>{t("Dark mode")}</span></div></div>
+<div class="mobile-menu" aria-label="Menu"><a href="{base}index.html">{t("Home")}</a>{"".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))}<div class="mm-prefs">{mob}<button class="theme-ic mm-theme" type="button" role="switch" aria-checked="false" aria-label="{t('Dark mode')}"><span class="ti" aria-hidden="true"></span><span class="tm-l">{t("Dark mode")}</span></button></div></div>
 """
 
 

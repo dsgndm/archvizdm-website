@@ -528,7 +528,7 @@ var DM_ES = document.documentElement.lang === "es";
 /* ===== Theme switch: light / dark, remembered; the new theme opens in a circle from the switch ===== */
 (function () {
   "use strict";
-  var root = document.documentElement, sws = [].slice.call(document.querySelectorAll(".theme-sw"));
+  var root = document.documentElement, sws = [].slice.call(document.querySelectorAll(".theme-sw, .theme-ic"));
   if (!sws.length) return;
   function sync() {
     var dark = root.getAttribute("data-theme") === "dark";
