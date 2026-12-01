@@ -189,7 +189,6 @@
  "Optional<br>extras": "Extras<br>opcionales",
  "featured": "destacados",
  "in the archive": "en el archivo",
- "Portrait of Diego Moreno, line drawing": "Retrato de Diego Moreno, dibujo de línea",
  "Index": "Índice",
  "Project<br>index": "Índice de<br>proyectos",
  "projects": "proyectos",
@@ -251,9 +250,6 @@
  "See the process": "Ver el proceso",
  "More work": "Más proyectos",
  "See them all": "Verlos todos",
- "Architectural visualization by Diego Moreno: stills, animation and sales material for architects, developers and interior designers.": "Visualización arquitectónica de Diego Moreno: renders, animación y material comercial para arquitectos, promotoras e interioristas.",
- "Architectural visualization by Diego Moreno. Stills, animation and sales material for architects, developers and interior designers.": "Visualización arquitectónica de Diego Moreno. Renders, animación y material comercial para arquitectos, promotoras e interioristas.",
- "Diego Moreno, the architectural visualization designer behind archviz·dm: from 3D Studio on MS-DOS to real-time rendering, from Santander.": "Diego Moreno, el diseñador de visualización arquitectónica detrás de archviz·dm: del 3D Studio de MS-DOS al render en tiempo real, desde Santander.",
  "I also design interfaces, brands and websites.": "También diseño interfaces, marcas y webs.",
  "Path": "Trayectoria",
  "From MS-DOS<br>to real time": "Del MS-DOS<br>al tiempo real",
@@ -269,7 +265,6 @@
  "← Home": "← Inicio",
  "Have a project in mind?": "¿Tienes un proyecto en mente?",
  "Architectural visualization services: exterior and interior renders, animation and sales material for developments.": "Servicios de visualización arquitectónica: infografías de exteriores e interiores, animación y material de venta para promociones.",
- "I’m Diego Moreno, an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.": "Soy Diego Moreno, diseñador de visualización arquitectónica. Trabajo por mi cuenta desde {link}Santander: cerca si estás en Cantabria y en remoto para el resto de España y el extranjero. No soy un estudio: soy una persona que lleva años convirtiendo planos en renders, animaciones y material comercial para arquitectos, promotoras e interioristas.",
  "New project enquiry — archviz·dm": "Nueva consulta de proyecto — archviz·dm",
  "Deliverable": "Entregable",
  "To get started": "Para empezar",
@@ -290,7 +285,6 @@
  "A selection of projects, services and process, ready to share with your team or your client.": "Una selección de proyectos, servicios y proceso, lista para compartir con tu equipo o con tu cliente.",
  "Explore": "Explora",
  "Who it’s for": "Para quién",
- "Architectural visualization by Diego Moreno.": "Visualización arquitectónica de Diego Moreno.",
  "The brief": "El encargo",
  "The approach": "El enfoque",
  "See the full project": "Ver el proyecto completo",
@@ -308,5 +302,8 @@
  "Back to home": "Volver al inicio",
  "Portfolio PDF — archviz·dm": "Portfolio en PDF — archviz·dm",
  "Your download has <em>started.</em>": "Tu descarga ya está en <em>marcha.</em>",
- "If it does not start on its own, download it here:": "Si no empieza sola, descárgalo aquí:"
+ "If it does not start on its own, download it here:": "Si no empieza sola, descárgalo aquí:",
+ "I’m an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.": "Soy diseñador de visualización arquitectónica. Trabajo por mi cuenta desde {link}Santander: cerca si estás en Cantabria y en remoto para el resto de España y el extranjero. No soy un estudio: soy una persona que lleva años convirtiendo planos en renders, animaciones y material comercial para arquitectos, promotoras e interioristas.",
+ "Architectural visualization: stills, animation and sales material for architects, developers and interior designers.": "Visualización arquitectónica: renders, animación y material comercial para arquitectos, promotoras e interioristas.",
+ "The architectural visualization designer behind archviz·dm: from 3D Studio on MS-DOS to real-time rendering, from Santander.": "El diseñador de visualización arquitectónica detrás de archviz·dm: del 3D Studio de MS-DOS al render en tiempo real, desde Santander."
 }

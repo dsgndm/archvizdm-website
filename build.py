@@ -309,7 +309,7 @@ def footer(base=""):
     <div class="ft-grid">
       <div class="ft-brand2">
         <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
-        <p>{t("Architectural visualization by Diego Moreno.")}</p>
+        <p>{t("Architectural visualization and 3D renders")}</p>
         <a class="ft-pdf" href="{base}{pg('download-portfolio.html')}">{t("Portfolio PDF")} ↓</a>
       </div>
       {col(t("Explore"), explore)}
@@ -417,7 +417,7 @@ def portrait(base=""):
     """Studio portrait: line drawing rebuilt with WebGL particles (js/main.js, .pp). The drawing itself is the fallback."""
     src = f"{ab(base)}assets/brand/{PORTRAIT}"
     return f"""<div class="frame pp" data-src="{src}">
-        <img class="pp-still" src="{src}" alt="{t("Portrait of Diego Moreno, line drawing")}" width="1230" height="1279" loading="lazy">
+        <img class="pp-still" src="{src}" alt="" width="1230" height="1279" loading="lazy">
         <canvas aria-hidden="true"></canvas></div>"""
 
 
@@ -686,7 +686,7 @@ def index_page():
     works = "\n".join(spread(p, n) for n, p in enumerate(MAJOR[:6]))
     svc_items = '<p class="tz-list mono">' + "".join(f'<a href="{pg("services/" + x["slug"] + ".html")}">{e(x["short"])}</a>' for x in SVCS[:4]) + "</p>"
     return head(t("archviz·dm — Architectural visualization"),
-                t("Architectural visualization by Diego Moreno. Stills, animation and sales material for architects, developers and interior designers."),
+                t("Architectural visualization: stills, animation and sales material for architects, developers and interior designers."),
                 path="index.html", ld=[org_ld()]) + header(cur="index.html") + f"""
 <main id="main">
 {hero_slider()}
@@ -898,7 +898,7 @@ def passes_block(p, base):
 </section>"""
 
 
-JOURNEY = [  # Diego's own path, as he told it. No dates.
+JOURNEY = [  # the designer's own path, as told. No dates.
     ("Base", [("3D Studio", "MS-DOS · where it started"), ("LightWave", ""), ("Softimage", ""), ("3ds Max", "Always, across many versions")]),
     ("Render", [("Brazil r/s", ""), ("finalRender", ""), ("Corona Renderer", ""), ("V-Ray", "Many years")]),
     ("Real time", [("Lumion", ""), ("Twinmotion", ""), ("D5 Render", "Today")]),
@@ -927,11 +927,8 @@ def about_page():
     ]
     pr = "\n".join(f'      <div class="svc rv"><span class="mono n">{num(n + 1)}</span><h3>{t(h)}</h3><p>{t(d)}</p></div>' for n, (h, d) in enumerate(principles))
     steps = "\n".join(f'      <div class="step rv"><span class="mono n">{num(n + 1)}</span><h3>{t(h)}</h3><p>{t(d)}</p></div>' for n, (h, d) in enumerate(STEPS))
-    ld = [crumbs([(t("Home"), "index.html"), (t("About"), "about.html")]),
-          {"@context": "https://schema.org", "@type": "Person", "name": "Diego Moreno", "jobTitle": t("Architectural visualization artist"),
-           "url": canon("about.html", LANG), "sameAs": [MAIN_SITE], 
-           "address": {"@type": "PostalAddress", "addressLocality": "Santander", "addressRegion": "Cantabria", "addressCountry": "ES"}}]
-    return head(t("About — archviz·dm"), t("Diego Moreno, the architectural visualization designer behind archviz·dm: from 3D Studio on MS-DOS to real-time rendering, from Santander."),
+    ld = [crumbs([(t("Home"), "index.html"), (t("About"), "about.html")])]
+    return head(t("About — archviz·dm"), t("The architectural visualization designer behind archviz·dm: from 3D Studio on MS-DOS to real-time rendering, from Santander."),
                 path="about.html", ld=ld) + header("", home="index.html", cur="about.html") + f"""
 <main id="main">
 <section class="p-top">
@@ -945,7 +942,7 @@ def about_page():
   <div class="wrap studio studio-nofig">
     <div class="studio-copy rv">
       <div><p class="studio-lead">{t("Drawings become images that are <em>understood, felt</em> and approved.")}</p></div>
-      <p>{t("I’m Diego Moreno, an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", "")}</p>
+      <p>{t("I’m an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.").replace("{link}", "")}</p>
       <p>{t("Every project is handled by me personally, so the person you brief is the person who builds the images.")}</p>
       <dl class="spec mono">
         <dt>{t("Experience")}</dt><dd>20+ {t("years")}</dd>
@@ -1021,7 +1018,7 @@ def print_page():
   <img class="bg" src="{src(cover_p, 'hero.jpg')}" alt=""><img class="shade" src="{B}assets/brand/print-shade.png" alt="">
   <div class="cov-top">{logo_w}<span>{web}</span></div>
   <div class="cov-b"><span class="lbl">({t("Portfolio")})</span><h1>{t("Architecture, <em>before</em> it’s built.")}</h1>
-    <p>Diego Moreno · {t("Architectural visualization")}</p></div>
+    <p>{t("Architectural visualization")}</p></div>
 </section>"""]
     jr = "".join(f'<div><span class="lbl">{t(g)}</span><p>{" · ".join(e(n) for n, _ in items)}</p></div>' for g, items in JOURNEY)
     svcs = "".join(f'<li><b>{e(x["short"])}</b><span>{e(x["lead"])}</span></li>' for x in SVCS[:4])
@@ -1202,10 +1199,9 @@ def trust_section():
 
 def org_ld():
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "name": SITE_NAME, "url": canon("index.html", LANG),
-            "image": abs_url("assets/og.jpg"), "description": t("Architectural visualization by Diego Moreno: stills, animation and sales material for architects, developers and interior designers."), "inLanguage": LANG,
-            "founder": {"@type": "Person", "name": "Diego Moreno"},
+            "image": abs_url("assets/og.jpg"), "description": t("Architectural visualization: stills, animation and sales material for architects, developers and interior designers."), "inLanguage": LANG,
             "address": {"@type": "PostalAddress", "addressLocality": "Santander", "addressRegion": "Cantabria", "addressCountry": "ES"},
-            "areaServed": ["Cantabria", t("Spain")], "sameAs": [MAIN_SITE]}
+            "areaServed": ["Cantabria", t("Spain")]}
 
 
 PHASES = [
