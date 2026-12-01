@@ -608,9 +608,13 @@ HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acac
 HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
+HOME_MORE_SKIP = ["barlovento"]  # projects left out of the home grid (still in Projects)
+HOME_MORE_MAX = 7  # tiles in the home grid before the orange "All projects" tile
+
+
 def more_work(skip):
     """Home, right after the stacked screens: the rest of the work as a compact grid, so the size of the portfolio is visible."""
-    rest = [p for p in DATA if p["folder"] not in skip]
+    rest = [p for p in DATA if p["folder"] not in skip and p["folder"] not in HOME_MORE_SKIP][:HOME_MORE_MAX]
     tiles = "\n".join(f"""      <a class="mw-c" href="{href(p)}">
         <span class="mw-f"><img src="{img(p, 'index.jpg')}"{rs(p, 'index.jpg', '(max-width:700px) 72vw, (max-width:1100px) 33vw, 25vw')} alt="{e(p['title'])}" width="1200" height="800" loading="lazy"></span>
         <span class="mw-t">{e(p['title'])}</span><span class="mw-m">{e(p['location'])}</span>
