@@ -666,7 +666,7 @@ var DM_ES = document.documentElement.lang === "es";
 /* ===== Headings on one line: shrink the type until the heading fits its row ===== */
 (function () {
   "use strict";
-  var hs = [].slice.call(document.querySelectorAll(".sec-head h2.display, .p-top h1.display, .cta-band .display, .contact h1.display, .contact h2.display, .compare h2.display, .pc-title h1.display"));
+  var hs = [].slice.call(document.querySelectorAll(".sec-head h2.display, .p-top h1.display, .cta-band .display, .contact h1.display, .contact h2.display, .compare h2.display, .pc-title h1.display, .ln-cap h1"));
   if (!hs.length) return;
   function fit() {
     hs.forEach(function (h) {

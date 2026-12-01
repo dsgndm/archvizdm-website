@@ -1839,3 +1839,11 @@ html[data-theme="dark"] .crumbs li[aria-current]::before{background:#FF6A3D}
 .ln-bg{animation:lnZoom 14s ease-out both}
 @keyframes lnZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.ln-bg{animation:none}}
+/* landings: misma distancia del titular al borde inferior que al lateral (se mide a la línea base) */
+.ln-cap{padding-bottom:var(--pad)}
+.ln-cap h1{margin-bottom:-.11em}
+/* landings: titular al tamaño de los títulos de sección; en escritorio en una línea (el script lo reduce si no cabe) */
+.ln-cap h1{font-size:clamp(40px,6.2vw,100px);font-stretch:120%;letter-spacing:-.035em;line-height:.96}
+@media (min-width:901px){.ln-cap h1{white-space:nowrap}}
+.ln-cap h1{margin-bottom:-.05em}
+.ln-hero>.ln-cap{flex:1 1 auto;width:100%;min-width:0;box-sizing:border-box}
