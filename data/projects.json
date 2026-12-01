@@ -463,6 +463,38 @@
         "exterior-01.jpg",
         "interior-01.jpg"
       ]
+    },
+    {
+      "folder": "barlovento",
+      "tier": "major",
+      "title": "Residencial Barlovento",
+      "type": "Residential",
+      "year": "",
+      "location": "Santoña, Cantabria",
+      "client": "Produque",
+      "software": "3ds Max · D5 Render · AutoCAD · Photoshop · Magnific",
+      "summary": "Two residential buildings by the sea in Santoña, shown from the street to the view from a terrace.",
+      "description": "Residencial Barlovento is a development of two three-storey buildings with duplexes next to Paseo Pereda in Santoña, shown from the street and from a sea-view terrace.",
+      "brief": "A set of images to present Residencial Barlovento, 13 homes in two buildings of three storeys plus duplexes, next to Paseo Pereda in Santoña and a step away from San Martín beach: how the façades read from the street and what the sea views offer.",
+      "approach": "The façades are shown head-on and at street level in clear daylight, so their composition reads at a glance: white frames around the openings, dark slatted cladding and pitched roofs with dormers. A view from a terrace, with the bay in the background, sums up what the development offers: the sea a step away.",
+      "card": {
+        "w": 2400,
+        "h": 1350,
+        "ratio": "16:9"
+      },
+      "exterior": [
+        "tall",
+        "tall",
+        "tall",
+        "full"
+      ],
+      "interior": [],
+      "passes": false,
+      "video": null,
+      "spread": [
+        "exterior-04.jpg",
+        "exterior-02.jpg"
+      ]
     }
   ],
   "_story_template": "OPTIONAL, per project. Add to any project to show a 'Case study' block and/or a client quote: \"story\": {\"challenge\": \"...\", \"solution\": \"...\", \"result\": \"...\"}, \"quote\": {\"text\": \"...\", \"name\": \"...\", \"role\": \"...\"}. Spanish versions go in projects.es.json under the same folder name.",

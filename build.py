@@ -956,6 +956,7 @@ PRINT_PICKS = {  # portfolio PDF: main image + two supporting shots per project 
     "abra-de-la-marina": ("hero.jpg", "exterior-05.jpg", "exterior-04.jpg"),
     "novalinas": ("hero.jpg", "exterior-03.jpg", "interior-01.jpg"),
     "suances": ("hero.jpg", "exterior-03.jpg", "interior-03.jpg"),
+    "barlovento": ("hero.jpg", "exterior-02.jpg", "exterior-03.jpg"),
 }
 PRINT_POS = {}  # (folder, image) -> CSS object-position, to fine-tune a crop in the PDF
 PRINT_FULL = {"quinta-atlantica": "exterior-04.jpg", "penaherbosa-27": "interior-01.jpg", "abra-de-la-marina": "exterior-11.jpg", "acacio": "exterior-07.jpg"}  # full-bleed spreads
