@@ -3,7 +3,7 @@
     python3 build.py && python3 tools/make_pdf.py [--chrome /path/to/chrome]
 Output: archvizdm-portfolio-es.pdf and archvizdm-portfolio-en.pdf at the site root (16:9, 1920 x 1080 px),
 plus assets/brand/portfolio-cover.jpg (first page, used on the home).
-Project photos are downsized on the fly (max 1800 px, JPEG q76) so the PDFs stay light.
+Project photos are downsized on the fly (max 1440 px, JPEG q64) so the PDFs stay light.
 Needs: pip install playwright pillow"""
 import io
 import sys
@@ -21,9 +21,9 @@ def small(route):
     path = Path(route.request.url.replace("file://", ""))
     if path not in _cache:
         im = Image.open(path).convert("RGB")
-        im.thumbnail((1800, 1800))
+        im.thumbnail((1440, 1440))
         buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=76, optimize=True, progressive=True)
+        im.save(buf, "JPEG", quality=64, optimize=True, progressive=True)
         _cache[path] = buf.getvalue()
     route.fulfill(body=_cache[path], content_type="image/jpeg")
 
