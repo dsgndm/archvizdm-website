@@ -328,24 +328,26 @@ var DM_ES = document.documentElement.lang === "es";
 })();
 
 
-/* ===== Conversion tracking with Vercel Web Analytics (Hobby: no custom events, so we send virtual page views)
-   They show up in Analytics → Pages as /_evento/<what>/<page the visit started on>, e.g. /_evento/formulario/para-promotoras ===== */
+/* ===== Conversions with Vercel Web Analytics
+   The form sends the visitor to gracias.html (en/thanks.html) and the PDF links go through descargar-portfolio.html
+   (en/download-portfolio.html): real pages, so they show up in Analytics → Pages on the free plan.
+   Extra (best effort): a virtual page view /_evento/<what>/<page the visit started on>, to see which page brings contacts. ===== */
 (function () {
   "use strict";
   var KEY = "dm_entry";
   try { if (!sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, location.pathname); } catch (err) {}
   function entry() { try { return sessionStorage.getItem(KEY) || location.pathname; } catch (err) { return location.pathname; } }
   function clean(p) { p = p.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1").replace(/^\/+|\/+$/g, ""); return p || "inicio"; }
-  window.dmTrack = function (name) {
+  function track(name) {
     if (typeof window.va !== "function") return;
     try { window.va("pageview", { route: "/_evento/" + name, path: "/_evento/" + name + "/" + clean(entry()) }); } catch (err) {}
-  };
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href$=".pdf"]');
-    if (!a) return;
-    var m = a.getAttribute("href").match(/portfolio-(\w+)\.pdf/);
-    window.dmTrack("pdf-" + (m ? m[1] : "otro"));
-  }, true);
+  }
+  var m = document.querySelector("main.msg-page");
+  if (!m) return;
+  var dl = m.getAttribute("data-autodl");
+  /* let the real page view go first, then the extra one */
+  setTimeout(function () { track(dl ? "pdf-" + (document.documentElement.lang || "") : "formulario"); }, 1500);
+  if (dl) setTimeout(function () { var a = document.createElement("a"); a.href = dl; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }, 600);
 })();
 
 
@@ -371,7 +373,7 @@ var DM_ES = document.documentElement.lang === "es";
             if (/activat/i.test(j.message || "")) { st.textContent = DM_ES ? "Formulario pendiente de activar: revisa el email de activación y vuelve a enviarlo." : "Form pending activation: check the activation email and send it again."; return; }
             throw new Error(j.message || "");
           }
-          f.reset(); if (window.dmTrack) window.dmTrack("formulario"); st.textContent = DM_ES ? "Gracias. Te responderé en breve." : "Thank you. I will get back to you soon.";
+          f.reset(); if (f.dataset.thanks) { location.href = f.dataset.thanks; return; } st.textContent = DM_ES ? "Gracias. Te responderé en breve." : "Thank you. I will get back to you soon.";
         })
         .catch(function (err) { if (window.console) console.warn("Form:", err); st.textContent = DM_ES ? "No se ha podido enviar. Inténtalo de nuevo en unos minutos." : "It could not be sent. Please try again in a few minutes."; });
       return;

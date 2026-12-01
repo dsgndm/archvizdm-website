@@ -17,7 +17,8 @@ MISSING = set()
 SVC_ES_SLUG = {x["slug"]: x["slug_es"] for x in SITE_ES["services"]}
 ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html",
             "for-developers.html": "para-promotoras.html", "for-architects.html": "para-arquitectos.html", "luxury-homes.html": "viviendas-de-lujo.html",
-            "interior-design.html": "interiorismo.html", "construction-companies.html": "constructoras.html"}
+            "interior-design.html": "interiorismo.html", "construction-companies.html": "constructoras.html",
+            "thanks.html": "gracias.html", "download-portfolio.html": "descargar-portfolio.html"}
 KINDS, DATA = CFG["kinds"], CFG["projects"]
 DATA_EN = DATA
 for _p in DATA:  # page URL = asset folder name, so both always match
@@ -309,7 +310,7 @@ def footer(base=""):
       <div class="ft-brand2">
         <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
         <p>{t("Architectural visualization by Diego Moreno.")}</p>
-        <a class="ft-pdf" href="{ab(base)}{pdf_name()}" download>{t("Portfolio PDF")} ↓</a>
+        <a class="ft-pdf" href="{base}{pg('download-portfolio.html')}">{t("Portfolio PDF")} ↓</a>
       </div>
       {col(t("Explore"), explore)}
       {col(t("Who it’s for"), who)}
@@ -568,18 +569,18 @@ def portfolio_band(base=""):
     size = f" · {f.stat().st_size / 1e6:.0f} MB" if f.exists() else ""
     pages = 4 + len(DATA) + len(PRINT_FULL)
     meta = f"PDF · {pages} {t('pages')}{size}"
-    href, href_o = f"{ab(base)}{pdf_name()}", f"{ab(base)}{pdf_name(other)}"
+    href, href_o = f"{base}{pg('download-portfolio.html')}", f"{ab(base)}{loc('download-portfolio.html', other)}"
     other_l = "English version" if other == "en" else "Versión en español"
     thumbs = [f"{ab(base)}assets/brand/portfolio-p{k}.jpg" for k in range(1, 8) if (ROOT / "assets" / "brand" / f"portfolio-p{k}.jpg").exists()]
     if PF_STYLE == "row":
         fan = "".join(f'<img src="{u}" alt="" width="800" height="450" loading="lazy" style="--k:{k}">' for k, u in enumerate(thumbs[:3]))
         return f"""<section class="pf-row">
   <div class="wrap">
-    <a class="pfr rv" href="{href}" download>
+    <a class="pfr rv" href="{href}">
       <span class="pfr-l"><span class="mono label">({t("Portfolio PDF")})</span><span class="pfr-t">{t("Download the portfolio")} <span class="ar">↓</span></span><span class="pfr-m mono">{meta}</span></span>
       <span class="pfr-fan" aria-hidden="true">{fan}</span>
     </a>
-    <a class="pfr-o mono ulink" href="{href_o}" download>{other_l} ↓</a>
+    <a class="pfr-o mono ulink" href="{href_o}">{other_l} ↓</a>
   </div>
 </section>"""
     strip = "".join(f'<img src="{u}" alt="" width="800" height="450" loading="lazy">' for u in thumbs)
@@ -587,7 +588,7 @@ def portfolio_band(base=""):
   <div class="wrap pfs-top rv">
     <div><span class="mono label">({t("Portfolio PDF")})</span><h2 class="pfs-h">{t("The portfolio, in one PDF")}</h2></div>
     <div class="pfs-r"><p>{t("A selection of projects, services and process, ready to share with your team or your client.")}</p>
-      <div class="pf-acts"><a class="btn" href="{href}" download>{t("Download PDF")} <span class="ar">↓</span></a><a class="ulink" href="{href_o}" download>{other_l} ↓</a></div>
+      <div class="pf-acts"><a class="btn" href="{href}">{t("Download PDF")} <span class="ar">↓</span></a><a class="ulink" href="{href_o}">{other_l} ↓</a></div>
       <span class="pf-meta mono">{meta}</span></div>
   </div>
   <a class="pfs-track" href="{href}" download aria-label="{t("Download PDF")}"><span class="pfs-run">{strip}{strip}</span></a>
@@ -735,6 +736,42 @@ def contact_page():
 {contact_full().replace('<h2 class="display rv">', '<h1 class="display rv">', 1).replace('</h2>', '</h1>', 1)}
 </main>
 """ + footer("")
+
+
+NOINDEX = '<meta name="robots" content="noindex">'
+
+
+def msg_page(path, title, label, h1, body, acts, extra=""):
+    """Small utility pages (form sent, portfolio download): real pages so Vercel Web Analytics counts them as conversions."""
+    return (head(title, title, path=path) + header("", home="index.html", cur=path)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1) + f"""
+<main id="main" class="msg-page"{extra}>
+  <section class="wrap msg">
+    <span class="mono label">({label})</span>
+    <h1 class="display">{h1}</h1>
+    <div class="msg-b">{body}</div>
+    <div class="msg-acts">{acts}</div>
+  </section>
+</main>
+""" + footer("")
+
+
+def thanks_page():
+    return msg_page("thanks.html", t("Message sent — archviz·dm"), t("Message sent"), t("Thank <em>you.</em>"),
+                    f'<p>{t("Your message has arrived. I will get back to you soon.")}</p>',
+                    f'<a class="btn" href="{pg("projects.html")}">{t("See projects")} <span class="ar">→</span></a><a class="ulink" href="index.html">{t("Back to home")}</a>')
+
+
+def download_page():
+    other = "en" if LANG == "es" else "es"
+    f = ROOT / pdf_name()
+    size = f" · {f.stat().st_size / 1e6:.0f} MB" if f.exists() else ""
+    pdf = f"{ab('')}{pdf_name()}"
+    other_l = "English version" if other == "en" else "Versión en español"
+    return msg_page("download-portfolio.html", t("Portfolio PDF — archviz·dm"), t("Portfolio PDF"), t("Your download has <em>started.</em>"),
+                    f'<p>{t("If it does not start on its own, download it here:")} <a class="ulink" href="{pdf}" download>{pdf_name()}</a> <span class="mono muted">PDF{size}</span></p>'
+                    f'<p class="mono"><a class="ulink" href="{ab("")}{pdf_name(other)}" download>{other_l} ↓</a></p>',
+                    f'<a class="btn" href="{pg("projects.html")}">{t("See projects")} <span class="ar">→</span></a><a class="ulink" href="{pg("contact.html")}">{t("Let’s talk")}</a>',
+                    extra=f' data-autodl="{pdf}"')
 
 
 # ---------------------------------------------------------------- projects index
@@ -1132,7 +1169,7 @@ def ph(t):
 
 def quote_form():
     opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
-    return f"""<form class="quote rv" data-to="{b64(EMAIL)}" data-endpoint="{e(FORM_ENDPOINT)}">
+    return f"""<form class="quote rv" data-to="{b64(EMAIL)}" data-endpoint="{e(FORM_ENDPOINT)}" data-thanks="{pg('thanks.html')}">
       {f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="from_name" value="archvizdm.com">' if WEB3FORMS_KEY else f'<input type="hidden" name="_subject" value="{t("New project enquiry — archviz·dm")}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'}
       <span class="mono label">({t("Send a brief")})</span>
       <div class="q-grid">
@@ -1890,7 +1927,8 @@ def main():
         for d in ("projects", "services") if lang == "en" else ("proyectos", "servicios"):
             (out / d).mkdir(parents=True, exist_ok=True)
         files = {loc("index.html", lang): index_page(), loc("projects.html", lang): projects_page(), loc("process.html", lang): process_page(),
-                 loc("about.html", lang): about_page(), loc("services.html", lang): services_page(), loc("contact.html", lang): contact_page()}
+                 loc("about.html", lang): about_page(), loc("services.html", lang): services_page(), loc("contact.html", lang): contact_page(),
+                 loc("thanks.html", lang): thanks_page(), loc("download-portfolio.html", lang): download_page()}
         for sv in SVCS:
             files[loc(f"services/{sv['slug']}.html", lang)] = service_page(sv)
         for p in DATA:

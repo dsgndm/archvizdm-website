@@ -1756,3 +1756,13 @@ html[data-theme="dark"] .ti{transform:rotate(180deg)}
 .crumbs li[aria-current]::before{background:var(--blue);opacity:1}
 html[data-theme="dark"] .crumbs li[aria-current]::before{background:#FF6A3D}
 .crumbs.on-dark li{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+
+/* ===== Páginas de mensaje (gracias / descarga del portfolio) ===== */
+.msg-page{min-height:72vh;display:flex;align-items:center}
+.msg{padding-top:clamp(140px,18vh,220px);padding-bottom:clamp(80px,12vh,140px)}
+.msg h1{margin:18px 0 28px;white-space:nowrap}
+.msg-b{max-width:var(--measure,62ch);font-size:clamp(16px,1.25vw,18px);color:var(--muted)}
+.msg-b p+p{margin-top:12px}
+.msg-acts{display:flex;align-items:center;gap:28px;margin-top:40px;flex-wrap:wrap}
+@media (max-width:600px){.msg h1{white-space:normal}}
+.msg h1{font-size:clamp(44px,6.2vw,104px);line-height:1.02;letter-spacing:-.02em}
