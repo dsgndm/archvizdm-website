@@ -1812,3 +1812,25 @@ html[data-theme="dark"] .crumbs li[aria-current]::before{background:#FF6A3D}
 .ct-fs{font-size:13px;color:var(--muted);font-family:var(--mono)}
 .ct-from .ct-fn{max-width:80ch;margin-top:18px;padding:0}
 @media (max-width:900px){.ct-fg{grid-template-columns:1fr 1fr}.ct-fb{border-bottom:1px solid var(--hair)}.ct-fb:nth-child(2n){border-right:0}.ct-fb:nth-child(2n+1){padding-left:0}}
+
+/* landings: titular de cabecera más contenido para que la imagen respire */
+.ln-cap h1{font-size:clamp(36px,4.6vw,80px);max-width:18ch;line-height:1}
+.ln-cap p{max-width:44ch;font-size:clamp(16px,1.2vw,19px)}
+.ln-hero .ln-cap .label{color:rgba(255,255,255,.85)}
+/* página de descarga: texto + portada del PDF */
+.msg-back{display:inline-block;font-size:13px;margin-bottom:clamp(28px,4vw,48px);color:var(--muted)}
+.msg-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,110px);align-items:center}
+.msg-2 h1{white-space:normal;font-size:clamp(40px,4.6vw,80px)}
+.msg-a{position:relative}
+.msg-cov{display:block;width:100%;height:auto;box-shadow:0 30px 60px -20px rgba(14,17,32,.35),0 2px 6px rgba(14,17,32,.08);animation:msgIn 1s .2s var(--ease) both}
+.msg-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.msg-pages img{display:block;width:100%;height:auto;box-shadow:0 8px 18px -10px rgba(14,17,32,.35);animation:msgIn 1s var(--ease) both}
+.msg-pages img:nth-child(1){animation-delay:.35s}.msg-pages img:nth-child(2){animation-delay:.45s}.msg-pages img:nth-child(3){animation-delay:.55s}.msg-pages img:nth-child(4){animation-delay:.65s}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msg-cov,.msg-pages img{animation:none}}
+@media (max-width:900px){.msg-2{grid-template-columns:1fr}}
+.ln-hero .ln-cap .label{color:rgba(255,255,255,.85)!important}
+/* landings: titular en una línea (menos altura), sin entradilla */
+.ln-cap h1{font-size:clamp(34px,4.6vw,84px);max-width:none;line-height:1}
+@media (min-width:901px){.ln-cap h1{white-space:nowrap}}
+@media (min-width:901px){.ln-cap h1{white-space:normal;text-wrap:balance}}

@@ -296,12 +296,10 @@
  "Breadcrumb": "Migas de pan",
  "Message sent — archviz·dm": "Mensaje enviado — archviz·dm",
  "Message sent": "Mensaje enviado",
- "Thank <em>you.</em>": "<em>Gracias.</em>",
  "Your message has arrived. I will get back to you soon.": "Tu mensaje ha llegado. Te responderé en breve.",
  "See projects": "Ver proyectos",
  "Back to home": "Volver al inicio",
  "Portfolio PDF — archviz·dm": "Portfolio en PDF — archviz·dm",
- "Your download has <em>started.</em>": "Tu descarga ya está en <em>marcha.</em>",
  "If it does not start on its own, download it here:": "Si no empieza sola, descárgalo aquí:",
  "I’m an architectural visualization designer. I work on my own from {link}Santander: nearby if you are in Cantabria, remotely for the rest of Spain and abroad. Not a studio: one person who has spent years turning drawings into stills, animation and sales material for architects, developers and interior designers.": "Soy diseñador de visualización arquitectónica. Trabajo por mi cuenta desde {link}Santander: cerca si estás en Cantabria y en remoto para el resto de España y el extranjero. No soy un estudio: soy una persona que lleva años convirtiendo planos en renders, animaciones y material comercial para arquitectos, promotoras e interioristas.",
  "Architectural visualization: stills, animation and sales material for architects, developers and interior designers.": "Visualización arquitectónica: renders, animación y material comercial para arquitectos, promotoras e interioristas.",
@@ -311,5 +309,8 @@
  "Basque Country": "País Vasco",
  "Languages": "Idiomas",
  "Spanish · English": "Español · Inglés",
- "from": "desde"
+ "from": "desde",
+ "Thank you.": "Gracias.",
+ "Your download has started.": "Tu descarga ya está en marcha.",
+ "Back": "Volver"
 }

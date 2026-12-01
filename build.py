@@ -743,22 +743,35 @@ def contact_page():
 NOINDEX = '<meta name="robots" content="noindex">'
 
 
-def msg_page(path, title, label, h1, body, acts, extra=""):
+def msg_page(path, title, label, h1, body, acts, extra="", aside=""):
     """Small utility pages (form sent, portfolio download): real pages so Vercel Web Analytics counts them as conversions."""
+    two = " msg-2" if aside else ""
     return (head(title, title, path=path) + header("", home="index.html", cur=path)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1) + f"""
 <main id="main" class="msg-page"{extra}>
-  <section class="wrap msg">
-    <span class="mono label">({label})</span>
-    <h1 class="display">{h1}</h1>
-    <div class="msg-b">{body}</div>
-    <div class="msg-acts">{acts}</div>
+  <section class="wrap msg{two}">
+    <div class="msg-t">
+      {f'<a class="msg-back mono ulink" href="index.html" data-back>← {t("Back")}</a>' if aside else ""}
+      <span class="mono label">({label})</span>
+      <h1 class="display">{h1}</h1>
+      <div class="msg-b">{body}</div>
+      <div class="msg-acts">{acts}</div>
+    </div>{aside}
   </section>
 </main>
 """ + footer("")
 
 
+def pdf_aside():
+    """Download page: the portfolio cover and a few of its pages, so the visitor sees what is arriving."""
+    B = ab("")
+    pages = "".join(f'<img src="{B}assets/brand/portfolio-p{k}.jpg" alt="" width="800" height="450" loading="lazy">'
+                    for k in range(1, 5) if (ROOT / "assets" / "brand" / f"portfolio-p{k}.jpg").exists())
+    return (f'\n    <div class="msg-a"><img class="msg-cov" src="{B}assets/brand/portfolio-cover.jpg" alt="{t("Portfolio PDF")}" width="1200" height="675">'
+            f'<div class="msg-pages">{pages}</div></div>')
+
+
 def thanks_page():
-    return msg_page("thanks.html", t("Message sent — archviz·dm"), t("Message sent"), t("Thank <em>you.</em>"),
+    return msg_page("thanks.html", t("Message sent — archviz·dm"), t("Message sent"), t("Thank you."),
                     f'<p>{t("Your message has arrived. I will get back to you soon.")}</p>',
                     f'<a class="btn" href="{pg("projects.html")}">{t("See projects")} <span class="ar">→</span></a><a class="ulink" href="index.html">{t("Back to home")}</a>')
 
@@ -769,11 +782,11 @@ def download_page():
     size = f" · {f.stat().st_size / 1e6:.0f} MB" if f.exists() else ""
     pdf = f"{ab('')}{pdf_name()}"
     other_l = "English version" if other == "en" else "Versión en español"
-    return msg_page("download-portfolio.html", t("Portfolio PDF — archviz·dm"), t("Portfolio PDF"), t("Your download has <em>started.</em>"),
+    return msg_page("download-portfolio.html", t("Portfolio PDF — archviz·dm"), t("Portfolio PDF"), t("Your download has started."),
                     f'<p>{t("If it does not start on its own, download it here:")} <a class="ulink" href="{pdf}" download>{pdf_name()}</a> <span class="mono muted">PDF{size}</span></p>'
                     f'<p class="mono"><a class="ulink" href="{ab("")}{pdf_name(other)}" download>{other_l} ↓</a></p>',
                     f'<a class="btn" href="{pg("projects.html")}">{t("See projects")} <span class="ar">→</span></a><a class="ulink" href="{pg("contact.html")}">{t("Let’s talk")}</a>',
-                    extra=f' data-autodl="{pdf}"')
+                    extra=f' data-autodl="{pdf}"', aside=pdf_aside())
 
 
 # ---------------------------------------------------------------- cost guide (SEO page, not in the main menu)
@@ -1687,7 +1700,7 @@ LANDINGS.update({
             "title": "Interior visualization for interior designers and show homes — archviz·dm",
             "desc": "Interior renders for interior designers, developers and virtual show homes: finishes, furniture and natural light that help to decide and to sell.",
             "h1": "Interiors you <em>want to live in</em>.",
-            "lead": "Interior visualization for interior designers, developers and show homes: finishes, furniture and natural light that help to decide and to sell.",
+            "lead": "Finishes, furniture and natural light that help to decide and to sell.",
             "why_l": "What the images are for", "why_h": "Decide before building",
             "why": [("Choosing finishes", "Compare floors, worktops or tiles in the same view before ordering anything."),
                     ("A virtual show home", "Show the furnished home to buyers without building a show flat."),
@@ -1708,7 +1721,7 @@ LANDINGS.update({
             "title": "Infografías de interiores para interioristas y pisos piloto — archviz·dm",
             "desc": "Infografías de interiores para interioristas, promotoras y pisos piloto virtuales: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
             "h1": "Interiores en los que <em>apetece vivir</em>.",
-            "lead": "Visualización de interiores para interioristas, promotoras y pisos piloto: acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
+            "lead": "Acabados, mobiliario y luz natural que ayudan a decidir y a vender.",
             "why_l": "Para qué sirven las imágenes", "why_h": "Decidir antes de obrar",
             "why": [("Elegir acabados", "Comparar suelos, encimeras o revestimientos en la misma vista antes de pedir nada."),
                     ("Un piso piloto virtual", "Enseñar la vivienda amueblada a los compradores sin construir un piso piloto."),
@@ -1733,7 +1746,7 @@ LANDINGS.update({
             "nav": "Construction companies", "label": "For construction companies",
             "title": "3D visualization for construction companies — archviz·dm",
             "desc": "Renders for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
-            "h1": "From the drawings <em>to the site</em>, everyone sees the same.",
+            "h1": "From plan <em>to site</em>, everyone sees the same.",
             "lead": "Visualization for construction companies: images for tenders, site hoardings, the sales team and the owners, made from the project drawings.",
             "why_l": "What the images are for", "why_h": "One image, many audiences",
             "why": [("Tenders and proposals", "Show the finished result in the offer, not only the plans and the budget."),
@@ -1926,9 +1939,7 @@ def landing_page(key):
   <img class="ln-bg" src="{img(hp, L['hero'][1])}"{rs(hp, L['hero'][1], '100vw')} alt="{e(hp['title'])}" width="2400" height="1350" fetchpriority="high">
   <span class="hx-shade" aria-hidden="true"></span>
   <div class="wrap ln-cap">
-    <span class="mono label">({e(c['label'])})</span>
     <h1>{c['h1']}</h1>
-    <p>{e(c['lead'])}</p>
     <a class="btn" href="{pg('contact.html')}">{e(c['cta'])} <span class="ar">→</span></a>
   </div>
 </section>

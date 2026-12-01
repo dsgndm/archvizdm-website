@@ -344,6 +344,12 @@ var DM_ES = document.documentElement.lang === "es";
   }
   var m = document.querySelector("main.msg-page");
   if (!m) return;
+  /* "Back": return to the page the visitor came from (same site), otherwise home */
+  var bk = m.querySelector("[data-back]");
+  if (bk) bk.addEventListener("click", function (e) {
+    var r = document.referrer;
+    if (r && r.indexOf(location.origin) === 0 && history.length > 1) { e.preventDefault(); history.back(); }
+  });
   var dl = m.getAttribute("data-autodl");
   /* let the real page view go first, then the extra one */
   setTimeout(function () { track(dl ? "pdf-" + (document.documentElement.lang || "") : "formulario"); }, 1500);
