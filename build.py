@@ -18,7 +18,8 @@ SVC_ES_SLUG = {x["slug"]: x["slug_es"] for x in SITE_ES["services"]}
 ES_PAGES = {"projects.html": "proyectos.html", "process.html": "proceso.html", "about.html": "sobre-mi.html", "services.html": "servicios.html", "contact.html": "contacto.html",
             "for-developers.html": "para-promotoras.html", "for-architects.html": "para-arquitectos.html", "luxury-homes.html": "viviendas-de-lujo.html",
             "interior-design.html": "interiorismo.html", "construction-companies.html": "constructoras.html",
-            "thanks.html": "gracias.html", "download-portfolio.html": "descargar-portfolio.html"}
+            "thanks.html": "gracias.html", "download-portfolio.html": "descargar-portfolio.html",
+            "3d-rendering-cost.html": "precio-infografia-3d.html"}
 KINDS, DATA = CFG["kinds"], CFG["projects"]
 DATA_EN = DATA
 for _p in DATA:  # page URL = asset folder name, so both always match
@@ -279,7 +280,7 @@ def header(base="", home=None, cur=None):
         home = f"{base}index.html" if base else ""
     links = NAV(base)
     home_i = f'<a class="nav-home" href="{base}index.html" aria-label="{t("Home")}"{' aria-current="page"' if cur == "index.html" else ""}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>'
-    sec = {"projects.html": 0, "services.html": 1, "about.html": 2, "process.html": 3, "contact.html": 4}
+    sec = {"projects.html": 0, "services.html": 1, "about.html": 2, "process.html": 3, "contact.html": 4, "3d-rendering-cost.html": 1}
     on = sec.get(cur) if cur in sec else (0 if (cur or "").startswith("projects/") else 1 if (cur or "").startswith("services/") else None)
     cmark = lambda n: ' class="on" aria-current="page"' if n == on else ""
     nav = home_i + "".join(f'<a href="{h}"{cmark(n)}>{x}</a>' for n, (x, h) in enumerate(links))
@@ -304,6 +305,7 @@ def footer(base=""):
     explore = NAV(base)
     who = [(e(LANDINGS[k][LANG]["nav"]), f"{base}{pg(LANDINGS[k]['file'])}") for k in LANDING_ORDER if k in LANDINGS]
     svcs = [(e(sv["short"]), f"{base}{pg('services/' + sv['slug'] + '.html')}") for sv in SVCS[:4]]
+    svcs.append((t("What it costs"), f"{base}{pg('3d-rendering-cost.html')}"))
     return f"""<footer class="site-footer ft2">
   <div class="wrap">
     <div class="ft-grid">
@@ -774,6 +776,171 @@ def download_page():
                     extra=f' data-autodl="{pdf}"')
 
 
+# ---------------------------------------------------------------- cost guide (SEO page, not in the main menu)
+COST_IMGS = [("villas-de-quintana", "hero.jpg"), ("penaherbosa-27", "interior-12.jpg"), ("la-gerra", "exterior-01.jpg"), ("acacio", "exterior-07.jpg")]
+COST = {
+    "en": {
+        "title": "How much does a 3D architectural render cost? — archviz·dm",
+        "desc": "What the price of a 3D architectural render depends on, what is always included and what to send for a closed quote. Architectural visualization from northern Spain for clients in Spain and abroad, in English and Spanish.",
+        "crumb": "Cost", "label": "Cost", "h1": "What a 3D render costs",
+        "lead": "There is no single price for a 3D architectural render: it depends on the type of image, how many you need, the documentation you have, the surroundings, the deadline and where the images will be used. With your plans and the list of views, you get a closed proposal in writing, with the price and a week-by-week schedule, before any work starts.",
+        "types_l": "Types of image", "types_h": "Not every image takes the same work",
+        "types": [("Exterior", "Facade, plot, vegetation and street."), ("Interior", "Furniture, styling and natural light."), ("Aerial", "The whole development and its setting."), ("Night", "A second lighting set-up, inside and out.")],
+        "f_l": "What affects the price", "f_h": "Seven things that set the price",
+        "factors": [
+            ("Type of image", "An exterior needs the plot, vegetation and street; an interior needs furniture and styling; an aerial view needs a much larger setting; a night view needs its own lighting."),
+            ("Number of images", "The model is built once and every view uses it, so each additional image takes less work than the first. A set is the most efficient way to present a development."),
+            ("Documentation", "Plans, elevations, sections and a materials specification mean less to interpret. A ready 3D model saves time; sketches or an early design are possible too, with the level of detail agreed at the start."),
+            ("Surroundings and detail", "Landscaping, neighbouring buildings, views, people and furniture add realism, and work. We agree for each view what it needs to show."),
+            ("Photo-integration", "Placing the building in a real photograph needs the photo and a site reference."),
+            ("Delivery schedule", "Work is usually delivered in milestones: first the exterior images, then the interiors, then the video and, finally, the sales material such as the logo, brochures or site hoardings. Tight schedules are possible but may change the price, so tell me the dates at the start."),
+            ("Use of the images", "A site hoarding, a brochure, a sales website or a competition board need different sizes and framings. Animation depends on its length and the number of shots, and is produced from the same model as the stills."),
+        ],
+        "set_l": "Single image or set", "set_h": "One image or a full set",
+        "set": [("A single image", "For a competition, a cover, a hoarding or a first presentation to the client. One view, worked in detail."),
+                ("A set of images", "For selling a development: exteriors, interiors and, if needed, aerial and night views, plus colour plans. One model, consistent light, every room the buyer will ask about.")],
+        "inc_h": "Always included", "need_h": "What I need from you",
+        "reg_l": "Where I work", "reg_h": "From northern Spain, for clients anywhere",
+        "reg_p": ["I work in English and Spanish with architects, developers and interior designers in Spain and abroad. The whole process runs online: documents by email, numbered previews to review online and digital delivery of the final files.",
+                  "Most of the projects in this portfolio are in Cantabria, in northern Spain; I also work for Asturias, the Basque Country and the rest of the country. If you are nearby, we can meet in person."],
+        "reg_list": "Projects in", "cta": "Ask for a quote",
+        "faq": [
+            ("How much does a 3D architectural render cost?", "It depends on the type of image, the number of images, the documentation, the surroundings, the deadline and the final use. Each project gets a closed proposal in writing, with the price and a week-by-week schedule, before work starts."),
+            ("Do you work with international clients?", "Yes. I work in English and Spanish, and the whole process runs online: documents by email, numbered previews to review and digital delivery of the final files, wherever the project is."),
+            ("Is it cheaper to order several images?", "Per image, yes: the 3D model is built once and every view uses it, so each additional image takes less work than the first."),
+            ("Are revisions charged?", "Two revision rounds are included in the price. Changes to the design itself mean rebuilding parts of the model, so I quote them separately and tell you before doing any extra work."),
+            ("How long does it take?", "It depends on the number of images and their complexity. Work is delivered in milestones (exteriors, interiors, video and sales material) and every proposal includes a week-by-week schedule with a delivery date for each one."),
+            ("Do you work in Asturias and the Basque Country?", "Yes. The work is done remotely: documents by email, numbered previews to review online and digital delivery of the final files. The same applies to the rest of Spain."),
+            ("What does an architectural animation cost?", "It depends on its length and the number of shots. It is produced from the same model as the stills, so ordering both together makes the most of the work."),
+            ("What do I need to ask for a quote?", "Plans, the materials specification, the location and, if available, a photo or drone view of the site, plus the deadline and where the images will be used."),
+        ],
+    },
+    "es": {
+        "title": "Cuánto cuesta una infografía 3D — archviz·dm",
+        "desc": "De qué depende el precio de una infografía 3D, qué incluye siempre y qué enviar para recibir un presupuesto cerrado. Visualización arquitectónica para Cantabria, Asturias, País Vasco, el resto de España y clientes internacionales.",
+        "crumb": "Precio", "label": "Precio", "h1": "Cuánto cuesta una infografía 3D",
+        "lead": "No hay un precio único para una infografía 3D: depende del tipo de imagen, de cuántas necesitas, de la documentación que tengas, del entorno, del plazo y de dónde se van a usar. Con tus planos y la lista de vistas recibes una propuesta cerrada por escrito, con el precio y un calendario semana a semana, antes de empezar.",
+        "types_l": "Tipos de imagen", "types_h": "No todas las imágenes llevan el mismo trabajo",
+        "types": [("Exterior", "Fachada, parcela, vegetación y calle."), ("Interior", "Mobiliario, decoración y luz natural."), ("Aérea", "La promoción entera y su entorno."), ("Nocturna", "Una segunda iluminación, dentro y fuera.")],
+        "f_l": "Qué influye en el precio", "f_h": "Siete cosas que marcan el precio",
+        "factors": [
+            ("Tipo de imagen", "Un exterior necesita la parcela, la vegetación y la calle; un interior, mobiliario y decoración; una vista aérea, un entorno mucho mayor; una vista nocturna, su propia iluminación."),
+            ("Número de imágenes", "El modelo se construye una vez y todas las vistas lo aprovechan, así que cada imagen adicional lleva menos trabajo que la primera. Un conjunto es la forma más eficiente de presentar una promoción."),
+            ("Documentación", "Plantas, alzados, secciones y memoria de materiales significan menos cosas que interpretar. Un modelo 3D ya preparado ahorra tiempo; también se puede partir de bocetos o de un diseño inicial, acordando el nivel de detalle al principio."),
+            ("Entorno y detalle", "Paisajismo, edificios vecinos, vistas, personas y mobiliario dan realismo, y también trabajo. Acordamos en cada vista qué tiene que enseñar."),
+            ("Integración fotográfica", "Colocar el edificio en una fotografía real requiere la foto y una referencia del solar."),
+            ("Plazo de entrega", "Normalmente el trabajo se entrega por hitos: primero las imágenes exteriores, después las interiores, a continuación el vídeo y, por último, el material de venta, como el logo, los catálogos o las vallas de obra. Los plazos ajustados son posibles, pero pueden cambiar el precio, así que dime las fechas desde el principio."),
+            ("Uso de las imágenes", "Una valla de obra, un folleto, la web de venta o un panel de concurso piden tamaños y encuadres distintos. Una animación depende de su duración y del número de planos, y se hace con el mismo modelo que las imágenes."),
+        ],
+        "set_l": "Imagen suelta o conjunto", "set_h": "Una imagen o un conjunto",
+        "set": [("Una imagen", "Para un concurso, una portada, una valla o una primera presentación al cliente. Una vista, trabajada a fondo."),
+                ("Un conjunto de imágenes", "Para vender una promoción: exteriores, interiores y, si hace falta, vistas aéreas y nocturnas, además de planos en color. Un solo modelo, la misma luz y todas las estancias por las que preguntará el comprador.")],
+        "inc_h": "Siempre incluido", "need_h": "Qué necesito de ti",
+        "reg_l": "Dónde trabajo", "reg_h": "Cantabria, Asturias, País Vasco y el resto de España",
+        "reg_p": ["La mayoría de los proyectos de este portfolio están en Cantabria. Si estás cerca, podemos vernos en persona.",
+                  "En Asturias, el País Vasco y el resto de España el trabajo se organiza igual: documentación por email, vistas numeradas para revisar en línea y entrega digital.",
+                  "También trabajo en inglés con clientes internacionales, con el mismo proceso en remoto."],
+        "reg_list": "Proyectos en", "cta": "Pedir presupuesto",
+        "faq": [
+            ("¿Cuánto cuesta una infografía 3D?", "Depende del tipo de imagen, del número de imágenes, de la documentación, del entorno, del plazo y del uso final. Cada proyecto recibe una propuesta cerrada por escrito, con el precio y un calendario semana a semana, antes de empezar."),
+            ("¿Sale más barato encargar varias imágenes?", "Por imagen, sí: el modelo 3D se construye una vez y todas las vistas lo aprovechan, así que cada imagen adicional lleva menos trabajo que la primera."),
+            ("¿Se cobran las revisiones?", "El precio incluye dos rondas de revisión. Los cambios en el propio diseño obligan a rehacer partes del modelo, así que los presupuesto aparte y te aviso antes de hacer ningún trabajo extra."),
+            ("¿Cuánto se tarda?", "Depende del número de imágenes y de su complejidad. El trabajo se entrega por hitos (exteriores, interiores, vídeo y material de venta) y cada propuesta incluye un calendario semana a semana con la fecha de entrega de cada uno."),
+            ("¿Trabajas con clientes internacionales?", "Sí. Trabajo en inglés y en español, y todo el proceso se hace en remoto: documentación por email, vistas numeradas para revisar y entrega digital de los archivos finales, esté donde esté el proyecto."),
+            ("¿Trabajas en Asturias y el País Vasco?", "Sí. El trabajo se hace en remoto: documentación por email, vistas numeradas para revisar en línea y entrega digital de los archivos finales. Igual que en el resto de España."),
+            ("¿Cuánto cuesta una animación arquitectónica?", "Depende de su duración y del número de planos. Se hace con el mismo modelo que las imágenes, así que encargar las dos cosas juntas aprovecha mejor el trabajo."),
+            ("¿Qué necesito para pedir presupuesto?", "Planos, memoria de materiales, la ubicación y, si la tienes, una foto o vista de dron del solar, además de la fecha de entrega y dónde se usarán las imágenes."),
+        ],
+    },
+}
+
+
+def cost_page():
+    c = COST[LANG]
+    Pj = lambda f: next(p for p in DATA if p["folder"] == f)
+    P = SITE["pricing"]
+    types = "".join(f'<figure class="ct-ty rv"><span class="ct-f"><img src="{img(Pj(f), n)}"{rs(Pj(f), n, "(max-width:700px) 50vw, 25vw")} alt="{e(h)} · {e(Pj(f)["title"])}" loading="lazy"></span>'
+                    f'<figcaption><b>{e(h)}</b><span>{e(d)}</span></figcaption></figure>' for (f, n), (h, d) in zip(COST_IMGS, c["types"]))
+    factors = "".join(f'<li class="ct-r rv"><span class="ct-n">{k + 1:02d}</span><h3>{e(h)}</h3><p>{e(d)}</p></li>' for k, (h, d) in enumerate(c["factors"]))
+    sets = "".join(f'<div class="ct-set rv"><span class="mono label">({k + 1:02d})</span><h3>{e(h)}</h3><p>{e(d)}</p></div>' for k, (h, d) in enumerate(c["set"]))
+    places = sorted({p["location"].split(",")[0] for p in DATA})
+    faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{e(q)}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(c["faq"]))
+    fld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": c["h1"], "serviceType": t("Architectural visualization"),
+           "provider": {"@type": "ProfessionalService", "name": SITE_NAME, "url": canon("index.html", LANG)},
+           "areaServed": ["Cantabria", "Asturias", t("Basque Country"), t("Spain"), "Europe"], "availableLanguage": ["es", "en"], "description": c["desc"]}
+    check = '<span class="deal-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+    return head(c["title"], c["desc"], path="3d-rendering-cost.html",
+                ld=[crumbs([(t("Home"), "index.html"), (t("Services"), "services.html"), (c["crumb"], "3d-rendering-cost.html")]), fld, svc]) + header("", home="index.html", cur="3d-rendering-cost.html") + f"""
+<main id="main" class="cost-page">
+<section class="p-top">
+  <div class="wrap">
+    {crumb_nav([(t("Home"), "index.html"), (t("Services"), pg("services.html")), (c["crumb"], None)])}
+    <h1 class="display">{e(c["h1"])}</h1>
+    <p class="lead rv ct-lead">{e(c["lead"])}</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c["types_l"])})</span><h2 class="display">{e(c["types_h"])}</h2></div></div>
+    <div class="ct-types">{types}</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c["f_l"])})</span><h2 class="display">{e(c["f_h"])}</h2></div></div>
+    <ol class="ct-list">{factors}</ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="mono label">({e(c["set_l"])})</span><h2 class="display">{e(c["set_h"])}</h2></div></div>
+    <div class="ct-sets">{sets}</div>
+  </div>
+</section>
+
+<section class="deal">
+  <div class="wrap deal-grid">
+    <div class="deal-card deal-in rv">
+      <span class="mono label">({t("Included")})</span>
+      <h2 class="deal-h">{e(c["inc_h"])}</h2>
+      <ul>{"".join(f'<li>{check}{e(x)}</li>' for x in P['included'])}</ul>
+    </div>
+    <div class="deal-card deal-need rv">
+      <span class="mono label">({t("To get started")})</span>
+      <h2 class="deal-h">{e(c["need_h"])}</h2>
+      <ol>{"".join(f'<li><span class="deal-n">{n + 1:02d}</span>{e(x)}</li>' for n, x in enumerate(P['needs']))}</ol>
+      <a class="btn deal-cta" href="{pg('contact.html')}">{e(c["cta"])} <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap ct-reg">
+    <div class="rv"><span class="mono label">({e(c["reg_l"])})</span><h2 class="ct-reg-h">{e(c["reg_h"])}</h2></div>
+    <div class="rv">{"".join(f"<p>{e(x)}</p>" for x in c["reg_p"])}
+      <p class="ct-places mono"><span>{e(c["reg_list"])}</span> {" · ".join(e(x) for x in places)}</p>
+      <a class="ulink" href="{pg('projects.html')}">{t("See projects")} →</a></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="faq-aside rv"><span class="mono label">(FAQ)</span><h2 class="display">{t("Good<br>questions")}</h2></div>
+    <div class="faq-list rv">
+{faqs}
+    </div>
+  </div>
+</section>
+{contact_section()}
+</main>
+""" + footer("")
+
+
 # ---------------------------------------------------------------- projects index
 def projects_page():
     base = ""
@@ -947,6 +1114,7 @@ def about_page():
       <dl class="spec mono">
         <dt>{t("Experience")}</dt><dd>20+ {t("years")}</dd>
         <dt>{t("Tools")}</dt><dd>3ds Max · D5 Render</dd>
+        <dt>{t("Languages")}</dt><dd>{t("Spanish · English")}</dd>
         <dt>{t("Disciplines")}</dt><dd>{t("Exteriors")} · {t("Interiors")} · {t("Animation")} · {t("Sales material")}</dd>
         <dt>{t("Base")}</dt><dd>Santander, {t("Spain")}</dd>
       </dl>
@@ -1201,7 +1369,7 @@ def org_ld():
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "name": SITE_NAME, "url": canon("index.html", LANG),
             "image": abs_url("assets/og.jpg"), "description": t("Architectural visualization: stills, animation and sales material for architects, developers and interior designers."), "inLanguage": LANG,
             "address": {"@type": "PostalAddress", "addressLocality": "Santander", "addressRegion": "Cantabria", "addressCountry": "ES"},
-            "areaServed": ["Cantabria", t("Spain")]}
+            "areaServed": ["Cantabria", t("Spain"), "Europe"], "knowsLanguage": ["es", "en"]}
 
 
 PHASES = [
@@ -1255,6 +1423,13 @@ def process_page():
       <ol>{"".join(f'<li><span class="deal-n">{n + 1:02d}</span>{e(x)}</li>' for n, x in enumerate(P['needs']))}</ol>
       <a class="btn deal-cta" href="{pg('contact.html')}">{t("Send the brief")} <span class="ar">→</span></a>
     </div>
+  </div>
+</section>
+
+<section class="cta-mini">
+  <div class="wrap cta-row rv">
+    <p class="display">{t("What would it cost?")}</p>
+    <a class="btn" href="{pg("3d-rendering-cost.html")}">{t("How it is priced")} <span class="ar">→</span></a>
   </div>
 </section>
 
@@ -1643,9 +1818,9 @@ EXTRA_TXT = {
     },
     "interiors": {
         "en": {"l": "Room by room", "h": "A whole home, inside", "p": "An interior set covers every room the buyer will ask about. This is a complete example, room by room.",
-               "rooms": ["Kitchen", "Dining room", "Main bedroom", "Second bedroom", "Bathroom", "Entrance"]},
+               "rooms": ["Living-dining room", "Kitchen", "Dining area", "Main bedroom", "Bedroom", "Bathroom"]},
         "es": {"l": "Estancia a estancia", "h": "Una vivienda completa, por dentro", "p": "Un conjunto de interiores recorre todas las estancias por las que preguntará el comprador. Este es un ejemplo completo, estancia a estancia.",
-               "rooms": ["Cocina", "Comedor", "Dormitorio principal", "Segundo dormitorio", "Baño", "Recibidor"]},
+               "rooms": ["Salón-comedor", "Cocina", "Comedor", "Dormitorio principal", "Dormitorio", "Baño"]},
     },
 }
 
@@ -1688,12 +1863,12 @@ def landing_extra(key):
   <div class="mats rv">{mats}</div>
 </div></section>"""
     if key == "interiors":
-        rooms = list(zip(c["rooms"], ["interior-03.jpg", "interior-04.jpg", "interior-05.jpg", "interior-06.jpg", "interior-08.jpg", "interior-02.jpg"]))
+        rooms = list(zip(c["rooms"], ["interior-12.jpg", "interior-02.jpg", "interior-01.jpg", "interior-09.jpg", "interior-08.jpg", "interior-10.jpg"]))
         tabs = "".join(f'<button type="button" class="rm-t{" on" if n == 0 else ""}" data-i="{n}" aria-pressed="{"true" if n == 0 else "false"}">{e(r)}</button>' for n, (r, _) in enumerate(rooms))
-        imgs = "".join(f'<img class="rm-i{" on" if n == 0 else ""}" src="{img(P("quinta-atlantica"), f)}"{rs(P("quinta-atlantica"), f, "100vw")} alt="{e(r)}" loading="lazy">' for n, (r, f) in enumerate(rooms))
+        imgs = "".join(f'<img class="rm-i{" on" if n == 0 else ""}" src="{img(P("penaherbosa-27"), f)}"{rs(P("penaherbosa-27"), f, "100vw")} alt="{e(r)}" loading="lazy">' for n, (r, f) in enumerate(rooms))
         return f"""<section class="ln-x" style="padding-top:0"><div class="wrap">{head_()}
   <p class="sec-sub rv" style="margin:-8px 0 28px">{e(c['p'])}</p>
-  <div class="rooms rv"><div class="rm-tabs mono" role="group">{tabs}</div><div class="rm-f">{imgs}</div><span class="rm-cap mono">Quinta Atlántica · Suances</span></div>
+  <div class="rooms rv"><div class="rm-tabs mono" role="group">{tabs}</div><div class="rm-f">{imgs}</div><span class="rm-cap mono">Peñaherbosa 27 · Santander</span></div>
 </div></section>"""
     return ""
 
@@ -1701,7 +1876,7 @@ def landing_extra(key):
 SPOTLIGHT = {"developers": ("quinta-atlantica", ["exterior-04.jpg", "interior-03.jpg", "interior-05.jpg"]),
              "builders": ("la-gerra", ["exterior-01.jpg", "exterior-03.jpg", "exterior-02.jpg"]),
              "architects": ("perez-galdos", ["exterior-04.jpg", "exterior-02.jpg", "interior-01.jpg"]),
-             "interiors": ("penaherbosa-27", ["interior-04.jpg", "interior-08.jpg", "interior-02.jpg"]),
+             "interiors": ("penaherbosa-27", ["interior-05.jpg", "interior-04.jpg", "interior-03.jpg"]),
              "luxury": ("infantes-15", ["exterior-01.jpg", "interior-01.jpg", "interior-02.jpg"])}
 
 
@@ -1879,7 +2054,7 @@ def service_page(sv):
 <section class="cta-mini">
   <div class="wrap cta-row rv">
     <p class="display">{t("What would it cost?")}</p>
-    <a class="btn" href="{base}{pg("process.html")}">{t("Process")} <span class="ar">→</span></a>
+    <a class="btn" href="{base}{pg("3d-rendering-cost.html")}">{t("How it is priced")} <span class="ar">→</span></a>
   </div>
 </section>
 <section id="faq">
@@ -1901,7 +2076,7 @@ def seo_files():
         print("  ! SITE_URL is empty: canonical URLs, hreflang, social previews, structured data and sitemap.xml are skipped. Set it in build.py.")
         return
     set_lang("en")
-    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html"] + [L["file"] for L in LANDINGS.values()] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
+    logical = ["index.html", "projects.html", "services.html", "about.html", "process.html", "contact.html", "3d-rendering-cost.html"] + [L["file"] for L in LANDINGS.values()] + [f"services/{x['slug']}.html" for x in SVCS] + [f"projects/{p['slug']}.html" for p in DATA]
     ent = []
     for pth in logical:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{canon(pth, l)}"/>' for l in ("en", "es"))
@@ -1924,7 +2099,7 @@ def main():
             (out / d).mkdir(parents=True, exist_ok=True)
         files = {loc("index.html", lang): index_page(), loc("projects.html", lang): projects_page(), loc("process.html", lang): process_page(),
                  loc("about.html", lang): about_page(), loc("services.html", lang): services_page(), loc("contact.html", lang): contact_page(),
-                 loc("thanks.html", lang): thanks_page(), loc("download-portfolio.html", lang): download_page()}
+                 loc("thanks.html", lang): thanks_page(), loc("3d-rendering-cost.html", lang): cost_page(), loc("download-portfolio.html", lang): download_page()}
         for sv in SVCS:
             files[loc(f"services/{sv['slug']}.html", lang)] = service_page(sv)
         for p in DATA:
