@@ -1729,3 +1729,30 @@ html[data-theme="dark"] .ti{transform:rotate(180deg)}
 .prefs .lang>*,.theme-ic{border-radius:0;height:calc(var(--cta-h,44px) - 10px)}
 .theme-ic{width:34px}
 .mobile-menu .mm-prefs{border-radius:0}
+
+/* ===== Migas de pan ===== */
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;font-family:var(--sans,inherit);font-weight:300;font-size:13.5px;letter-spacing:.01em;line-height:1}
+.crumbs li{display:flex;align-items:center;color:var(--muted)}
+.crumbs li+li::before{content:"";width:18px;height:1px;margin:0 12px;background:currentColor;opacity:.45;transform-origin:left;transition:width .5s var(--ease)}
+.crumbs a{position:relative;color:var(--muted);padding:4px 0;transition:color .3s}
+.crumbs a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs a:hover::after{transform:scaleX(1);transform-origin:left}
+.crumbs [aria-current] span{color:var(--ink)}
+.crumbs [aria-current]::before{background:var(--blue);opacity:1}
+.p-top .crumbs{margin-bottom:clamp(28px,4vw,56px)}
+/* sobre imagen (hero de proyecto) */
+.pc-h{min-width:0}
+.pc-title .crumbs{margin-bottom:clamp(14px,1.6vw,22px)}
+.crumbs.on-dark li,.crumbs.on-dark a{color:rgba(255,255,255,.72)}
+.crumbs.on-dark a:hover{color:#fff}
+.crumbs.on-dark a::after{background:#fff}
+.crumbs.on-dark [aria-current] span{color:#fff}
+.crumbs.on-dark [aria-current]::before{background:var(--blue);opacity:1}
+.crumbs.on-dark{opacity:0;transform:translateY(8px);animation:crIn .9s .25s var(--ease) forwards}
+@keyframes crIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.crumbs.on-dark{animation:none;opacity:1;transform:none}}
+@media (max-width:600px){.crumbs ol{font-size:12.5px}.crumbs li+li::before{width:12px;margin:0 9px}}
+.crumbs li[aria-current]::before{background:var(--blue);opacity:1}
+html[data-theme="dark"] .crumbs li[aria-current]::before{background:#FF6A3D}
+.crumbs.on-dark li{text-shadow:0 1px 12px rgba(0,0,0,.35)}

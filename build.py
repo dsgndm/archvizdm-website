@@ -231,6 +231,15 @@ def head(title, desc, base="", path=None, ld=None, og="assets/og.jpg"):
 """
 
 
+def crumb_nav(items, cls=""):
+    """items: [(name, href or None)] -> visible breadcrumb; last item = current page"""
+    li = []
+    for i, (n, h) in enumerate(items):
+        last = i == len(items) - 1
+        li.append(f'<li aria-current="page"><span>{e(n)}</span></li>' if last else f'<li><a href="{h}">{e(n)}</a></li>')
+    return f'<nav class="crumbs {cls}" aria-label="{t("Breadcrumb")}"><ol>{"".join(li)}</ol></nav>'
+
+
 def crumbs(items):
     """items: [(name, EN logical path)] -> BreadcrumbList JSON-LD"""
     out = []
@@ -1084,7 +1093,7 @@ def project_page(p):
 <section class="p-cover">
     <div class="p-hero on-img"><div class="ph-in">{hero_media(p, base)}</div>
       <div class="hx-shade" aria-hidden="true"></div>
-      <div class="pc-title"><h1 class="display">{e(p['title'])}</h1><span class="pc-side"><span class="mono">{e(p['location'])}</span></span></div>
+      <div class="pc-title"><div class="pc-h">{crumb_nav([(t("Home"), base + "index.html"), (t("Projects"), base + pg("projects.html")), (p["title"], None)], "on-dark")}<h1 class="display">{e(p['title'])}</h1></div><span class="pc-side"><span class="mono">{e(p['location'])}</span></span></div>
     </div>
 </section>
 {chr(10).join(b for b in body if b)}
@@ -1798,7 +1807,7 @@ def service_page(sv):
     cards = "\n".join(pcard(p, base) for p in rel)
     faqs = "\n".join(f'        <details><summary><span class="mono n">{num(n + 1)}</span>{e(q)}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(sv["faqs"]))
     path = f"services/{sv['slug']}.html"
-    ld = [crumbs([(t("Home"), "index.html"), (t("Services"), "index.html#services"), (sv["short"], path)]),
+    ld = [crumbs([(t("Home"), "index.html"), (t("Services"), "services.html"), (sv["short"], path)]),
           {"@context": "https://schema.org", "@type": "Service", "name": sv["title"], "description": sv["meta"], "areaServed": ["Cantabria", t("Spain")], "inLanguage": LANG,
            "provider": {"@type": "ProfessionalService", "name": SITE_NAME, "url": canon("index.html", LANG)}}]
     others = "".join(f'<a href="{posixpath.basename(pg("services/" + x["slug"] + ".html"))}">{e(x["short"])}</a>' for x in SVCS if x["slug"] != sv["slug"])
@@ -1806,7 +1815,7 @@ def service_page(sv):
 <main id="main">
 <section class="p-top">
   <div class="wrap">
-    <a class="back mono ulink" href="{base}index.html#services">{t("← Services")}</a>
+    {crumb_nav([(t("Home"), base + "index.html"), (t("Services"), base + pg("services.html")), (sv["short"], None)])}
     <h1 class="display">{e(sv['title'])}</h1>
   </div>
 </section>
