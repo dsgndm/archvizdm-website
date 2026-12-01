@@ -1834,3 +1834,8 @@ html[data-theme="dark"] .crumbs li[aria-current]::before{background:#FF6A3D}
 .ln-cap h1{font-size:clamp(34px,4.6vw,84px);max-width:none;line-height:1}
 @media (min-width:901px){.ln-cap h1{white-space:nowrap}}
 @media (min-width:901px){.ln-cap h1{white-space:normal;text-wrap:balance}}
+/* landings: degradado más bajo y zoom algo más visible */
+.ln-hero::after{background:linear-gradient(to top,rgba(14,17,32,.72) 0%,rgba(14,17,32,.28) 20%,rgba(14,17,32,0) 38%)}
+.ln-bg{animation:lnZoom 14s ease-out both}
+@keyframes lnZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.ln-bg{animation:none}}

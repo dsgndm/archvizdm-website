@@ -1940,7 +1940,6 @@ def landing_page(key):
   <span class="hx-shade" aria-hidden="true"></span>
   <div class="wrap ln-cap">
     <h1>{c['h1']}</h1>
-    <a class="btn" href="{pg('contact.html')}">{e(c['cta'])} <span class="ar">→</span></a>
   </div>
 </section>
 
