@@ -75,5 +75,22 @@
       "destination": "/en/contact.html",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/lanzamiento",
+      "destination": "/lanzamiento.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/lanzamiento(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

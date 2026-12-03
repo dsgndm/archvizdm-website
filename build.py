@@ -2081,6 +2081,117 @@ def service_page(sv):
 """ + footer(base)
 
 
+# ----- Página oculta para prospección: /lanzamiento -----
+# Solo en español. No se enlaza desde la web, no está en el sitemap y lleva noindex.
+# Se personaliza con el enlace: lanzamiento?para=quorum-promociones&tipo=promotora|arquitecto|reforma
+LAUNCH_AUD = [
+    ("promotora", "Promotoras e inmobiliarias", "Vuestra próxima promoción, lista para vender desde el primer día.",
+     "Infografías, vídeo, branding, catálogo y web de la promoción con un solo proveedor. Todo coordinado y a tiempo para abrir la venta sobre plano.",
+     ["Exteriores e interiores para vender sobre plano", "Logo e identidad de la promoción", "Catálogo, valla de obra y landing", "Entregas por fases, sin coordinar a tres proveedores"]),
+    ("arquitecto", "Estudios de arquitectura", "Vuestro próximo proyecto, visto antes de construirse.",
+     "Un colaborador al que recomendar con tranquilidad: trabajo con vuestros planos, respeto el diseño y os hago quedar bien ante el promotor.",
+     ["Imágenes para concurso, licencia o presentación", "Fiel a vuestros planos y materiales", "Material de venta si el promotor lo necesita", "Trato directo y discreto, sin intermediarios"]),
+    ("reforma", "Empresas de reformas", "Que vuestros clientes vean su casa reformada antes de empezar.",
+     "Imágenes realistas del resultado para cerrar presupuestos: el cliente decide antes, con menos dudas y menos cambios en obra.",
+     ["Interiores fotorrealistas de la vivienda reformada", "Alternativas de materiales y acabados", "Imágenes para vuestra web y redes", "Plazos cerrados desde el primer día"]),
+]
+
+
+def launch_page():
+    P = lambda f: next(p for p in DATA if p["folder"] == f)
+    def pic(f, n, sizes, alt="", cls="", eager=False):
+        return (f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{img(P(f), n)}"{rs(P(f), n, sizes)} alt="{e(alt)}"'
+                f'{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)}>')
+    logo_demo = '<span class="lz-brand"><small>residencial</small>Atalaya</span>'
+    aud = "".join(f"""<article class="lz-aud" data-aud="{k}">
+      <span class="mono label">({e(n)})</span>
+      <h3>{e(h)}</h3>
+      <p>{e(p)}</p>
+      <ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul>
+    </article>""" for k, n, h, p, xs in LAUNCH_AUD)
+    copy_js = json.dumps({k: [h, p] for k, _, h, p, _ in LAUNCH_AUD}, ensure_ascii=False)
+    phases = [("Exteriores", "Fachadas, vistas aéreas y fotointegración en el entorno real."),
+              ("Interiores", "Viviendas ambientadas para que el comprador se imagine dentro."),
+              ("Vídeo", "Recorrido o animación en Full HD para la web, las redes y la oficina de venta."),
+              ("Material de venta", "Logo de la promoción, catálogo, valla de obra y landing.")]
+    why = [("Un solo interlocutor", "Imágenes, diseño gráfico y web los hace la misma persona. Nada se pierde entre proveedores."),
+           ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
+           ("Plazos por fases", "Sabéis desde el principio qué llega y cuándo: primero exteriores, luego interiores, vídeo y material."),
+           ("Trabajo con vuestros planos", "Fiel al proyecto del arquitecto y a la memoria de calidades.")]
+    works = "".join(pcard(P(f)) for f in ("quinta-atlantica", "infantes-15", "villas-de-quintana"))
+    form = quote_form().replace('<div class="q-grid">', '<div class="q-grid"><input type="hidden" name="origen" value="lanzamiento" data-origen>', 1)
+    return (head("Vuestro próximo proyecto, listo para vender — archviz·dm",
+                 "Infografías, vídeo, branding, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/og.jpg")
+            .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX.replace("noindex", "noindex, nofollow"), 1)
+            + header("", home="index.html")) + f"""
+<main id="main" class="lz">
+  <section class="lz-hero wrap">
+    <span class="mono label lz-para" data-para hidden></span>
+    <h1 class="display" data-h>Vuestro próximo proyecto, listo para vender.</h1>
+    <p class="lead" data-p>Para promotoras, estudios de arquitectura y empresas de reformas: imágenes, vídeo y todo el material para presentar y vender un proyecto antes de que exista.</p>
+    <div class="lz-hero-img rv">{pic("quinta-atlantica", "hero.jpg", "100vw", "Quinta Atlántica", eager=True)}{marks()}</div>
+  </section>
+
+  <section class="lz-auds wrap">
+    <div class="sec-head rv"><div><span class="mono label">(Para quién)</span><h2 class="display">Tres maneras de trabajar juntos</h2></div></div>
+    <div class="lz-aud-grid rv" data-auds>{aud}</div>
+  </section>
+
+  <section class="lz-kit wrap">
+    <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Una promoción, todo su material</h2></div>
+      <p class="sec-sub">Así se vería el lanzamiento de una promoción de principio a fin. <span class="muted">Atalaya es un ejemplo ficticio; las imágenes son de proyectos reales.</span></p></div>
+    <div class="kit rv">
+      <figure class="kit-render">{pic("la-gerra", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Infografía exterior")}<figcaption class="mono">Infografía exterior</figcaption></figure>
+      <figure class="kit-cat"><div class="cat">{pic("la-gerra", "interior-01.jpg", "(max-width:900px) 50vw, 20vw", "Catálogo")}<div class="cat-t">{logo_demo}<span class="mono">Viviendas de 2 y 3 dormitorios</span></div></div><figcaption class="mono">Catálogo de venta</figcaption></figure>
+      <figure class="kit-phone"><div class="phone"><div class="ph-bar">{logo_demo}</div>{pic("infantes-15", "interior-01.jpg", "(max-width:900px) 50vw, 20vw", "Landing")}<div class="ph-b"><b>Tu casa frente al mar</b><span class="ph-btn mono">Pedir información</span></div></div><figcaption class="mono">Landing de la promoción</figcaption></figure>
+      <figure class="kit-hoard"><div class="hoard-m">{pic("quinta-atlantica", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Valla de obra")}<div class="hm-t">{logo_demo}<span class="mono">Próximamente · Venta sobre plano</span></div></div><figcaption class="mono">Valla de obra</figcaption></figure>
+      <figure class="kit-video"><div class="kvid">{pic("villas-de-quintana", "hero.jpg", "(max-width:900px) 100vw, 40vw", "Vídeo")}<span class="vid-p" aria-hidden="true"></span><span class="vid-d mono">1:00</span></div><figcaption class="mono">Vídeo 3D</figcaption></figure>
+      <figure class="kit-logo"><div class="lg">{logo_demo}</div><figcaption class="mono">Identidad de la promoción</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lz-phases wrap">
+    <div class="sec-head rv"><div><span class="mono label">(Cómo se entrega)</span><h2 class="display">Por fases, sin sorpresas</h2></div></div>
+    <ol class="lz-ph rv">{"".join(f'<li><span class="mono lz-n">{n + 1:02d}</span><b>{e(a)}</b><p>{e(b)}</p></li>' for n, (a, b) in enumerate(phases))}</ol>
+  </section>
+
+  <section class="lz-why wrap">
+    <div class="sec-head rv"><div><span class="mono label">(Por qué)</span><h2 class="display">Menos proveedores, mejor resultado</h2></div></div>
+    <div class="lz-why-g rv">{"".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in why)}</div>
+  </section>
+
+  <section class="lz-works wrap">
+    <div class="sec-head rv"><div><span class="mono label">(Trabajos)</span><h2 class="display">Algunos proyectos</h2></div><a class="ulink mono" href="{pg('projects.html')}">Ver todos</a></div>
+    <div class="lz-works-g rv">{works}</div>
+  </section>
+
+  <section id="contact" class="contact lz-contact">
+    <div class="wrap">
+      <span class="mono label">(Para el próximo proyecto)</span>
+      <h2 class="display rv">Guardad este contacto</h2>
+      <div class="contact-grid rv"><p class="contact-lead">No hace falta tener un proyecto ahora. Cuando arranque el siguiente, escribidme y os preparo una propuesta cerrada con calendario. Mientras tanto, podéis <a class="ulink" href="{pg('download-portfolio.html')}">descargar el portfolio en PDF</a>.</p></div>
+      {form}
+    </div>
+  </section>
+</main>
+<script>(function(){{
+  var C={copy_js};
+  var q=new URLSearchParams(location.search);
+  var raw=(q.get("para")||"").trim().slice(0,60), tipo=(q.get("tipo")||"").toLowerCase();
+  var nice=raw.replace(/[-_]+/g," ").replace(/\\s+/g," ").replace(/(^|\\s)\\S/g,function(m){{return m.toUpperCase()}});
+  if(nice){{var l=document.querySelector("[data-para]");l.textContent="(Para "+nice+")";l.hidden=false;document.title=nice+" · archviz·dm";}}
+  if(C[tipo]){{
+    document.querySelector("[data-h]").textContent=C[tipo][0];
+    document.querySelector("[data-p]").textContent=C[tipo][1];
+    var g=document.querySelector("[data-auds]"),a=g.querySelector('[data-aud="'+tipo+'"]');
+    a.classList.add("on");g.insertBefore(a,g.firstChild);
+  }}
+  var o=document.querySelector("[data-origen]");
+  if(o)o.value="lanzamiento"+(tipo?" · "+tipo:"")+(nice?" · "+nice:"");
+}})();</script>
+""" + footer("")
+
+
 def seo_files():
     if not SITE_URL:
         print("  ! SITE_URL is empty: canonical URLs, hreflang, social previews, structured data and sitemap.xml are skipped. Set it in build.py.")
@@ -2117,6 +2228,8 @@ def main():
         for k, L in LANDINGS.items():
             files[loc(L["file"], lang)] = landing_page(k)
         files[f"print/{lang}.html"] = print_page()
+        if lang == "es":
+            files["lanzamiento.html"] = launch_page()  # oculta: sin enlaces, sin sitemap, noindex
         for f, content in files.items():
             # section headings on one line: the <br> in "What<br>I do" becomes a space (they still wrap on small screens)
             content = re.sub(r'(<h[12][^>]*class="[^"]*display[^"]*"[^>]*>)(.*?)(</h[12]>)', lambda m: m.group(1) + m.group(2).replace("<br>", " ") + m.group(3), content, flags=re.S)
