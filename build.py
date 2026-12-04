@@ -2097,6 +2097,23 @@ LAUNCH_AUD = [
 ]
 
 
+LAUNCH_HERO = {
+    "": ("Vended antes de construir", "Imágenes, vídeo y material de venta para vuestro próximo proyecto."),
+    "promotora": ("Vended antes de construir", "Imágenes, vídeo y material de venta para lanzar vuestra próxima promoción."),
+    "arquitecto": ("Vuestro proyecto, antes de existir", "Interiores y exteriores fieles a vuestros planos, para presentar y convencer."),
+    "reforma": ("Su casa, antes de la obra", "Interiores fotorrealistas para cerrar presupuestos con vuestros clientes."),
+}
+LAUNCH_SERIES = [
+    ("edificios", "Edificios residenciales", "amura", ["hero.jpg", "exterior-06.jpg", "exterior-07.jpg"],
+     "Fachada, accesos, zonas comunes y vistas: todo lo necesario para vender un edificio entero sobre plano."),
+    ("lujo", "Viviendas de lujo", "villas-de-quintana", ["hero.jpg", "exterior-04.jpg", "exterior-02.jpg"],
+     "Exteriores, jardín y piscina con la luz de cada momento del día, para viviendas que se venden por cómo se viven."),
+    ("interiores", "Interiores", "penaherbosa-27", ["hero.jpg", "interior-04.jpg", "interior-08.jpg"],
+     "Viviendas ambientadas con luz y materiales reales. Para estudios de arquitectura, interiorismo y empresas de reformas."),
+]
+LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
+
+
 def launch_page():
     P = lambda f: next(p for p in DATA if p["folder"] == f)
     def pic(f, n, sizes, alt="", cls="", eager=False):
@@ -2109,7 +2126,14 @@ def launch_page():
       <p>{e(p)}</p>
       <ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul>
     </article>""" for k, n, h, p, xs in LAUNCH_AUD)
-    copy_js = json.dumps({k: [h, p] for k, _, h, p, _ in LAUNCH_AUD}, ensure_ascii=False)
+    series = "".join(f"""<article class="lz-ser rv" data-ser="{k}">
+      <div class="ser-head"><span class="mono label">({e(t)})</span><a class="ulink mono" href="{pg('projects/' + f + '.html')}">{e(P(f)['title'])} <span aria-hidden="true">→</span></a></div>
+      <p class="ser-p">{e(d)}</p>
+      <div class="ser-g">{"".join(f'<figure class="ser-f{" big" if i == 0 else ""}">' + pic(f, n, "(max-width:900px) 100vw, " + ("66vw" if i == 0 else "33vw"), f"{P(f)['title']} — {t.lower()}") + "</figure>" for i, n in enumerate(ims))}</div>
+    </article>""" for k, t, f, ims, d in LAUNCH_SERIES)
+    clips = "".join(f'<video class="lzh-v{" on" if i == 1 else ""}" muted playsinline preload="{"auto" if i == 1 else "none"}" poster="assets/lanzamiento/hero-{i}.jpg" data-src="assets/lanzamiento/hero-{i}"></video>' for i in range(1, LAUNCH_CLIPS + 1))
+    segs = "".join(f'<i class="lzh-s{" run" if i == 1 else ""}"></i>' for i in range(1, LAUNCH_CLIPS + 1))
+    copy_js = json.dumps({"hero": LAUNCH_HERO, "aud": {k: [h, p] for k, _, h, p, _ in LAUNCH_AUD}}, ensure_ascii=False)
     phases = [("Exteriores", "Fachadas, vistas aéreas y fotointegración en el entorno real."),
               ("Interiores", "Viviendas ambientadas para que el comprador se imagine dentro."),
               ("Vídeo", "Recorrido o animación en Full HD para la web, las redes y la oficina de venta."),
@@ -2118,18 +2142,32 @@ def launch_page():
            ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
            ("Plazos por fases", "Sabéis desde el principio qué llega y cuándo: primero exteriores, luego interiores, vídeo y material."),
            ("Trabajo con vuestros planos", "Fiel al proyecto del arquitecto y a la memoria de calidades.")]
-    works = "".join(pcard(P(f)) for f in ("quinta-atlantica", "infantes-15", "la-gerra"))
     form = quote_form().replace('<div class="q-grid">', '<div class="q-grid"><input type="hidden" name="origen" value="lanzamiento" data-origen>', 1)
-    return (head("Vuestro próximo proyecto, listo para vender — archviz·dm",
-                 "Infografías, vídeo, branding, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/og.jpg")
+    h0, p0 = LAUNCH_HERO[""]
+    return (head("Vended antes de construir — archviz·dm",
+                 "Infografías, vídeo, branding, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/lanzamiento/hero-1.jpg")
             .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX.replace("noindex", "noindex, nofollow"), 1)
+            .replace("</head>", '<link rel="preload" as="image" href="assets/lanzamiento/hero-1.jpg">\n</head>', 1)
             + header("", home="index.html")) + f"""
 <main id="main" class="lz">
-  <section class="lz-hero wrap">
-    <span class="mono label lz-para" data-para hidden></span>
-    <h1 class="display" data-h>Vuestro próximo proyecto, listo para vender.</h1>
-    <p class="lead" data-p>Para promotoras, estudios de arquitectura y empresas de reformas: imágenes, vídeo y todo el material para presentar y vender un proyecto antes de que exista.</p>
-    <div class="lz-hero-img rv">{pic("quinta-atlantica", "hero.jpg", "100vw", "Quinta Atlántica", eager=True)}{marks()}</div>
+  <section class="lzh on-img" aria-label="Presentación">
+    <div class="lzh-media" data-clips>{clips}</div>
+    <span class="hx-shade" aria-hidden="true"></span>
+    <div class="lzh-cap">
+      <span class="mono lzh-para" data-para hidden></span>
+      <h1 class="lzh-h" data-h>{e(h0)}</h1>
+      <p class="lzh-p" data-p>{e(p0)}</p>
+      <div class="lzh-row">
+        <a class="btn" href="#contact">Hablemos <span class="ar" aria-hidden="true">→</span></a>
+        <a class="lzh-more mono" href="#series">Ver trabajos <span aria-hidden="true">↓</span></a>
+        <span class="lzh-segs" aria-hidden="true">{segs}</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="series" class="lz-series wrap">
+    <div class="sec-head rv"><div><span class="mono label">(Tres mercados)</span><h2 class="display">Lo que mejor vende cada proyecto</h2></div></div>
+    <div data-series>{series}</div>
   </section>
 
   <section class="lz-auds wrap">
@@ -2139,7 +2177,7 @@ def launch_page():
 
   <section class="lz-kit wrap">
     <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Una promoción, todo su material</h2></div>
-      <p class="sec-sub">Así se vería el lanzamiento de una promoción de principio a fin. <span class="muted">Atalaya es un ejemplo ficticio; las imágenes son de Villas de Quintana y Peñaherbosa 27.</span></p></div>
+      <p class="sec-sub">Además de las imágenes, todo lo que necesita una promoción para salir a la venta. <span class="muted">Atalaya es un ejemplo ficticio.</span></p></div>
     <div class="kit rv">
       <figure class="kit-render">{pic("villas-de-quintana", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Infografía exterior")}<figcaption class="mono">Infografía exterior</figcaption></figure>
       <figure class="kit-cat"><div class="cat">{pic("penaherbosa-27", "hero.jpg", "(max-width:900px) 50vw, 20vw", "Catálogo")}<div class="cat-t">{logo_demo}<span class="mono">Viviendas unifamiliares con jardín</span></div></div><figcaption class="mono">Catálogo de venta</figcaption></figure>
@@ -2160,11 +2198,6 @@ def launch_page():
     <div class="lz-why-g rv">{"".join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in why)}</div>
   </section>
 
-  <section class="lz-works wrap">
-    <div class="sec-head rv"><div><span class="mono label">(Trabajos)</span><h2 class="display">Algunos proyectos</h2></div><a class="ulink mono" href="{pg('projects.html')}">Ver todos</a></div>
-    <div class="lz-works-g rv">{works}</div>
-  </section>
-
   <section id="contact" class="contact lz-contact">
     <div class="wrap">
       <span class="mono label">(Para el próximo proyecto)</span>
@@ -2179,15 +2212,30 @@ def launch_page():
   var q=new URLSearchParams(location.search);
   var raw=(q.get("para")||"").trim().slice(0,60), tipo=(q.get("tipo")||"").toLowerCase();
   var nice=raw.replace(/[-_]+/g," ").replace(/\\s+/g," ").replace(/(^|\\s)\\S/g,function(m){{return m.toUpperCase()}});
-  if(nice){{var l=document.querySelector("[data-para]");l.textContent="(Para "+nice+")";l.hidden=false;document.title=nice+" · archviz·dm";}}
-  if(C[tipo]){{
-    document.querySelector("[data-h]").textContent=C[tipo][0];
-    document.querySelector("[data-p]").textContent=C[tipo][1];
-    var g=document.querySelector("[data-auds]"),a=g.querySelector('[data-aud="'+tipo+'"]');
-    a.classList.add("on");g.insertBefore(a,g.firstChild);
-  }}
+  if(nice){{var l=document.querySelector("[data-para]");l.textContent="Para "+nice;l.hidden=false;document.title=nice+" · archviz·dm";}}
+  if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
+  if(C.aud[tipo]){{var g=document.querySelector("[data-auds]"),a=g.querySelector('[data-aud="'+tipo+'"]');a.classList.add("on");g.insertBefore(a,g.firstChild);}}
+  if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
   var o=document.querySelector("[data-origen]");
   if(o)o.value="lanzamiento"+(tipo?" · "+tipo:"")+(nice?" · "+nice:"");
+
+  // Hero: vídeos en bucle con fundido
+  var box=document.querySelector("[data-clips]"); if(!box)return;
+  var vs=[].slice.call(box.querySelectorAll("video")), segs=[].slice.call(document.querySelectorAll(".lzh-s"));
+  var w=matchMedia("(max-width:900px)").matches?"960":"1600", still=matchMedia("(prefers-reduced-motion:reduce)").matches, cur=0, DUR=5200, t;
+  function load(v){{if(!v.src)v.src=v.getAttribute("data-src")+"-"+w+".mp4";}}
+  function show(i){{
+    var v=vs[i]; load(v); load(vs[(i+1)%vs.length]);
+    vs.forEach(function(x,k){{x.classList.toggle("on",k===i);}});
+    segs.forEach(function(s,k){{s.classList.remove("run");s.classList.toggle("full",k<i);}});
+    void (segs[i]&&segs[i].offsetWidth); if(segs[i])segs[i].classList.add("run");
+    try{{v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){{}});}}catch(e){{}}
+    vs.forEach(function(x,k){{if(k!==i)setTimeout(function(){{if(!x.classList.contains("on"))x.pause();}},1200);}});
+    cur=i; clearTimeout(t); t=setTimeout(function(){{show((cur+1)%vs.length);}},DUR);
+  }}
+  if(still){{segs.forEach(function(s){{s.style.display="none";}});return;}}
+  document.addEventListener("visibilitychange",function(){{if(document.hidden){{clearTimeout(t);vs[cur].pause();}}else show(cur);}});
+  show(tipo==="arquitecto"||tipo==="reforma"?1:0);
 }})();</script>
 """ + footer("")
 
