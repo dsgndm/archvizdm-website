@@ -1958,3 +1958,80 @@ html[data-theme="dark"] .phone{border-color:#5A5A58}
 .ser-f img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .ser-f:hover img{transform:scale(1.03)}
 @media (max-width:900px){.ser-g{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}.ser-f.big{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}.ser-f:not(.big){aspect-ratio:4/3}}
+
+/* lanzamiento v3: ritmo vertical, públicos, mockups dibujados y fases */
+.lz>section:not(.lzh):not(.contact){padding-top:clamp(72px,8vw,128px);padding-bottom:0}
+.lz .sec-head{margin-bottom:clamp(28px,3.4vw,52px)}
+.lz .sec-head h2{font-size:clamp(36px,5vw,80px)}
+.lz-ser:last-child{margin-bottom:0}
+.lz-contact{margin-top:clamp(72px,8vw,128px)}
+
+/* públicos */
+.lz-aud-grid{gap:var(--gap);align-items:stretch}
+.lz-aud{border:1px solid var(--hair);border-top:1px solid var(--hair);padding:0;display:flex;flex-direction:column;gap:0;background:var(--bg);transition:border-color .4s var(--ease),transform .6s var(--ease)}
+.lz-aud:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent);transform:translateY(-3px)}
+.aud-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2)}
+.aud-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.lz-aud:hover .aud-img img{transform:scale(1.04)}
+.aud-tag{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);padding:5px 10px}
+.aud-b{padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:12px;flex:1}
+.aud-ideal{color:var(--blue)}
+.aud-cta{margin-top:auto;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink);display:flex;justify-content:space-between;transition:color .3s}
+.aud-cta:hover{color:var(--blue)}
+.aud-cta span{transition:transform .5s var(--ease)}
+.aud-cta:hover span{transform:translateX(4px)}
+.lz-aud.on{border-color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
+.lz-aud.on .aud-tag{background:var(--blue);color:#fff}
+
+/* mockups dibujados */
+.mk-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.mk{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mk-art{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg-2);padding:clamp(18px,2.4vw,40px);transition:background .5s var(--ease)}
+.mk:hover .mk-art{background:color-mix(in srgb,var(--blue) 5%,var(--bg-2))}
+.mk svg{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.mk figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mk figcaption b{color:var(--ink);font-weight:500;font-stretch:108%;font-size:16px}
+.mk figcaption .mono{color:var(--muted)}
+.mk .ln{fill:none;stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.mk .ln.paper{fill:var(--bg)}
+.mk .ln.soft{opacity:.35}
+.mk .tl{stroke:currentColor;opacity:.22;stroke-width:4;stroke-linecap:round}
+.mk .ph>rect:not(.tag){fill:color-mix(in srgb,var(--blue) 5%,var(--bg));stroke:var(--blue);stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.mk .ph .x{stroke:var(--blue);opacity:.28;stroke-width:1;vector-effect:non-scaling-stroke}
+.mk .ph .tag{fill:var(--bg)}
+.mk .ph text{fill:var(--ink);font-family:var(--font,inherit);font-stretch:110%}
+.mk .ph text.m{fill:var(--blue)}
+.mk .ac{fill:var(--blue)}
+.mk .acl{stroke:var(--blue);stroke-width:4;stroke-linecap:round}
+.mk .mk-pl{fill:#fff}
+.mk .sw2{fill:var(--ink)}
+.mk .aa{fill:var(--ink);font-weight:200;font-stretch:120%}
+.mk-billboard{grid-column:span 6}.mk-phone{grid-column:span 3}.mk-flyer{grid-column:span 3}
+.mk-catalog{grid-column:span 5}.mk-screen{grid-column:span 7}
+.mk-hoarding{grid-column:span 5}.mk-social{grid-column:span 4}.mk-brand{grid-column:span 3}
+@media (max-width:1100px){.mk-billboard,.mk-screen{grid-column:span 12}.mk-phone,.mk-flyer,.mk-catalog,.mk-hoarding,.mk-social,.mk-brand{grid-column:span 6}}
+@media (max-width:560px){.mk-grid>.mk{grid-column:span 12}.mk-phone .mk-art,.mk-flyer .mk-art,.mk-brand .mk-art{padding-inline:22%}}
+
+/* fases */
+.ph-track{--nh:clamp(56px,6vw,96px);position:relative;padding-top:34px}
+.ph-end{position:absolute;top:0;color:var(--muted)}
+.ph-start{left:0}.ph-fin{right:0;color:var(--blue)}
+.ph-fin::before{content:"→ "}
+.ph-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);position:relative}
+.ph-list::before,.ph-list::after{content:"";position:absolute;left:0;right:0;height:1px;top:calc(var(--nh) + 18px)}
+.ph-list::before{background:var(--hair)}
+.ph-list::after{background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease) .3s}
+.ph-track.in .ph-list::after,.no-anim .ph-list::after{transform:none}
+.ph-i{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ph-num{display:block;height:var(--nh);font-size:var(--nh);line-height:1;font-weight:200;font-stretch:125%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .5s var(--ease),-webkit-text-stroke-color .5s}
+.ph-i:hover .ph-num{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
+.ph-node{position:relative;z-index:1;width:12px;height:12px;margin:12px 0 18px;background:var(--bg);border:1px solid var(--blue);transform:rotate(45deg)}
+.ph-i:hover .ph-node{background:var(--blue)}
+.ph-ico{width:40px;height:40px;fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;margin-bottom:6px}
+.ph-i>b{color:var(--ink);font-weight:500;font-stretch:108%;font-size:18px}
+.ph-i>p{color:var(--muted);font-size:15.5px}
+.ph-r{margin-top:8px;color:var(--muted)}
+.ph-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.ph-chips li{border:1px solid var(--hair);padding:4px 9px;font-size:13.5px;color:var(--ink-2);background:var(--bg)}
+@media (max-width:900px){.ph-list{grid-template-columns:1fr 1fr;row-gap:44px}.ph-list::before,.ph-list::after{display:none}.ph-node{display:none}.ph-num{margin-bottom:6px}}
+@media (max-width:560px){.ph-list{grid-template-columns:1fr}}

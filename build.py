@@ -2085,23 +2085,24 @@ def service_page(sv):
 # Solo en español. No se enlaza desde la web, no está en el sitemap y lleva noindex.
 # Se personaliza con el enlace: lanzamiento?para=quorum-promociones&tipo=promotora|arquitecto|reforma
 LAUNCH_AUD = [
-    ("promotora", "Promotoras e inmobiliarias", "Vuestra próxima promoción, lista para vender desde el primer día.",
-     "Infografías, vídeo, branding, catálogo y web de la promoción con un solo proveedor. Todo coordinado y a tiempo para abrir la venta sobre plano.",
-     ["Exteriores e interiores para vender sobre plano", "Logo e identidad de la promoción", "Catálogo, valla de obra y landing", "Entregas por fases, sin coordinar a tres proveedores"]),
-    ("arquitecto", "Estudios de arquitectura", "Vuestro próximo proyecto, visto antes de construirse.",
-     "Un colaborador al que recomendar con tranquilidad: trabajo con vuestros planos, respeto el diseño y os hago quedar bien ante el promotor.",
-     ["Imágenes para concurso, licencia o presentación", "Fiel a vuestros planos y materiales", "Material de venta si el promotor lo necesita", "Trato directo y discreto, sin intermediarios"]),
-    ("reforma", "Empresas de reformas", "Que vuestros clientes vean su casa reformada antes de empezar.",
-     "Imágenes realistas del resultado para cerrar presupuestos: el cliente decide antes, con menos dudas y menos cambios en obra.",
-     ["Interiores fotorrealistas de la vivienda reformada", "Alternativas de materiales y acabados", "Imágenes para vuestra web y redes", "Plazos cerrados desde el primer día"]),
+    ("promotora", "Promotoras e inmobiliarias", "Tu próxima promoción, lista para vender desde el primer día.",
+     "Imágenes, vídeo, marca, catálogo y web con un solo proveedor, a tiempo para abrir la venta sobre plano.",
+     ["Exteriores e interiores para vender sobre plano", "Logo e identidad de la promoción", "Catálogo, valla de obra y landing", "Entregas por fases, sin coordinar a tres proveedores"],
+     ("amura", "hero.jpg"), "Ideal si vas a lanzar una promoción"),
+    ("arquitecto", "Estudios de arquitectura", "Tu proyecto, visto antes de construirse.",
+     "Un colaborador al que recomendar con tranquilidad: trabajo con tus planos, respeto tu diseño y te hago quedar bien ante el promotor.",
+     ["Imágenes para concurso, licencia o presentación", "Fiel a tus planos y materiales", "Material de venta si el promotor lo necesita", "Trato directo y discreto, sin intermediarios"],
+     ("villas-de-quintana", "exterior-08.jpg"), "Ideal si presentas un proyecto"),
+    ("reforma", "Empresas de reformas", "Que tus clientes vean su casa reformada antes de empezar.",
+     "Imágenes realistas del resultado para cerrar presupuestos: tu cliente decide antes, con menos dudas y menos cambios en obra.",
+     ["Interiores fotorrealistas de la vivienda reformada", "Alternativas de materiales y acabados", "Imágenes para tu web y tus redes", "Plazos cerrados desde el primer día"],
+     ("penaherbosa-27", "interior-02.jpg"), "Ideal si vendes reformas"),
 ]
-
-
 LAUNCH_HERO = {
-    "": ("Vended antes de construir", "Imágenes, vídeo y material de venta para vuestro próximo proyecto."),
-    "promotora": ("Vended antes de construir", "Imágenes, vídeo y material de venta para lanzar vuestra próxima promoción."),
-    "arquitecto": ("Vuestro proyecto, antes de existir", "Interiores y exteriores fieles a vuestros planos, para presentar y convencer."),
-    "reforma": ("Su casa, antes de la obra", "Interiores fotorrealistas para cerrar presupuestos con vuestros clientes."),
+    "": ("Vende antes de construir", "Imágenes, vídeo y material de venta para tu próximo proyecto."),
+    "promotora": ("Vende antes de construir", "Imágenes, vídeo y material de venta para lanzar tu próxima promoción."),
+    "arquitecto": ("Tu proyecto, antes de existir", "Interiores y exteriores fieles a tus planos, para presentar y convencer."),
+    "reforma": ("Su casa, antes de la obra", "Interiores fotorrealistas para cerrar presupuestos con tus clientes."),
 }
 LAUNCH_SERIES = [
     ("edificios", "Edificios residenciales", "amura", ["hero.jpg", "exterior-06.jpg", "exterior-07.jpg"],
@@ -2111,7 +2112,83 @@ LAUNCH_SERIES = [
     ("interiores", "Interiores", "penaherbosa-27", ["hero.jpg", "interior-04.jpg", "interior-08.jpg"],
      "Viviendas ambientadas con luz y materiales reales. Para estudios de arquitectura, interiorismo y empresas de reformas."),
 ]
+LAUNCH_PHASES = [
+    ("Exteriores", "Lo primero que ve el comprador: fachada, entorno y vista aérea.", ["Infografías exteriores", "Vista aérea", "Fotomontaje en el entorno"],
+     '<path d="M6 42V18l14-8 14 8v24M6 42h36M34 42V24h8v18M14 24h4m4 0h4M14 31h4m4 0h4"/>'),
+    ("Interiores", "Viviendas ambientadas para que se imagine viviendo dentro.", ["Salón y cocina", "Dormitorios y baños", "Planos comerciales"],
+     '<path d="M8 34v-9a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v9M5 34h38v6H5zM10 40v3m28-3v3M14 21v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5"/>'),
+    ("Vídeo", "Un recorrido que se comparte solo, en la web y en redes.", ["Vídeo Full HD", "Clips para redes"],
+     '<rect x="6" y="11" width="36" height="26"/><path d="M21 19v10l8-5z"/><path d="M6 42h36"/>'),
+    ("Material de venta", "Todo listo para abrir la oficina de ventas.", ["Logo y marca", "Catálogo y folletos", "Valla y lona de obra", "Landing"],
+     '<path d="M8 10h22l10 10v22H8z"/><path d="M30 10v10h10M14 28h20M14 34h14"/>'),
+]
 LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
+
+
+def _ph(x, y, w, h, dims, label="Tu proyecto aquí"):
+    """Placeholder de mockup: caja con aspa, texto y medidas (en unidades del viewBox)."""
+    fs = max(9, min(w, h) * .085)
+    return (f'<g class="ph"><rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
+            f'<path class="x" d="M{x} {y}L{x+w} {y+h}M{x+w} {y}L{x} {y+h}"/>'
+            f'<rect class="tag" x="{x + w/2 - fs*4.6}" y="{y + h/2 - fs*1.55}" width="{fs*9.2}" height="{fs*3.1}"/>'
+            f'<text x="{x + w/2}" y="{y + h/2 - fs*.15}" font-size="{fs}" text-anchor="middle">{label}</text>'
+            f'<text class="m" x="{x + w/2}" y="{y + h/2 + fs*1.05}" font-size="{fs*.72}" text-anchor="middle">{dims}</text></g>')
+
+
+def _lines(x, y, w, n, gap=10, last=.6):
+    return "".join(f'<path class="tl" d="M{x} {y + i*gap}h{w * (last if i == n-1 else 1)}"/>' for i in range(n))
+
+
+def launch_mockups():
+    M = []
+    # Valla publicitaria 8x3 m
+    M.append(("mk-billboard", "Valla publicitaria", "800 × 300 cm", "0 0 800 380",
+        '<path class="ln" d="M0 360h800M250 300v60M550 300v60M235 360l15-30 15 30M535 360l15-30 15 30"/>'
+        '<rect class="ln" x="52" y="22" width="696" height="278"/>'
+        '<path class="ln" d="M150 22v-10h40v10M380 22v-10h40v10M610 22v-10h40v10"/>' + _ph(60, 30, 680, 262, "800 × 300 cm")))
+    # Móvil / landing
+    M.append(("mk-phone", "Landing en el móvil", "390 × 844 px", "0 0 300 440",
+        '<rect class="ln" x="70" y="12" width="160" height="416" rx="24"/><path class="ln" d="M128 26h44"/>'
+        '<path class="tl" d="M88 50h40"/><rect class="ac" x="190" y="45" width="22" height="9"/>' + _ph(84, 66, 132, 170, "390 × 844", "Tu imagen")
+        + _lines(88, 258, 110, 3) + '<rect class="ac" x="88" y="300" width="70" height="20"/>' + _lines(88, 342, 120, 4, 10, .4)))
+    # Flyer A5
+    M.append(("mk-flyer", "Flyer y folleto", "A5 · 148 × 210 mm", "0 0 340 400",
+        '<g transform="rotate(6 200 200)"><rect class="ln paper" x="110" y="50" width="190" height="268"/></g>'
+        '<g transform="rotate(-4 160 200)"><rect class="ln paper" x="60" y="60" width="190" height="268"/>' + _ph(72, 72, 166, 150, "148 × 210 mm")
+        + _lines(76, 246, 140, 3) + '<rect class="ac" x="76" y="290" width="60" height="16"/></g>'))
+    # Catálogo abierto A4
+    M.append(("mk-catalog", "Catálogo en papel", "A4 · 210 × 297 mm", "0 0 560 380",
+        '<path class="ln" d="M24 52 280 40l256 12v300L280 340 24 352z"/><path class="ln" d="M280 40v300"/>'
+        '<path class="ln soft" d="M30 356 280 346l250 10"/>' + _ph(42, 64, 224, 266, "210 × 297 mm")
+        + '<rect class="ac" x="300" y="72" width="90" height="12"/>' + _lines(300, 104, 200, 5, 12) + _lines(300, 186, 200, 4, 12)
+        + '<g class="ph"><rect x="300" y="250" width="96" height="70"/><path class="x" d="M300 250L396 320M396 250L300 320"/></g>'
+        '<g class="ph"><rect x="410" y="250" width="96" height="70"/><path class="x" d="M410 250L506 320M506 250L410 320"/></g>'))
+    # Pantalla oficina de ventas
+    M.append(("mk-screen", "Pantalla en la oficina de ventas", "Vídeo 1920 × 1080", "0 0 620 400",
+        '<rect class="ln" x="40" y="14" width="540" height="314"/><path class="ln" d="M270 328l-18 44h116l-18-44M220 372h180"/>'
+        + _ph(52, 26, 516, 290, "1920 × 1080 px") +
+        '<circle class="ac" cx="310" cy="258" r="18"/><path class="mk-pl" d="M304 249v18l15-9z"/>'
+        '<path class="ln" d="M70 300h480"/><path class="acl" d="M70 300h170"/>'))
+    # Lona de obra
+    M.append(("mk-hoarding", "Lona de obra", "1000 × 250 cm", "0 0 620 360",
+        '<path class="ln soft" d="M110 120V30h220v90M140 50h40m40 0h40m40 0h20M140 75h40m40 0h40m40 0h20M140 100h40m40 0h40"/>'
+        '<path class="ln soft" d="M420 120V20m0 0h150m-150 0-40 0m40 0 20 20m110-20v26"/>'
+        '<path class="ln" d="M0 340h620M30 120v220M150 120v220M270 120v220M390 120v220M510 120v220M590 120v220"/>'
+        + _ph(36, 136, 548, 140, "1000 × 250 cm")))
+    # Redes
+    M.append(("mk-social", "Redes sociales", "Post 1080 × 1350 · Story 1080 × 1920", "0 0 440 400",
+        '<rect class="ln" x="24" y="40" width="200" height="320"/><circle class="ln" cx="46" cy="62" r="10"/><path class="tl" d="M64 62h70"/>'
+        + _ph(36, 84, 176, 220, "1080 × 1350", "Tu post") +
+        '<path class="ln" d="M40 326c0-6 8-8 10-2 2-6 10-4 10 2 0 6-10 12-10 12s-10-6-10-12zM76 320h14v14H76zM104 320l14 7-14 7z"/>'
+        '<rect class="ln" x="250" y="20" width="168" height="360" rx="20"/>' + _ph(262, 44, 144, 290, "1080 × 1920", "Tu story")
+        + '<path class="acl" d="M270 34h60"/><path class="tl" d="M334 34h64"/>'))
+    # Identidad
+    M.append(("mk-brand", "Logo e identidad", "Marca de la promoción", "0 0 360 400",
+        '<rect class="ln" x="40" y="30" width="280" height="200"/>' + _ph(70, 60, 220, 140, "Logo", "Tu marca aquí")
+        + '<rect class="ac" x="40" y="260" width="64" height="64"/><rect class="sw2" x="112" y="260" width="64" height="64"/>'
+        '<rect class="ln" x="184" y="260" width="64" height="64"/><text class="aa" x="256" y="318" font-size="56">Aa</text>'
+        '<path class="tl" d="M40 350h280M40 366h180"/>'))
+    return M
 
 
 def launch_page():
@@ -2119,33 +2196,43 @@ def launch_page():
     def pic(f, n, sizes, alt="", cls="", eager=False):
         return (f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{img(P(f), n)}"{rs(P(f), n, sizes)} alt="{e(alt)}"'
                 f'{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)}>')
-    logo_demo = '<span class="lz-brand"><small>residencial</small>Atalaya</span>'
     aud = "".join(f"""<article class="lz-aud" data-aud="{k}">
-      <span class="mono label">({e(n)})</span>
-      <h3>{e(h)}</h3>
-      <p>{e(p)}</p>
-      <ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul>
-    </article>""" for k, n, h, p, xs in LAUNCH_AUD)
+      <div class="aud-img">{pic(im[0], im[1], "(max-width:900px) 100vw, 33vw", n)}<span class="mono aud-tag">{e(n)}</span></div>
+      <div class="aud-b">
+        <span class="mono aud-ideal">{e(ideal)}</span>
+        <h3>{e(h)}</h3>
+        <p>{e(p)}</p>
+        <ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul>
+        <a class="aud-cta mono" href="#contact" data-aud-cta="{k}">Hablemos de tu caso <span aria-hidden="true">→</span></a>
+      </div>
+    </article>""" for k, n, h, p, xs, im, ideal in LAUNCH_AUD)
     series = "".join(f"""<article class="lz-ser rv" data-ser="{k}">
       <div class="ser-head"><span class="mono label">({e(t)})</span><a class="ulink mono" href="{pg('projects/' + f + '.html')}">{e(P(f)['title'])} <span aria-hidden="true">→</span></a></div>
       <p class="ser-p">{e(d)}</p>
       <div class="ser-g">{"".join(f'<figure class="ser-f{" big" if i == 0 else ""}">' + pic(f, n, "(max-width:900px) 100vw, " + ("66vw" if i == 0 else "33vw"), f"{P(f)['title']} — {t.lower()}") + "</figure>" for i, n in enumerate(ims))}</div>
     </article>""" for k, t, f, ims, d in LAUNCH_SERIES)
+    mk = "".join(f"""<figure class="mk {c}"><div class="mk-art"><svg viewBox="{vb}" role="img" aria-label="{e(t)}: espacio para tu proyecto">{svg}</svg></div>
+      <figcaption><b>{e(t)}</b><span class="mono">{e(d)}</span></figcaption></figure>""" for c, t, d, vb, svg in launch_mockups())
+    phases = "".join(f"""<li class="ph-i">
+      <span class="ph-num" aria-hidden="true">{n + 1:02d}</span>
+      <span class="ph-node" aria-hidden="true"></span>
+      <svg class="ph-ico" viewBox="0 0 48 48" aria-hidden="true">{ico}</svg>
+      <b>{e(a)}</b>
+      <p>{e(b)}</p>
+      <span class="mono ph-r">Recibes</span>
+      <ul class="ph-chips">{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul>
+    </li>""" for n, (a, b, xs, ico) in enumerate(LAUNCH_PHASES))
     clips = "".join(f'<video class="lzh-v{" on" if i == 1 else ""}" muted playsinline preload="{"auto" if i == 1 else "none"}" poster="assets/lanzamiento/hero-{i}.jpg" data-src="assets/lanzamiento/hero-{i}"></video>' for i in range(1, LAUNCH_CLIPS + 1))
     segs = "".join(f'<i class="lzh-s{" run" if i == 1 else ""}"></i>' for i in range(1, LAUNCH_CLIPS + 1))
-    copy_js = json.dumps({"hero": LAUNCH_HERO, "aud": {k: [h, p] for k, _, h, p, _ in LAUNCH_AUD}}, ensure_ascii=False)
-    phases = [("Exteriores", "Fachadas, vistas aéreas y fotointegración en el entorno real."),
-              ("Interiores", "Viviendas ambientadas para que el comprador se imagine dentro."),
-              ("Vídeo", "Recorrido o animación en Full HD para la web, las redes y la oficina de venta."),
-              ("Material de venta", "Logo de la promoción, catálogo, valla de obra y landing.")]
-    why = [("Un solo interlocutor", "Imágenes, diseño gráfico y web los hace la misma persona. Nada se pierde entre proveedores."),
+    copy_js = json.dumps({"hero": LAUNCH_HERO}, ensure_ascii=False)
+    why = [("Un solo interlocutor", "Imágenes, diseño gráfico y web los hago yo. Nada se pierde entre proveedores."),
            ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
-           ("Plazos por fases", "Sabéis desde el principio qué llega y cuándo: primero exteriores, luego interiores, vídeo y material."),
-           ("Trabajo con vuestros planos", "Fiel al proyecto del arquitecto y a la memoria de calidades.")]
+           ("Plazos por fases", "Sabes desde el principio qué llega y cuándo."),
+           ("Trabajo con tus planos", "Fiel al proyecto del arquitecto y a la memoria de calidades.")]
     form = quote_form().replace('<div class="q-grid">', '<div class="q-grid"><input type="hidden" name="origen" value="lanzamiento" data-origen>', 1)
     h0, p0 = LAUNCH_HERO[""]
-    return (head("Vended antes de construir — archviz·dm",
-                 "Infografías, vídeo, branding, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/lanzamiento/hero-1.jpg")
+    return (head("Vende antes de construir — archviz·dm",
+                 "Infografías, vídeo, marca, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/lanzamiento/hero-1.jpg")
             .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX.replace("noindex", "noindex, nofollow"), 1)
             .replace("</head>", '<link rel="preload" as="image" href="assets/lanzamiento/hero-1.jpg">\n</head>', 1)
             + header("", home="index.html")) + f"""
@@ -2171,26 +2258,25 @@ def launch_page():
   </section>
 
   <section class="lz-auds wrap">
-    <div class="sec-head rv"><div><span class="mono label">(Para quién)</span><h2 class="display">Tres maneras de trabajar juntos</h2></div></div>
+    <div class="sec-head rv"><div><span class="mono label">(Para quién)</span><h2 class="display">¿Con quién trabajo?</h2></div>
+      <p class="sec-sub">Tres puntos de partida distintos, un mismo objetivo: que tu proyecto se entienda y se venda antes de existir.</p></div>
     <div class="lz-aud-grid rv" data-auds>{aud}</div>
   </section>
 
-  <section class="lz-kit wrap">
-    <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Una promoción, todo su material</h2></div>
-      <p class="sec-sub">Además de las imágenes, todo lo que necesita una promoción para salir a la venta. <span class="muted">Atalaya es un ejemplo ficticio.</span></p></div>
-    <div class="kit rv">
-      <figure class="kit-render">{pic("villas-de-quintana", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Infografía exterior")}<figcaption class="mono">Infografía exterior</figcaption></figure>
-      <figure class="kit-cat"><div class="cat">{pic("penaherbosa-27", "hero.jpg", "(max-width:900px) 50vw, 20vw", "Catálogo")}<div class="cat-t">{logo_demo}<span class="mono">Viviendas unifamiliares con jardín</span></div></div><figcaption class="mono">Catálogo de venta</figcaption></figure>
-      <figure class="kit-phone"><div class="phone"><div class="ph-bar">{logo_demo}</div>{pic("penaherbosa-27", "interior-04.jpg", "(max-width:900px) 50vw, 20vw", "Landing")}<div class="ph-b"><b>Tu casa, rodeada de verde</b><span class="ph-btn mono">Pedir información</span></div></div><figcaption class="mono">Landing de la promoción</figcaption></figure>
-      <figure class="kit-hoard"><div class="hoard-m">{pic("villas-de-quintana", "exterior-06.jpg", "(max-width:900px) 100vw, 60vw", "Valla de obra")}<div class="hm-t">{logo_demo}<span class="mono">Próximamente · Venta sobre plano</span></div></div><figcaption class="mono">Valla de obra</figcaption></figure>
-      <figure class="kit-video"><div class="kvid">{pic("villas-de-quintana", "exterior-07.jpg", "(max-width:900px) 100vw, 40vw", "Vídeo")}<span class="vid-p" aria-hidden="true"></span><span class="vid-d mono">1:00</span></div><figcaption class="mono">Vídeo 3D</figcaption></figure>
-      <figure class="kit-logo"><div class="lg">{logo_demo}</div><figcaption class="mono">Identidad de la promoción</figcaption></figure>
-    </div>
+  <section class="lz-mk wrap">
+    <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Tu promoción, en todos los formatos</h2></div>
+      <p class="sec-sub">Además de las imágenes, preparo todo lo que tu promoción necesita para salir a la venta: del folleto a la valla, de la pantalla de la oficina a tus redes.</p></div>
+    <div class="mk-grid rv">{mk}</div>
   </section>
 
   <section class="lz-phases wrap">
-    <div class="sec-head rv"><div><span class="mono label">(Cómo se entrega)</span><h2 class="display">Por fases, sin sorpresas</h2></div></div>
-    <ol class="lz-ph rv">{"".join(f'<li><span class="mono lz-n">{n + 1:02d}</span><b>{e(a)}</b><p>{e(b)}</p></li>' for n, (a, b) in enumerate(phases))}</ol>
+    <div class="sec-head rv"><div><span class="mono label">(Cómo se entrega)</span><h2 class="display">Del plano a la venta, por fases</h2></div>
+      <p class="sec-sub">Sin sorpresas: desde el primer día sabes qué recibes en cada fase y cuándo.</p></div>
+    <div class="ph-track rv">
+      <span class="mono ph-end ph-start">Tus planos</span>
+      <ol class="ph-list">{phases}</ol>
+      <span class="mono ph-end ph-fin">Salida a la venta</span>
+    </div>
   </section>
 
   <section class="lz-why wrap">
@@ -2200,9 +2286,9 @@ def launch_page():
 
   <section id="contact" class="contact lz-contact">
     <div class="wrap">
-      <span class="mono label">(Para el próximo proyecto)</span>
-      <h2 class="display rv">Guardad este contacto</h2>
-      <div class="contact-grid rv"><p class="contact-lead">No hace falta tener un proyecto ahora. Cuando arranque el siguiente, escribidme y os preparo una propuesta cerrada con calendario. Mientras tanto, podéis <a class="ulink" href="{pg('download-portfolio.html')}">descargar el portfolio en PDF</a>.</p></div>
+      <span class="mono label">(Para tu próximo proyecto)</span>
+      <h2 class="display rv">Guarda este contacto</h2>
+      <div class="contact-grid rv"><p class="contact-lead">No hace falta que tengas un proyecto ahora. Cuando arranque el siguiente, escríbeme y te preparo una propuesta cerrada con calendario. Mientras tanto, puedes <a class="ulink" href="{pg('download-portfolio.html')}">descargar el portfolio en PDF</a>.</p></div>
       {form}
     </div>
   </section>
@@ -2214,10 +2300,13 @@ def launch_page():
   var nice=raw.replace(/[-_]+/g," ").replace(/\\s+/g," ").replace(/(^|\\s)\\S/g,function(m){{return m.toUpperCase()}});
   if(nice){{var l=document.querySelector("[data-para]");l.textContent="Para "+nice;l.hidden=false;document.title=nice+" · archviz·dm";}}
   if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
-  if(C.aud[tipo]){{var g=document.querySelector("[data-auds]"),a=g.querySelector('[data-aud="'+tipo+'"]');a.classList.add("on");g.insertBefore(a,g.firstChild);}}
+  var g=document.querySelector("[data-auds]"),a=g&&g.querySelector('[data-aud="'+tipo+'"]');
+  if(a){{a.classList.add("on");g.insertBefore(a,g.firstChild);}}
   if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
   var o=document.querySelector("[data-origen]");
-  if(o)o.value="lanzamiento"+(tipo?" · "+tipo:"")+(nice?" · "+nice:"");
+  function origen(t){{if(o)o.value="lanzamiento"+(t?" · "+t:"")+(nice?" · "+nice:"");}}
+  origen(tipo);
+  [].forEach.call(document.querySelectorAll("[data-aud-cta]"),function(b){{b.addEventListener("click",function(){{origen(b.getAttribute("data-aud-cta"));}});}});
 
   // Hero: vídeos en bucle con fundido
   var box=document.querySelector("[data-clips]"); if(!box)return;
