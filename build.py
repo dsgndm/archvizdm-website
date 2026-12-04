@@ -2125,68 +2125,94 @@ LAUNCH_PHASES = [
 LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
 
 
-def _ph(x, y, w, h, dims, label="Tu proyecto aquí", r=4):
-    """Placeholder de mockup: caja redondeada con aspa suave, etiqueta y medidas (unidades del viewBox)."""
-    fs = round(max(8.5, min(w * .075, h * .1, 20)), 1)
-    tw, th = fs * 9.4, fs * 3.2
+def _ph(x, y, w, h, dims, label="Tu proyecto aquí", r=3):
+    """Hueco para el proyecto: bloque con icono de imagen, etiqueta y medidas (unidades del viewBox)."""
+    fs = round(max(8, min(w * .07, h * .095, 18)), 1)
+    cx, cy = x + w / 2, y + h / 2
+    tw, th = fs * 9.2, fs * 3.1
+    k = fs * 1.15  # escala del icono
+    iy = cy - fs * 1.55 - k
+    icon = (f'<g class="ic"><rect x="{cx - k*1.5:.1f}" y="{iy - k:.1f}" width="{k*3:.1f}" height="{k*2.2:.1f}" rx="{k*.25:.1f}"/>'
+            f'<path d="M{cx - k*1.5:.1f} {iy + k*1.05:.1f}l{k*1.05:.1f}-{k*1.05:.1f} {k*.75:.1f} {k*.7:.1f} {k*.5:.1f}-{k*.45:.1f} {k*1.2:.1f} {k*.8:.1f}"/>'
+            f'<circle class="sun" cx="{cx + k*.75:.1f}" cy="{iy - k*.35:.1f}" r="{k*.32:.1f}"/></g>') if h > fs * 6.6 else ""
+    ty = cy + (fs * .9 if icon else 0)
     return (f'<g class="ph"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/>'
-            f'<path class="x" d="M{x + r} {y + r}L{x + w - r} {y + h - r}M{x + w - r} {y + r}L{x + r} {y + h - r}"/>'
-            f'<rect class="tag" x="{x + w/2 - tw/2:.1f}" y="{y + h/2 - th/2:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{fs*.35:.1f}"/>'
-            f'<text x="{x + w/2}" y="{y + h/2 - fs*.12:.1f}" font-size="{fs}" text-anchor="middle">{label}</text>'
-            f'<text class="m" x="{x + w/2}" y="{y + h/2 + fs*1.02:.1f}" font-size="{fs*.7:.1f}" text-anchor="middle">{dims}</text></g>')
+            f'<path class="x" d="M{x + r} {y + r}L{x + w - r} {y + h - r}M{x + w - r} {y + r}L{x + r} {y + h - r}"/>' + icon +
+            f'<rect class="tag" x="{cx - tw/2:.1f}" y="{ty - th/2:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{fs*.3:.1f}"/>'
+            f'<text x="{cx}" y="{ty - fs*.12:.1f}" font-size="{fs}" text-anchor="middle">{label}</text>'
+            f'<text class="m" x="{cx}" y="{ty + fs*1.02:.1f}" font-size="{fs*.7:.1f}" text-anchor="middle">{dims}</text></g>')
 
 
 def _lines(x, y, w, n, gap=10, last=.6, cls="tl"):
     return "".join(f'<path class="{cls}" d="M{x} {y + i*gap}h{w * (last if i == n-1 else 1):.0f}"/>' for i in range(n))
 
 
+def _cast(x1, x2, y=264, skew=34, h=9):
+    """Sombra proyectada en el suelo, hacia la derecha (luz desde arriba a la izquierda)."""
+    return f'<path class="cs" d="M{x1} {y}H{x2}l{skew} {h}H{x1 + skew}z"/>'
+
+
+def _drop(x, y, w, h, r, dx=9, dy=8):
+    """Sombra arrojada de un objeto plano sobre la superficie."""
+    return f'<rect class="cs" x="{x + dx}" y="{y + dy}" width="{w}" height="{h}" rx="{r}"/>'
+
+
 def launch_mockups():
-    """Soportes sintetizados, en alzado, lienzo 400 × 300. Dos estilos con el mismo dibujo:
-    línea (por defecto) y bloques de color (?mk=bloques); los elementos .fd solo se ven en bloques."""
-    S = lambda cx, w=150: f'<ellipse class="sh" cx="{cx}" cy="268" rx="{w}" ry="6"/>'
+    """Soportes sintetizados, en alzado, lienzo 400 × 300. Tres estilos con el mismo dibujo:
+    bloques de color (por defecto), Notion (?mk=notion) y línea (?mk=linea). Los .fd son detalles extra."""
     M = []
     M.append(("mk-billboard", "Valla publicitaria", "800 × 300 cm",
-        S(200, 150) + '<rect class="ln post" x="122" y="160" width="14" height="104" rx="3"/><rect class="ln post" x="264" y="160" width="14" height="104" rx="3"/>'
-        '<rect class="fd dk" x="116" y="190" width="168" height="8" rx="2"/>'
+        _cast(100, 300, 262, 46, 12) +
+        '<rect class="ln post" x="122" y="160" width="14" height="104" rx="3"/><rect class="ln post" x="264" y="160" width="14" height="104" rx="3"/>'
+        '<rect class="fd dk" x="116" y="196" width="168" height="7" rx="2"/><path class="fd dkl" d="M129 203 202 248M271 203 198 248"/>'
         '<rect class="ln paper" x="40" y="36" width="320" height="128" rx="6"/><rect class="fd dk" x="40" y="150" width="320" height="14" rx="3"/>'
-        + _ph(50, 46, 300, 100, "800 × 300 cm", r=3)))
+        '<rect class="fd dk" x="70" y="24" width="20" height="12" rx="2"/><rect class="fd dk" x="190" y="24" width="20" height="12" rx="2"/><rect class="fd dk" x="310" y="24" width="20" height="12" rx="2"/>'
+        + _ph(50, 46, 300, 100, "800 × 300 cm")))
     M.append(("mk-phone", "Landing en el móvil", "390 × 844 px",
-        S(200, 80) + '<rect class="ln paper body" x="126" y="18" width="148" height="248" rx="18"/><rect class="fd scr" x="134" y="26" width="132" height="232" rx="12"/>'
+        _drop(126, 18, 148, 248, 18, 12, 8) +
+        '<rect class="ln paper body" x="126" y="18" width="148" height="248" rx="18"/><rect class="fd scr" x="134" y="26" width="132" height="232" rx="12"/>'
         '<rect class="ink" x="184" y="32" width="32" height="8" rx="4"/>'
-        + _ph(142, 50, 116, 92, "390 × 844", "Tu imagen", r=4)
-        + '<path class="tl b" d="M144 160h84"/>' + _lines(144, 176, 100, 2, 9, .6)
-        + '<rect class="ac" x="144" y="200" width="62" height="20" rx="4"/><rect class="fd dk" x="214" y="200" width="42" height="20" rx="4"/>'
-        '<rect class="fd dk" x="144" y="230" width="54" height="20" rx="3"/><rect class="fd dk" x="204" y="230" width="52" height="20" rx="3"/>'))
+        '<path class="tl b" d="M144 56h30"/><rect class="fd dk" x="240" y="52" width="16" height="8" rx="2"/>'
+        + _ph(142, 66, 116, 84, "390 × 844", "Tu imagen")
+        + '<path class="tl b" d="M144 166h84"/>' + _lines(144, 180, 100, 2, 9, .6)
+        + '<rect class="ac" x="144" y="202" width="62" height="18" rx="3"/><rect class="fd dk" x="212" y="202" width="44" height="18" rx="3"/>'
+        '<rect class="fd dk" x="144" y="228" width="54" height="20" rx="3"/><rect class="fd dk" x="204" y="228" width="52" height="20" rx="3"/>'))
     M.append(("mk-flyer", "Flyer y folleto", "A5 · 148 × 210 mm",
-        S(200, 110) + '<rect class="ln paper soft back" x="176" y="34" width="132" height="186" rx="5"/><rect class="fd dk" x="230" y="150" width="62" height="54" rx="3"/>'
-        '<rect class="ln paper" x="92" y="54" width="148" height="206" rx="5"/>' + _ph(104, 66, 124, 104, "148 × 210 mm", r=3)
-        + '<path class="tl b" d="M106 188h90"/>' + _lines(106, 204, 110, 2, 9, .6) + '<rect class="ac" x="106" y="226" width="46" height="16" rx="3"/>'
-        '<rect class="fd dk" x="206" y="222" width="22" height="22" rx="2"/>'))
+        _drop(176, 34, 132, 186, 5) + '<rect class="ln paper soft back" x="176" y="34" width="132" height="186" rx="5"/>'
+        '<rect class="fd dk" x="246" y="54" width="48" height="60" rx="2"/>' + _lines(250, 130, 44, 3, 9, .6, "tl fd")
+        + _drop(92, 54, 148, 206, 5) + '<rect class="ln paper" x="92" y="54" width="148" height="206" rx="5"/>' + _ph(104, 66, 124, 104, "148 × 210 mm")
+        + '<rect class="ac" x="106" y="180" width="22" height="4" rx="2"/><path class="tl b" d="M106 194h90"/>' + _lines(106, 208, 110, 2, 9, .6)
+        + '<rect class="ac" x="106" y="228" width="46" height="16" rx="3"/>'
+        + "".join(f'<rect class="fd dkq" x="{206 + (i % 4) * 5.5}" y="{222 + (i // 4) * 5.5}" width="4.5" height="4.5" rx=".6"/>' for i in (0, 1, 3, 4, 6, 9, 10, 12, 13, 15))))
     M.append(("mk-catalog", "Catálogo en papel", "A4 · 210 × 297 mm",
-        S(200, 150) + '<rect class="ln paper" x="54" y="46" width="292" height="210" rx="6"/><rect class="fd fold2" x="192" y="46" width="16" height="210"/><path class="ln soft" d="M200 54v194"/>'
-        + _ph(66, 58, 122, 186, "210 × 297 mm", r=3)
+        _drop(54, 46, 292, 210, 6) + '<rect class="ln paper" x="54" y="46" width="292" height="210" rx="6"/><rect class="fd fold2" x="186" y="46" width="28" height="210"/><path class="ln soft" d="M200 54v194"/>'
+        + _ph(66, 58, 122, 186, "210 × 297 mm")
         + '<rect class="ac" x="214" y="66" width="30" height="5" rx="2"/><path class="tl b" d="M214 86h104"/>' + _lines(214, 102, 116, 3, 9, .6)
-        + '<g class="ph"><rect x="214" y="138" width="118" height="70" rx="3"/></g>' + _lines(214, 222, 116, 2, 9, .5)))
+        + _ph(214, 136, 118, 72, "", "Interior") + _lines(214, 222, 116, 2, 9, .5)
+        + '<path class="fd tln" d="M74 248h8M318 248h8"/>'))
     M.append(("mk-screen", "Pantalla en la oficina de ventas", "Vídeo 1920 × 1080",
-        S(200, 110) + '<rect class="ln post" x="186" y="200" width="28" height="44" rx="3"/><rect class="ln post" x="140" y="240" width="120" height="14" rx="3"/>'
-        '<rect class="ln paper bezel" x="50" y="22" width="300" height="182" rx="7"/>' + _ph(62, 34, 276, 156, "1920 × 1080 px", r=3)
-        + '<rect class="fd wt" x="76" y="176" width="248" height="4" rx="2"/><rect class="fd acf" x="76" y="176" width="96" height="4" rx="2"/>'
-        '<circle class="ac" cx="200" cy="150" r="12"/><path class="w-f" d="M196 144v12l10-6z"/>'))
+        _cast(140, 260, 254, 40, 10) +
+        '<rect class="ln post" x="186" y="200" width="28" height="44" rx="3"/><rect class="ln post" x="140" y="240" width="120" height="14" rx="3"/>'
+        '<rect class="ln paper bezel" x="50" y="22" width="300" height="182" rx="7"/>' + _ph(62, 34, 276, 156, "1920 × 1080 px")
+        + '<rect class="fd wt" x="76" y="178" width="248" height="4" rx="2"/><rect class="fd acf" x="76" y="178" width="96" height="4" rx="2"/>'
+        '<circle class="ac" cx="306" cy="58" r="11"/><path class="w-f" d="M302.5 52.5v11l9-5.5z"/><circle class="fd dk" cx="200" cy="196" r="2.5"/>'))
     M.append(("mk-hoarding", "Lona de obra", "1000 × 250 cm",
-        S(200, 160) + '<g class="bg-art"><rect class="ln bld" x="68" y="44" width="120" height="110" rx="3"/><path class="ln lo" d="M68 72h120M68 100h120M68 128h120M108 44v110M148 44v110"/>'
+        _cast(40, 360, 262, 30, 10) +
+        '<g class="bg-art"><rect class="ln bld" x="68" y="44" width="120" height="110" rx="3"/><path class="ln lo" d="M68 72h120M68 100h120M68 128h120M108 44v110M148 44v110"/>'
         + "".join(f'<rect class="fd win" x="{x}" y="{y}" width="24" height="16" rx="1.5"/>' for x in (76, 116, 156) for y in (50, 78, 106))
-        + '<path class="ln crane" d="M292 152V28M240 36h120M292 28l-46 8M330 36v34"/><rect class="fd dk" x="236" y="32" width="20" height="12" rx="2"/><circle class="ln" cx="330" cy="74" r="4"/></g>'
-        + "".join(f'<rect class="ln post" x="{x}" y="120" width="10" height="144" rx="3"/>' for x in (44, 195, 346))
-        + _ph(40, 136, 320, 80, "1000 × 250 cm", r=3)))
+        + '<path class="ln crane" d="M292 152V28M240 36h120M292 28l-46 8M330 36v34"/><rect class="fd dk" x="236" y="32" width="20" height="12" rx="2"/><circle class="ln hook" cx="330" cy="74" r="4"/></g>'
+        + "".join(f'<rect class="ln post" x="{x}" y="120" width="10" height="144" rx="3"/><rect class="fd dk" x="{x - 8}" y="254" width="26" height="10" rx="2"/>' for x in (44, 195, 346))
+        + _ph(40, 136, 320, 80, "1000 × 250 cm")))
     M.append(("mk-social", "Redes sociales", "Post 1080 × 1350 · Story 1080 × 1920",
-        S(200, 140) + '<rect class="ln paper" x="66" y="26" width="150" height="238" rx="10"/><circle class="ac" cx="88" cy="46" r="8"/><path class="tl b" d="M102 46h56"/>'
-        + _ph(78, 62, 126, 156, "1080 × 1350", "Tu post", r=3)
-        + '<path class="lk" d="M86 232c-4-4-10-1-8 4 1 4 8 8 8 8s7-4 8-8c2-5-4-8-8-4z"/>' + _lines(108, 236, 80, 1, 0, .8)
+        _drop(66, 26, 150, 238, 10) + '<rect class="ln paper" x="66" y="26" width="150" height="238" rx="10"/><circle class="ac" cx="88" cy="46" r="8"/><path class="tl b" d="M102 46h56"/>'
+        + _ph(78, 62, 126, 156, "1080 × 1350", "Tu post")
+        + '<path class="lk" d="M86 232c-4-4-10-1-8 4 1 4 8 8 8 8s7-4 8-8c2-5-4-8-8-4z"/>' + _lines(108, 236, 66, 1, 0, .8)
         + '<rect class="fd dk" x="186" y="228" width="16" height="16" rx="2"/>'
-        '<rect class="ln paper body" x="230" y="44" width="110" height="214" rx="12"/>' + _ph(238, 52, 94, 198, "1080 × 1920", "Tu story", r=6)
-        + '<path class="acl t" d="M250 64h32"/><path class="wl" d="M288 64h32"/><rect class="fd wt" x="248" y="226" width="74" height="16" rx="8"/>'))
+        + _drop(230, 44, 110, 214, 12) + '<rect class="ln paper body" x="230" y="44" width="110" height="214" rx="12"/>' + _ph(238, 52, 94, 198, "1080 × 1920", "Tu story", r=6)
+        + '<path class="acl t" d="M250 64h32"/><path class="wl" d="M288 64h32"/><rect class="fd wt" x="248" y="226" width="74" height="16" rx="3"/>'))
     M.append(("mk-brand", "Logo e identidad", "Marca de la promoción",
-        S(200, 130) + '<rect class="ln paper" x="70" y="30" width="260" height="140" rx="7"/>' + _ph(82, 42, 236, 116, "Logo", "Tu marca aquí", r=4)
+        _drop(70, 30, 260, 140, 7) + '<rect class="ln paper" x="70" y="30" width="260" height="140" rx="7"/>' + _ph(82, 42, 236, 116, "Logo", "Tu marca aquí")
+        + _drop(70, 190, 182, 54, 6, 7, 6)
         + '<rect class="ac" x="70" y="190" width="54" height="54" rx="6"/><rect class="ink" x="134" y="190" width="54" height="54" rx="6"/>'
         '<rect class="ln paper" x="198" y="190" width="54" height="54" rx="6"/><text class="aa" x="264" y="236" font-size="46">Aa</text>'))
     return M
@@ -2267,7 +2293,7 @@ def launch_page():
   <section class="lz-mk wrap">
     <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Tu promoción, en todos los formatos</h2></div>
       <p class="sec-sub">Además de las imágenes, preparo todo lo que tu promoción necesita para salir a la venta: del folleto a la valla, de la pantalla de la oficina a tus redes.</p></div>
-    <div class="mk-grid rv">{mk}</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="mk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#111" stroke-width="1.4"/></pattern></defs></svg><div class="mk-grid flat rv">{mk}</div>
   </section>
 
   <section class="lz-phases wrap">
@@ -2303,7 +2329,8 @@ def launch_page():
   if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
   var g=document.querySelector("[data-auds]"),a=g&&g.querySelector('[data-aud="'+tipo+'"]');
   if(a){{a.classList.add("on");g.insertBefore(a,g.firstChild);}}
-  if((q.get("mk")||"")==="bloques"){{var mg=document.querySelector(".mk-grid");if(mg)mg.classList.add("flat");}}
+  var mkq=(q.get("mk")||""),mg=document.querySelector(".mk-grid");
+  if(mg&&mkq!=="linea"){{mg.classList.remove("flat");mg.classList.add(mkq==="notion"?"notion":"flat");}}
   if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
   var o=document.querySelector("[data-origen]");
   function origen(t){{if(o)o.value="lanzamiento"+(t?" · "+t:"")+(nice?" · "+nice:"");}}

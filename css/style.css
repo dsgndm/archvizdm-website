@@ -2101,3 +2101,80 @@ html[data-theme="dark"] .mk .ink{fill:#E9E9E6}
 .mk-grid.flat .tl.b{opacity:.38}
 .mk-grid.flat .sh{opacity:.08}
 html[data-theme="dark"] .mk-grid.flat .ln.paper,html[data-theme="dark"] .mk-grid.flat .ln.body,html[data-theme="dark"] .mk-grid.flat .ln.bezel{fill:#E9EBEF}
+
+/* ===== mockups v6 ===== */
+.mk .cs{fill:var(--ink);opacity:.06}
+.mk .ic rect,.mk .ic path{fill:none;stroke:var(--blue);stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}
+.mk .ic .sun{fill:var(--blue);opacity:.5}
+
+/* bloques de color: gama azul grisácea, el naranja solo para destacar */
+.mk-grid.flat .mk-art{background:#E4E9F1}
+.mk-grid.flat .ln{stroke:none}
+.mk-grid.flat .ln.paper,.mk-grid.flat .ln.body,.mk-grid.flat .ln.bezel{fill:#FCFDFE}
+.mk-grid.flat .ln.soft.back{fill:#F1F4F8;opacity:1}
+.mk-grid.flat path.ln{stroke:#D3DAE5;stroke-width:1.2}
+.mk-grid.flat .ln.post{fill:#AEB9CA}
+.mk-grid.flat .cs{fill:#C9D2DF;opacity:1}
+.mk-grid.flat .fd{display:inline}
+.mk-grid.flat .fd.dk{fill:#C6CFDC}
+.mk-grid.flat .fd.dkq{fill:#7F8BA0}
+.mk-grid.flat .fd.dkl{fill:none;stroke:#AEB9CA;stroke-width:3}
+.mk-grid.flat .fd.scr{fill:#F3F6F9}
+.mk-grid.flat .fd.fold2{fill:#EDF1F6}
+.mk-grid.flat .fd.wt{fill:#fff;opacity:.85}
+.mk-grid.flat .fd.acf{fill:var(--blue)}
+.mk-grid.flat .fd.tln{stroke:#C6CFDC;stroke-width:3}
+.mk-grid.flat .bg-art{opacity:1}
+.mk-grid.flat .ln.bld{fill:#D6DDE8}
+.mk-grid.flat path.ln.lo{stroke:none}
+.mk-grid.flat .fd.win{fill:#BCC6D5}
+.mk-grid.flat path.ln.crane{stroke:#AEB9CA;stroke-width:3}
+.mk-grid.flat .ln.hook{fill:#AEB9CA}
+.mk-grid.flat .ph>rect:not(.tag){fill:#D7DFEA;stroke:none}
+.mk-grid.flat .ph .x{display:none}
+.mk-grid.flat .ic rect,.mk-grid.flat .ic path{stroke:#93A1B6;opacity:1;stroke-width:1.3}
+.mk-grid.flat .ic .sun{fill:#93A1B6;opacity:1}
+.mk-grid.flat .ph .tag{fill:#fff;stroke:none}
+.mk-grid.flat .ph text{fill:#11152A}
+.mk-grid.flat .ph text.m{fill:#6B778D}
+.mk-grid.flat .tl{stroke:#B7C1D0;opacity:1}
+.mk-grid.flat .tl.b{stroke:#8E9AAF;opacity:1}
+.mk-grid.flat .ink{fill:#11152A}
+.mk-grid.flat .aa{fill:#11152A}
+.mk-grid.flat .wl{stroke:#fff}
+.mk-grid.flat .sh{display:none}
+
+/* estilo Notion: tinta negra, rellenos blancos, naranja de acento, sombras rayadas */
+.mk-grid.notion .mk-art{background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.mk-grid.notion .ln{stroke:#111;stroke-width:2.2;fill:#fff}
+.mk-grid.notion path.ln{fill:none}
+.mk-grid.notion .ln.soft{opacity:1}
+.mk-grid.notion .ln.soft.back{fill:#fff}
+.mk-grid.notion .ln.post{fill:#fff}
+.mk-grid.notion .cs{fill:url(#mk-hatch);opacity:1}
+.mk-grid.notion .sh{display:none}
+.mk-grid.notion .fd{display:inline;fill:#fff;stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke}
+.mk-grid.notion .fd.dk,.mk-grid.notion .fd.dkq{fill:#111;stroke:none}
+.mk-grid.notion .fd.dkl{fill:none;stroke:#111;stroke-width:2.2}
+.mk-grid.notion .fd.scr,.mk-grid.notion .fd.wt{fill:#fff;stroke:none}
+.mk-grid.notion .fd.fold2{fill:url(#mk-hatch);stroke:none}
+.mk-grid.notion .fd.acf{fill:var(--blue);stroke:none}
+.mk-grid.notion .fd.tln{fill:none;stroke-width:2.2}
+.mk-grid.notion .fd.win{fill:#fff}
+.mk-grid.notion .bg-art{opacity:1}
+.mk-grid.notion .ln.bld{fill:#fff}
+.mk-grid.notion path.ln.crane{stroke-width:2.6}
+.mk-grid.notion .ph>rect:not(.tag){fill:#fff;stroke:#111;stroke-width:2;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+.mk-grid.notion .ph .x{display:none}
+.mk-grid.notion .ic rect,.mk-grid.notion .ic path{stroke:#111;opacity:1;stroke-width:1.8}
+.mk-grid.notion .ic .sun{fill:var(--blue);opacity:1}
+.mk-grid.notion .ph .tag{fill:none;stroke:none}
+.mk-grid.notion .ph text{fill:#111;font-weight:500}
+.mk-grid.notion .ph text.m{fill:#111;opacity:.55}
+.mk-grid.notion .tl{stroke:#111;opacity:.9;stroke-width:3}
+.mk-grid.notion .tl.b{stroke-width:4.4}
+.mk-grid.notion .ink,.mk-grid.notion .aa{fill:#111}
+.mk-grid.notion .ac{stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke}
+.mk-grid.notion .wl{stroke:#111;opacity:.3}
+.mk-grid.notion .lk{stroke:#111;stroke-width:1.6;vector-effect:non-scaling-stroke}
+html[data-theme="dark"] .mk-grid.notion .mk-art{background:#F4F4F1}
