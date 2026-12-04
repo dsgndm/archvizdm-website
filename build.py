@@ -2118,7 +2118,7 @@ def launch_page():
            ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
            ("Plazos por fases", "Sabéis desde el principio qué llega y cuándo: primero exteriores, luego interiores, vídeo y material."),
            ("Trabajo con vuestros planos", "Fiel al proyecto del arquitecto y a la memoria de calidades.")]
-    works = "".join(pcard(P(f)) for f in ("quinta-atlantica", "infantes-15", "villas-de-quintana"))
+    works = "".join(pcard(P(f)) for f in ("quinta-atlantica", "infantes-15", "la-gerra"))
     form = quote_form().replace('<div class="q-grid">', '<div class="q-grid"><input type="hidden" name="origen" value="lanzamiento" data-origen>', 1)
     return (head("Vuestro próximo proyecto, listo para vender — archviz·dm",
                  "Infografías, vídeo, branding, catálogo y web para promociones, estudios de arquitectura y reformas.", og="assets/og.jpg")
@@ -2139,13 +2139,13 @@ def launch_page():
 
   <section class="lz-kit wrap">
     <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Una promoción, todo su material</h2></div>
-      <p class="sec-sub">Así se vería el lanzamiento de una promoción de principio a fin. <span class="muted">Atalaya es un ejemplo ficticio; las imágenes son de proyectos reales.</span></p></div>
+      <p class="sec-sub">Así se vería el lanzamiento de una promoción de principio a fin. <span class="muted">Atalaya es un ejemplo ficticio; las imágenes son de Villas de Quintana y Peñaherbosa 27.</span></p></div>
     <div class="kit rv">
-      <figure class="kit-render">{pic("la-gerra", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Infografía exterior")}<figcaption class="mono">Infografía exterior</figcaption></figure>
-      <figure class="kit-cat"><div class="cat">{pic("la-gerra", "interior-01.jpg", "(max-width:900px) 50vw, 20vw", "Catálogo")}<div class="cat-t">{logo_demo}<span class="mono">Viviendas de 2 y 3 dormitorios</span></div></div><figcaption class="mono">Catálogo de venta</figcaption></figure>
-      <figure class="kit-phone"><div class="phone"><div class="ph-bar">{logo_demo}</div>{pic("infantes-15", "interior-01.jpg", "(max-width:900px) 50vw, 20vw", "Landing")}<div class="ph-b"><b>Tu casa frente al mar</b><span class="ph-btn mono">Pedir información</span></div></div><figcaption class="mono">Landing de la promoción</figcaption></figure>
-      <figure class="kit-hoard"><div class="hoard-m">{pic("quinta-atlantica", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Valla de obra")}<div class="hm-t">{logo_demo}<span class="mono">Próximamente · Venta sobre plano</span></div></div><figcaption class="mono">Valla de obra</figcaption></figure>
-      <figure class="kit-video"><div class="kvid">{pic("villas-de-quintana", "hero.jpg", "(max-width:900px) 100vw, 40vw", "Vídeo")}<span class="vid-p" aria-hidden="true"></span><span class="vid-d mono">1:00</span></div><figcaption class="mono">Vídeo 3D</figcaption></figure>
+      <figure class="kit-render">{pic("villas-de-quintana", "hero.jpg", "(max-width:900px) 100vw, 60vw", "Infografía exterior")}<figcaption class="mono">Infografía exterior</figcaption></figure>
+      <figure class="kit-cat"><div class="cat">{pic("penaherbosa-27", "hero.jpg", "(max-width:900px) 50vw, 20vw", "Catálogo")}<div class="cat-t">{logo_demo}<span class="mono">Viviendas unifamiliares con jardín</span></div></div><figcaption class="mono">Catálogo de venta</figcaption></figure>
+      <figure class="kit-phone"><div class="phone"><div class="ph-bar">{logo_demo}</div>{pic("penaherbosa-27", "interior-04.jpg", "(max-width:900px) 50vw, 20vw", "Landing")}<div class="ph-b"><b>Tu casa, rodeada de verde</b><span class="ph-btn mono">Pedir información</span></div></div><figcaption class="mono">Landing de la promoción</figcaption></figure>
+      <figure class="kit-hoard"><div class="hoard-m">{pic("villas-de-quintana", "exterior-06.jpg", "(max-width:900px) 100vw, 60vw", "Valla de obra")}<div class="hm-t">{logo_demo}<span class="mono">Próximamente · Venta sobre plano</span></div></div><figcaption class="mono">Valla de obra</figcaption></figure>
+      <figure class="kit-video"><div class="kvid">{pic("villas-de-quintana", "exterior-07.jpg", "(max-width:900px) 100vw, 40vw", "Vídeo")}<span class="vid-p" aria-hidden="true"></span><span class="vid-d mono">1:00</span></div><figcaption class="mono">Vídeo 3D</figcaption></figure>
       <figure class="kit-logo"><div class="lg">{logo_demo}</div><figcaption class="mono">Identidad de la promoción</figcaption></figure>
     </div>
   </section>
