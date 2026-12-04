@@ -2122,17 +2122,23 @@ LAUNCH_PHASES = [
     ("Material de venta", "Todo listo para abrir la oficina de ventas.", ["Logo y marca", "Catálogo y folletos", "Valla y lona de obra", "Landing"],
      '<path d="M8 10h22l10 10v22H8z"/><path d="M30 10v10h10M14 28h20M14 34h14"/>'),
 ]
-LAUNCH_CLIENT = {
-    "": ("Cuando arranque tu próximo proyecto, puedo tenerte las imágenes y el material de venta listos antes de que empiece la obra.",
-         ["Infografías exteriores e interiores", "Vídeo y material de venta", "Un solo interlocutor, por fases"]),
-    "promotora": ("Cuando arranques tu próxima promoción, puedo tenerte las imágenes y todo el material listos antes de abrir la venta.",
-                  ["Infografías y vídeo para vender sobre plano", "Marca, catálogo, valla y landing de la promoción", "Un solo interlocutor y entregas por fases"]),
-    "arquitecto": ("Cuando presentes tu próximo proyecto, puedo ayudarte a que se entienda y convenza desde la primera imagen.",
-                   ["Imágenes para concurso, licencia o cliente", "Fiel a tus planos, materiales y criterio", "Material de venta si el promotor lo necesita"]),
-    "reforma": ("Cuando prepares tu próximo presupuesto, tu cliente podrá ver su casa reformada antes de decidir.",
-                ["Interiores fotorrealistas de la reforma", "Alternativas de acabados para elegir", "Imágenes para tu web y tus redes"]),
+LAUNCH_HERO_PL = {
+    "": ("Vended antes de construir", "Imágenes, vídeo y material de venta para vuestro próximo proyecto."),
+    "promotora": ("Vended antes de construir", "Imágenes, vídeo y material de venta para lanzar vuestra próxima promoción."),
+    "arquitecto": ("Vuestro proyecto, antes de existir", "Interiores y exteriores fieles a vuestros planos, para presentar y convencer."),
+    "reforma": ("Su casa, antes de la obra", "Interiores fotorrealistas para cerrar presupuestos con vuestros clientes."),
 }
-LAUNCH_NAV = [("para-ti", "Para ti"), ("trabajos", "Trabajos"), ("para-quien", "Para quién"), ("formatos", "Formatos"), ("proceso", "Proceso")]
+LAUNCH_CLIENT = {
+    "": ("Cuando arranque vuestro próximo proyecto, puedo teneros las imágenes y el material de venta listos antes de que empiece la obra.",
+         ["Infografías exteriores e interiores", "Vídeo y material de venta", "Un solo interlocutor, por fases"]),
+    "promotora": ("Cuando arranquéis vuestra próxima promoción, puedo teneros las imágenes y todo el material listos antes de abrir la venta.",
+                  ["Infografías y vídeo para vender sobre plano", "Marca, catálogo, valla y landing de la promoción", "Un solo interlocutor y entregas por fases"]),
+    "arquitecto": ("Cuando presentéis vuestro próximo proyecto, puedo ayudaros a que se entienda y convenza desde la primera imagen.",
+                   ["Imágenes para concurso, licencia o cliente", "Fieles a vuestros planos, materiales y criterio", "Material de venta si el promotor lo necesita"]),
+    "reforma": ("Cuando preparéis vuestro próximo presupuesto, vuestro cliente podrá ver su casa reformada antes de decidir.",
+                ["Interiores fotorrealistas de la reforma", "Alternativas de acabados para elegir", "Imágenes para vuestra web y vuestras redes"]),
+}
+LAUNCH_NAV = [("para-ti", "Para vosotros"), ("trabajos", "Trabajos"), ("para-quien", "Para quién"), ("formatos", "Formatos"), ("proceso", "Proceso")]
 LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
 
 
@@ -2288,7 +2294,9 @@ def launch_page():
     </li>""" for n, (a, b, xs, ico) in enumerate(LAUNCH_PHASES))
     clips = "".join(f'<video class="lzh-v{" on" if i == 1 else ""}" muted playsinline preload="{"auto" if i == 1 else "none"}" poster="assets/lanzamiento/hero-{i}.jpg" data-src="assets/lanzamiento/hero-{i}"></video>' for i in range(1, LAUNCH_CLIPS + 1))
     segs = "".join(f'<i class="lzh-s{" run" if i == 1 else ""}"></i>' for i in range(1, LAUNCH_CLIPS + 1))
-    copy_js = json.dumps({"hero": LAUNCH_HERO, "client": LAUNCH_CLIENT}, ensure_ascii=False)
+    ct_pl = ("No hace falta que tengáis un proyecto ahora. Cuando arranque el siguiente, escribidme y os preparo una propuesta cerrada con calendario. "
+             f'Mientras tanto, podéis <a class="ulink" href="{pg("download-portfolio.html")}">descargar el portfolio en PDF</a>.')
+    copy_js = json.dumps({"hero": LAUNCH_HERO, "heroPl": LAUNCH_HERO_PL, "client": LAUNCH_CLIENT, "ct": ["Guardad este contacto", ct_pl]}, ensure_ascii=False)
     why = [("Un solo interlocutor", "Imágenes, diseño gráfico y web los hago yo. Nada se pierde entre proveedores."),
            ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
            ("Plazos por fases", "Sabes desde el principio qué llega y cuándo."),
@@ -2319,10 +2327,10 @@ def launch_page():
   <section id="para-ti" class="lz-client wrap" data-client hidden>
     <div class="cl-grid rv">
       <div class="cl-main">
-        <span class="mono label">(Para ti)</span>
+        <span class="mono label">(Para vosotros)</span>
         <h2 class="display" data-cl-h>Hola</h2>
         <p class="cl-p" data-cl-p></p>
-        <a class="btn" href="#contact" data-cl-cta>Cuéntame tu próximo proyecto <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact" data-cl-cta>Contadme vuestro próximo proyecto <span class="ar" aria-hidden="true">→</span></a>
       </div>
       <ol class="cl-list" data-cl-list></ol>
     </div>
@@ -2363,8 +2371,8 @@ def launch_page():
   <section id="contact" class="contact lz-contact">
     <div class="wrap">
       <span class="mono label">(Para tu próximo proyecto)</span>
-      <h2 class="display rv">Guarda este contacto</h2>
-      <div class="contact-grid rv"><p class="contact-lead">No hace falta que tengas un proyecto ahora. Cuando arranque el siguiente, escríbeme y te preparo una propuesta cerrada con calendario. Mientras tanto, puedes <a class="ulink" href="{pg('download-portfolio.html')}">descargar el portfolio en PDF</a>.</p></div>
+      <h2 class="display rv" data-ct-h>Guarda este contacto</h2>
+      <div class="contact-grid rv"><p class="contact-lead" data-ct-p>No hace falta que tengas un proyecto ahora. Cuando arranque el siguiente, escríbeme y te preparo una propuesta cerrada con calendario. Mientras tanto, puedes <a class="ulink" href="{pg('download-portfolio.html')}">descargar el portfolio en PDF</a>.</p></div>
       {form}
     </div>
   </section>
@@ -2391,7 +2399,9 @@ def launch_page():
     var spy=new IntersectionObserver(function(es){{es.forEach(function(en){{if(en.isIntersecting)navs.forEach(function(a){{a.classList.toggle("on",a.getAttribute("data-nav")===en.target.id);}});}});}},{{rootMargin:"-45% 0px -50% 0px"}});
     ["para-ti","trabajos","para-quien","formatos","proceso","contact"].forEach(function(id){{var el=document.getElementById(id);if(el)spy.observe(el);}});
   }}
-  if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
+  var H=nice?C.heroPl:C.hero,hk=H[tipo]?tipo:"";
+  if(nice||C.hero[tipo]){{document.querySelector("[data-h]").textContent=H[hk][0];document.querySelector("[data-p]").textContent=H[hk][1];}}
+  if(nice){{document.querySelector("[data-ct-h]").textContent=C.ct[0];document.querySelector("[data-ct-p]").innerHTML=C.ct[1];}}
   var g=document.querySelector("[data-auds]"),a=g&&g.querySelector('[data-aud="'+tipo+'"]');
   if(a){{a.classList.add("on");g.insertBefore(a,g.firstChild);}}
   if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
