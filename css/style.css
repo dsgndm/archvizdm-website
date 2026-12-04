@@ -2035,3 +2035,27 @@ html[data-theme="dark"] .phone{border-color:#5A5A58}
 .ph-chips li{border:1px solid var(--hair);padding:4px 9px;font-size:13.5px;color:var(--ink-2);background:var(--bg)}
 @media (max-width:900px){.ph-list{grid-template-columns:1fr 1fr;row-gap:44px}.ph-list::before,.ph-list::after{display:none}.ph-node{display:none}.ph-num{margin-bottom:6px}}
 @media (max-width:560px){.ph-list{grid-template-columns:1fr}}
+
+/* mockups v4: más cuidados */
+.mk .ln{stroke-width:1.25}
+.mk .ln.side{fill:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.mk .sh{fill:var(--ink);opacity:.07}
+.mk .fold{fill:var(--ink);opacity:.06}
+.mk .ink{fill:var(--ink)}
+.mk .beam{fill:#FFC86B;opacity:.18}
+.mk .tl{stroke-width:3.2;opacity:.18}
+.mk .tl.b{stroke-width:4.4;opacity:.42}
+.mk .w{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mk .w-f{fill:#fff}
+.mk .w-t{fill:#fff;font-weight:500}
+.mk .wl{stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.85}
+.mk .wl.b{stroke-width:5;opacity:.9}
+.mk .acl.t{stroke-width:3}
+.mk .lk{fill:var(--blue)}
+.mk .bg-art{opacity:.42}
+.mk .ph>rect:not(.tag){stroke-dasharray:6 4}
+.mk .ph .x{opacity:.22}
+.mk .ph .tag{fill:var(--bg);stroke:color-mix(in srgb,var(--blue) 30%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+.mk .ph text{font-weight:400;letter-spacing:.01em}
+.mk .ph text.m{font-weight:500;letter-spacing:.03em}
+html[data-theme="dark"] .mk .ink{fill:#E9E9E6}

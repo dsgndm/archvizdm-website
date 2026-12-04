@@ -2125,69 +2125,118 @@ LAUNCH_PHASES = [
 LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
 
 
-def _ph(x, y, w, h, dims, label="Tu proyecto aquí"):
-    """Placeholder de mockup: caja con aspa, texto y medidas (en unidades del viewBox)."""
-    fs = max(9, min(w, h) * .085)
-    return (f'<g class="ph"><rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
-            f'<path class="x" d="M{x} {y}L{x+w} {y+h}M{x+w} {y}L{x} {y+h}"/>'
-            f'<rect class="tag" x="{x + w/2 - fs*4.6}" y="{y + h/2 - fs*1.55}" width="{fs*9.2}" height="{fs*3.1}"/>'
-            f'<text x="{x + w/2}" y="{y + h/2 - fs*.15}" font-size="{fs}" text-anchor="middle">{label}</text>'
-            f'<text class="m" x="{x + w/2}" y="{y + h/2 + fs*1.05}" font-size="{fs*.72}" text-anchor="middle">{dims}</text></g>')
+def _ph(x, y, w, h, dims, label="Tu proyecto aquí", r=4):
+    """Placeholder de mockup: caja redondeada con aspa suave, etiqueta y medidas (unidades del viewBox)."""
+    fs = round(max(8.5, min(w * .075, h * .1, 20)), 1)
+    tw, th = fs * 9.4, fs * 3.2
+    return (f'<g class="ph"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/>'
+            f'<path class="x" d="M{x + r} {y + r}L{x + w - r} {y + h - r}M{x + w - r} {y + r}L{x + r} {y + h - r}"/>'
+            f'<rect class="tag" x="{x + w/2 - tw/2:.1f}" y="{y + h/2 - th/2:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{fs*.35:.1f}"/>'
+            f'<text x="{x + w/2}" y="{y + h/2 - fs*.12:.1f}" font-size="{fs}" text-anchor="middle">{label}</text>'
+            f'<text class="m" x="{x + w/2}" y="{y + h/2 + fs*1.02:.1f}" font-size="{fs*.7:.1f}" text-anchor="middle">{dims}</text></g>')
 
 
-def _lines(x, y, w, n, gap=10, last=.6):
-    return "".join(f'<path class="tl" d="M{x} {y + i*gap}h{w * (last if i == n-1 else 1)}"/>' for i in range(n))
+def _lines(x, y, w, n, gap=10, last=.6, cls="tl"):
+    return "".join(f'<path class="{cls}" d="M{x} {y + i*gap}h{w * (last if i == n-1 else 1):.0f}"/>' for i in range(n))
 
 
 def launch_mockups():
     M = []
-    # Valla publicitaria 8x3 m
-    M.append(("mk-billboard", "Valla publicitaria", "800 × 300 cm", "0 0 800 380",
-        '<path class="ln" d="M0 360h800M250 300v60M550 300v60M235 360l15-30 15 30M535 360l15-30 15 30"/>'
-        '<rect class="ln" x="52" y="22" width="696" height="278"/>'
-        '<path class="ln" d="M150 22v-10h40v10M380 22v-10h40v10M610 22v-10h40v10"/>' + _ph(60, 30, 680, 262, "800 × 300 cm")))
-    # Móvil / landing
-    M.append(("mk-phone", "Landing en el móvil", "390 × 844 px", "0 0 300 440",
-        '<rect class="ln" x="70" y="12" width="160" height="416" rx="24"/><path class="ln" d="M128 26h44"/>'
-        '<path class="tl" d="M88 50h40"/><rect class="ac" x="190" y="45" width="22" height="9"/>' + _ph(84, 66, 132, 170, "390 × 844", "Tu imagen")
-        + _lines(88, 258, 110, 3) + '<rect class="ac" x="88" y="300" width="70" height="20"/>' + _lines(88, 342, 120, 4, 10, .4)))
-    # Flyer A5
+    # 1 · Valla publicitaria 8 × 3 m, con canto, pasarela y focos
+    M.append(("mk-billboard", "Valla publicitaria", "800 × 300 cm", "0 0 800 410",
+        '<ellipse class="sh" cx="400" cy="384" rx="330" ry="9"/>'
+        '<path class="ln soft" d="M24 384h752"/>'
+        '<rect class="ln paper" x="236" y="300" width="14" height="84" rx="2"/><rect class="ln paper" x="550" y="300" width="14" height="84" rx="2"/>'
+        '<path class="ln soft" d="M243 352 196 312M557 352 604 312"/>'
+        '<path class="ln paper" d="M66 32 78 20h680l-12 12z"/><path class="ln side" d="M746 32 758 20v268l-12 12z"/>'
+        '<rect class="ln paper" x="54" y="32" width="692" height="268" rx="5"/>'
+        + _ph(66, 44, 668, 244, "800 × 300 cm", r=3) +
+        '<path class="ln" d="M60 312h680"/><path class="ln soft" d="M60 324h680M90 312v12M250 312v12M410 312v12M570 312v12M710 312v12"/>'
+        + "".join(f'<path class="ln" d="M{x} 32V12h22"/><rect class="ln paper" x="{x + 18}" y="6" width="22" height="10" rx="3"/><path class="beam" d="M{x + 24} 16 {x + 8} 40h40l-12-24z"/>' for x in (150, 380, 610))))
+    # 2 · Landing en el móvil
+    M.append(("mk-phone", "Landing en el móvil", "390 × 844 px", "0 0 300 460",
+        '<ellipse class="sh" cx="150" cy="446" rx="78" ry="6"/>'
+        '<rect class="ln" x="67" y="108" width="4" height="26" rx="2"/><rect class="ln" x="67" y="142" width="4" height="40" rx="2"/><rect class="ln" x="229" y="128" width="4" height="54" rx="2"/>'
+        '<rect class="ln paper" x="70" y="14" width="160" height="424" rx="28"/><rect class="ln soft" x="79" y="23" width="142" height="406" rx="21"/>'
+        '<rect class="ink" x="130" y="32" width="40" height="11" rx="5.5"/>'
+        '<path class="tl b" d="M92 62h34"/><path class="ln" d="M196 58h14M196 63h14M196 68h9"/>'
+        + _ph(90, 80, 120, 150, "390 × 844", "Tu imagen", r=8)
+        + '<path class="tl b" d="M92 252h100"/><path class="tl b" d="M92 266h70"/>' + _lines(92, 286, 112, 3, 9)
+        + '<rect class="ac" x="92" y="320" width="76" height="22" rx="5"/><path class="w" d="M104 331h40m-6-4 6 4-6 4"/>'
+        + '<g class="ph"><rect x="92" y="356" width="54" height="40" rx="4"/></g><g class="ph"><rect x="154" y="356" width="54" height="40" rx="4"/></g>'
+        '<path class="ln soft" d="M128 419h44"/>'))
+    # 3 · Flyer y folleto A5, con sombra y código QR
+    qr = "".join(f'<rect class="ink" x="{196 + (i % 5) * 5}" y="{268 + (i // 5) * 5}" width="4.2" height="4.2" rx=".8"/>' for i in (0, 1, 2, 4, 5, 7, 9, 10, 12, 13, 14, 16, 18, 20, 21, 22, 24))
     M.append(("mk-flyer", "Flyer y folleto", "A5 · 148 × 210 mm", "0 0 340 400",
-        '<g transform="rotate(6 200 200)"><rect class="ln paper" x="110" y="50" width="190" height="268"/></g>'
-        '<g transform="rotate(-4 160 200)"><rect class="ln paper" x="60" y="60" width="190" height="268"/>' + _ph(72, 72, 166, 150, "148 × 210 mm")
-        + _lines(76, 246, 140, 3) + '<rect class="ac" x="76" y="290" width="60" height="16"/></g>'))
-    # Catálogo abierto A4
-    M.append(("mk-catalog", "Catálogo en papel", "A4 · 210 × 297 mm", "0 0 560 380",
-        '<path class="ln" d="M24 52 280 40l256 12v300L280 340 24 352z"/><path class="ln" d="M280 40v300"/>'
-        '<path class="ln soft" d="M30 356 280 346l250 10"/>' + _ph(42, 64, 224, 266, "210 × 297 mm")
-        + '<rect class="ac" x="300" y="72" width="90" height="12"/>' + _lines(300, 104, 200, 5, 12) + _lines(300, 186, 200, 4, 12)
-        + '<g class="ph"><rect x="300" y="250" width="96" height="70"/><path class="x" d="M300 250L396 320M396 250L300 320"/></g>'
-        '<g class="ph"><rect x="410" y="250" width="96" height="70"/><path class="x" d="M410 250L506 320M506 250L410 320"/></g>'))
-    # Pantalla oficina de ventas
-    M.append(("mk-screen", "Pantalla en la oficina de ventas", "Vídeo 1920 × 1080", "0 0 620 400",
-        '<rect class="ln" x="40" y="14" width="540" height="314"/><path class="ln" d="M270 328l-18 44h116l-18-44M220 372h180"/>'
-        + _ph(52, 26, 516, 290, "1920 × 1080 px") +
-        '<circle class="ac" cx="310" cy="258" r="18"/><path class="mk-pl" d="M304 249v18l15-9z"/>'
-        '<path class="ln" d="M70 300h480"/><path class="acl" d="M70 300h170"/>'))
-    # Lona de obra
-    M.append(("mk-hoarding", "Lona de obra", "1000 × 250 cm", "0 0 620 360",
-        '<path class="ln soft" d="M110 120V30h220v90M140 50h40m40 0h40m40 0h20M140 75h40m40 0h40m40 0h20M140 100h40m40 0h40"/>'
-        '<path class="ln soft" d="M420 120V20m0 0h150m-150 0-40 0m40 0 20 20m110-20v26"/>'
-        '<path class="ln" d="M0 340h620M30 120v220M150 120v220M270 120v220M390 120v220M510 120v220M590 120v220"/>'
-        + _ph(36, 136, 548, 140, "1000 × 250 cm")))
-    # Redes
-    M.append(("mk-social", "Redes sociales", "Post 1080 × 1350 · Story 1080 × 1920", "0 0 440 400",
-        '<rect class="ln" x="24" y="40" width="200" height="320"/><circle class="ln" cx="46" cy="62" r="10"/><path class="tl" d="M64 62h70"/>'
-        + _ph(36, 84, 176, 220, "1080 × 1350", "Tu post") +
-        '<path class="ln" d="M40 326c0-6 8-8 10-2 2-6 10-4 10 2 0 6-10 12-10 12s-10-6-10-12zM76 320h14v14H76zM104 320l14 7-14 7z"/>'
-        '<rect class="ln" x="250" y="20" width="168" height="360" rx="20"/>' + _ph(262, 44, 144, 290, "1080 × 1920", "Tu story")
-        + '<path class="acl" d="M270 34h60"/><path class="tl" d="M334 34h64"/>'))
-    # Identidad
-    M.append(("mk-brand", "Logo e identidad", "Marca de la promoción", "0 0 360 400",
-        '<rect class="ln" x="40" y="30" width="280" height="200"/>' + _ph(70, 60, 220, 140, "Logo", "Tu marca aquí")
-        + '<rect class="ac" x="40" y="260" width="64" height="64"/><rect class="sw2" x="112" y="260" width="64" height="64"/>'
-        '<rect class="ln" x="184" y="260" width="64" height="64"/><text class="aa" x="256" y="318" font-size="56">Aa</text>'
-        '<path class="tl" d="M40 350h280M40 366h180"/>'))
+        '<ellipse class="sh" cx="178" cy="366" rx="120" ry="8"/>'
+        '<g transform="rotate(7 214 196)"><rect class="ln paper soft" x="118" y="56" width="188" height="266" rx="4"/>' + _lines(138, 250, 140, 3, 10, .5) + '</g>'
+        '<g transform="rotate(-4 150 200)"><rect class="sh" x="62" y="72" width="188" height="266" rx="4"/>'
+        '<rect class="ln paper" x="54" y="62" width="188" height="266" rx="4"/>' + _ph(68, 76, 160, 132, "148 × 210 mm", r=3)
+        + '<rect class="ac" x="68" y="222" width="34" height="5" rx="2.5"/><path class="tl b" d="M68 240h120M68 254h86"/>' + _lines(68, 272, 110, 3, 9, .7)
+        + '<rect class="ac" x="68" y="300" width="58" height="16" rx="4"/>' + qr + '</g>'))
+    # 4 · Catálogo A4 abierto, páginas curvadas hacia el lomo
+    M.append(("mk-catalog", "Catálogo en papel", "A4 · 210 × 297 mm", "0 0 560 400",
+        '<ellipse class="sh" cx="280" cy="372" rx="250" ry="9"/>'
+        '<path class="ln soft" d="M28 336c92-12 192-10 252 10 60-20 160-22 252-10M28 342c92-12 192-10 252 10 60-20 160-22 252-10"/>'
+        '<path class="ln paper" d="M28 64c92-14 192-12 252 10v264c-60-20-160-22-252-10z"/>'
+        '<path class="ln paper" d="M532 64c-92-14-192-12-252 10v264c60-20 160-22 252-10z"/>'
+        '<path class="fold" d="M262 70c8 2 14 3 18 4v264c-4-1-10-2-18-4z"/><path class="fold" d="M298 70c-8 2-14 3-18 4v264c4-1 10-2 18-4z"/>'
+        + _ph(52, 82, 194, 222, "210 × 297 mm", r=3)
+        + '<rect class="ac" x="310" y="90" width="46" height="5" rx="2.5"/><path class="tl b" d="M310 110h170M310 124h120"/>' + _lines(310, 146, 190, 4, 10, .55)
+        + '<g class="ph"><rect x="310" y="200" width="98" height="72" rx="3"/><path class="x" d="M313 203 405 269M405 203 313 269"/></g>'
+        '<g class="ph"><rect x="416" y="200" width="94" height="72" rx="3"/><path class="x" d="M419 203 507 269M507 203 419 269"/></g>'
+        + _lines(310, 288, 190, 2, 10, .7)))
+    # 5 · Pantalla de la oficina de ventas
+    M.append(("mk-screen", "Pantalla en la oficina de ventas", "Vídeo 1920 × 1080", "0 0 620 420",
+        '<ellipse class="sh" cx="310" cy="398" rx="150" ry="8"/>'
+        '<rect class="ln paper" x="292" y="336" width="36" height="46" rx="3"/><path class="ln paper" d="M214 392c0-8 42-12 96-12s96 4 96 12-42 8-96 8-96 0-96-8z"/>'
+        '<rect class="ln paper" x="36" y="12" width="548" height="330" rx="10"/><circle class="ink" cx="310" cy="20" r="2"/>'
+        + _ph(50, 28, 520, 292, "1920 × 1080 px", r=4) +
+        '<circle class="ac" cx="310" cy="262" r="17"/><path class="w-f" d="M304.5 253.5v17l14-8.5z"/>'
+        '<path class="ln soft" d="M76 298h468"/><path class="acl" d="M76 298h176"/><circle class="ac" cx="252" cy="298" r="4"/>'
+        '<path class="ln soft" d="M296 331h28"/>'))
+    # 6 · Lona de obra con edificio en construcción y grúa
+    lattice = "".join(f"M{466 + (i % 2) * 14} {222 - i * 16}L{466 + ((i + 1) % 2) * 14} {206 - i * 16}" for i in range(12))
+    jib = "".join(f"M{392 + i * 16} 38L{400 + i * 16} 26L{408 + i * 16} 38" for i in range(14))
+    M.append(("mk-hoarding", "Lona de obra", "1000 × 250 cm", "0 0 640 400",
+        '<g class="bg-art"><path class="ln" d="M96 210V84l150-26 74 22v130"/><path class="ln" d="M246 58v152"/>'
+        + "".join(f'<path class="ln" d="M96 {y}l150-{26 - (y - 84) * 0 :.0f} 74 22"/>' for y in ()) +
+        "".join(f'<path class="ln" d="M96 {84 + k * 32}l150-{26 - k * 0}M246 {58 + k * 32}l74 22"/>'.replace(f"l150-{26}", f"l150-26") for k in range(1, 5)) +
+        '<path class="ln" d="M130 78v132M168 72v138M206 65v145M274 66v144M298 73v137"/>'
+        f'<path class="ln" d="M466 238V30M480 238V30{lattice}"/><path class="ln" d="M384 38h236M392 26h228{jib}"/>'
+        '<rect class="ln paper" x="348" y="26" width="34" height="20" rx="2"/><path class="ln" d="M473 30V8l-40 18M473 8l140 18"/>'
+        '<path class="ln" d="M584 38v70"/><path class="ln" d="M579 108h10l-2 8c-2 6-8 4-8 0"/></g>'
+        '<path class="ln soft" d="M16 376h608"/>'
+        + "".join(f'<rect class="ln paper" x="{x}" y="150" width="7" height="226" rx="2"/><rect class="ln paper" x="{x - 12}" y="364" width="31" height="12" rx="2"/>' for x in (30, 148, 266, 384, 502, 603))
+        + _ph(36, 168, 568, 142, "1000 × 250 cm", r=3)
+        + "".join(f'<circle class="ln paper" cx="{cx}" cy="{cy}" r="3"/>' for cx in (44, 596) for cy in (176, 302))))
+    # 7 · Redes sociales: feed y story
+    M.append(("mk-social", "Redes sociales", "Post 1080 × 1350 · Story 1080 × 1920", "0 0 460 430",
+        '<ellipse class="sh" cx="230" cy="414" rx="190" ry="7"/>'
+        '<rect class="ln paper" x="28" y="18" width="196" height="392" rx="28"/><rect class="ln soft" x="37" y="27" width="178" height="374" rx="21"/>'
+        '<circle class="ln" cx="60" cy="58" r="11"/><circle class="ac" cx="60" cy="58" r="5"/><path class="tl b" d="M78 54h60"/><path class="tl" d="M78 64h38"/>'
+        '<path class="ln" d="M186 58h1M193 58h1M200 58h1"/>'
+        + _ph(37, 78, 178, 222, "1080 × 1350", "Tu post", r=2) +
+        '<path class="lk" d="M58 326c-5-5-12-1-10 5 2 5 10 10 10 10s8-5 10-10c2-6-5-10-10-5z"/>'
+        '<path class="ln" d="M86 330a10 9 0 1 1 4 7l-6 2 2-6z"/><path class="ln" d="M110 322l22 8-22 9 4-9z"/><path class="ln" d="M190 322h12v18l-6-5-6 5z"/>'
+        + _lines(50, 356, 150, 3, 10, .5) +
+        '<rect class="ln paper" x="246" y="46" width="184" height="368" rx="28"/>'
+        + _ph(256, 56, 164, 348, "1080 × 1920", "Tu story", r=20) +
+        '<path class="acl t" d="M272 74h62"/><path class="wl" d="M340 74h64"/>'
+        '<circle class="ln paper" cx="282" cy="94" r="9"/><path class="wl b" d="M298 94h40"/>'
+        '<rect class="ac" x="196" y="16" width="70" height="28" rx="14"/><path class="w-f" d="M214 26c-3-3-8-1-7 3 1 3 7 7 7 7s6-4 7-7c1-4-4-6-7-3z"/>'
+        '<text class="w-t" x="228" y="34" font-size="12">+128</text>'))
+    # 8 · Logo e identidad: lámina de marca, paleta y tarjeta
+    M.append(("mk-brand", "Logo e identidad", "Marca de la promoción", "0 0 380 440",
+        '<ellipse class="sh" cx="190" cy="420" rx="150" ry="7"/>'
+        '<rect class="sh" x="48" y="38" width="292" height="196" rx="8"/><rect class="ln paper" x="40" y="28" width="292" height="196" rx="8"/>'
+        + _ph(62, 50, 248, 152, "Logo", "Tu marca aquí", r=5) +
+        '<rect class="ac" x="40" y="250" width="56" height="56" rx="8"/><rect class="ink" x="106" y="250" width="56" height="56" rx="8"/>'
+        '<rect class="ln paper" x="172" y="250" width="56" height="56" rx="8"/><text class="aa" x="242" y="302" font-size="54">Aa</text>'
+        '<path class="tl b" d="M40 330h120"/>' + _lines(40, 346, 120, 3, 10, .6) +
+        '<g transform="rotate(-6 268 368)"><rect class="sh" x="198" y="330" width="150" height="88" rx="6"/>'
+        '<rect class="ln paper" x="192" y="322" width="150" height="88" rx="6"/><g class="ph"><rect x="206" y="336" width="34" height="34" rx="4"/></g>'
+        '<path class="tl b" d="M252 344h70"/><path class="tl" d="M252 356h50"/><path class="tl" d="M206 392h96"/><rect class="ac" x="314" y="388" width="16" height="8" rx="2"/></g>'))
     return M
 
 
