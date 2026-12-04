@@ -2293,7 +2293,7 @@ def launch_page():
   <section class="lz-mk wrap">
     <div class="sec-head rv"><div><span class="mono label">(El pack completo)</span><h2 class="display">Tu promoción, en todos los formatos</h2></div>
       <p class="sec-sub">Además de las imágenes, preparo todo lo que tu promoción necesita para salir a la venta: del folleto a la valla, de la pantalla de la oficina a tus redes.</p></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="mk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#111" stroke-width="1.4"/></pattern></defs></svg><div class="mk-grid flat rv">{mk}</div>
+    <div class="mk-grid lineal rv">{mk}</div>
   </section>
 
   <section class="lz-phases wrap">
@@ -2329,8 +2329,6 @@ def launch_page():
   if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
   var g=document.querySelector("[data-auds]"),a=g&&g.querySelector('[data-aud="'+tipo+'"]');
   if(a){{a.classList.add("on");g.insertBefore(a,g.firstChild);}}
-  var mkq=(q.get("mk")||""),mg=document.querySelector(".mk-grid");
-  if(mg&&mkq!=="linea"){{mg.classList.remove("flat");mg.classList.add(mkq==="notion"?"notion":"flat");}}
   if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
   var o=document.querySelector("[data-origen]");
   function origen(t){{if(o)o.value="lanzamiento"+(t?" · "+t:"")+(nice?" · "+nice:"");}}

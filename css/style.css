@@ -2178,3 +2178,30 @@ html[data-theme="dark"] .mk-grid.flat .ln.paper,html[data-theme="dark"] .mk-grid
 .mk-grid.notion .wl{stroke:#111;opacity:.3}
 .mk-grid.notion .lk{stroke:#111;stroke-width:1.6;vector-effect:non-scaling-stroke}
 html[data-theme="dark"] .mk-grid.notion .mk-art{background:#F4F4F1}
+
+/* mockups v7: línea mínima y vacía, como los iconos de las fases. Tinta para dibujar, naranja para destacar */
+.mk-grid.lineal .mk-art{background:transparent;box-shadow:inset 0 0 0 1px var(--hair);padding:clamp(14px,1.8vw,26px)}
+.mk-grid.lineal .mk:hover .mk-art{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 45%,transparent)}
+.mk-grid.lineal :is(.cs,.sh,.fd){display:none}
+.mk-grid.lineal .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.mk-grid.lineal .ln.soft{opacity:.4}
+.mk-grid.lineal .bg-art{opacity:.4}
+.mk-grid.lineal .ph>rect:not(.tag){fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;opacity:.45;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .ph .x,.mk-grid.lineal .ph .tag{display:none}
+.mk-grid.lineal .ic :is(rect,path){fill:none;stroke:var(--blue);stroke-width:1.4;opacity:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.mk-grid.lineal .ic .sun{fill:none;stroke:var(--blue);stroke-width:1.4;opacity:1;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .ph text{fill:var(--ink);font-weight:400}
+.mk-grid.lineal .ph text.m{fill:var(--blue)}
+.mk-grid.lineal :is(.tl,.tl.b){stroke:var(--ink);stroke-width:1.4;opacity:.32;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .tl.b{opacity:.6}
+.mk-grid.lineal :is(.ac,.ink,.lk){fill:none;stroke:var(--blue);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .ink{stroke:var(--ink)}
+.mk-grid.lineal .w-f{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .acl{stroke:var(--blue);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .wl{stroke:var(--ink);stroke-width:1.4;opacity:.3;vector-effect:non-scaling-stroke}
+.mk-grid.lineal .aa{fill:var(--ink);font-weight:200}
+.mk-grid.lineal :is(.ln.paper,.ln.body,.ln.bezel,.ln.post,.ln.back){fill:var(--bg)}
+.mk-grid.lineal .ln.soft.back{opacity:1;stroke:color-mix(in srgb,var(--ink) 40%,var(--bg))}
+.mk-grid.lineal .ph>rect:not(.tag){fill:var(--bg)}
+.mk-grid.lineal .ph>rect:not(.tag){opacity:1;stroke:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+.mk-grid.lineal .mk-hoarding .ph>rect:not(.tag){stroke:var(--ink);stroke-dasharray:none;stroke-width:1.4}
