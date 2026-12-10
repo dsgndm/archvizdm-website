@@ -99,7 +99,7 @@ PUBLIC_EMAIL = "info@archvizdm.com"
 mail_link = lambda cls="": (f'<a class="{cls}" href="#" data-mail="{b64(PUBLIC_EMAIL)}">{t("Email")}</a>' if PUBLIC_EMAIL else "")
 # Public address of the site, no trailing slash (e.g. "https://archvizdm.com"). Needed for canonical URLs,
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
-SITE_URL = "https://archvizdm.com"
+SITE_URL = "https://www.archvizdm.com"
 # Quote form: paste a Formspree (or similar) endpoint to send briefs by POST. Empty = opens the visitor's email app.
 # Web3Forms (recommended): get a free access key at https://web3forms.com with your email and paste it here.
 WEB3FORMS_KEY = "c2ffeb78-8d2c-48a5-9878-2d17cc78a758"
