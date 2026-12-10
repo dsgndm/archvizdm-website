@@ -95,7 +95,7 @@ EMAIL = "dsgndm@proton.me"
 PHONE = "637795740"
 # Public email shown on the contact page and in the footer (e.g. "info@archvizdm.com", forwarded to EMAIL).
 # Leave empty until the address receives mail.
-PUBLIC_EMAIL = ""
+PUBLIC_EMAIL = "info@archvizdm.com"
 mail_link = lambda cls="": (f'<a class="{cls}" href="#" data-mail="{b64(PUBLIC_EMAIL)}">{t("Email")}</a>' if PUBLIC_EMAIL else "")
 # Public address of the site, no trailing slash (e.g. "https://archvizdm.com"). Needed for canonical URLs,
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
