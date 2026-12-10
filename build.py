@@ -11,6 +11,7 @@ SITE_EN = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
 SITE_ES = json.loads((ROOT / "data" / "site.es.json").read_text(encoding="utf-8"))
 PROJ_ES = json.loads((ROOT / "data" / "projects.es.json").read_text(encoding="utf-8"))
 UI_ES = json.loads((ROOT / "data" / "ui.es.json").read_text(encoding="utf-8"))
+ALTS = json.loads((ROOT / "data" / "alts.json").read_text(encoding="utf-8"))  # gallery alt text: {folder: {file: [es, en]}}
 SITE, SVCS = SITE_EN, SITE_EN["services"]
 LANG = "en"
 MISSING = set()
@@ -92,6 +93,10 @@ SITE_NAME = "archviz·dm"
 MAIN_SITE = "https://www.dsgndm.com"
 EMAIL = "dsgndm@proton.me"
 PHONE = "637795740"
+# Public email shown on the contact page and in the footer (e.g. "info@archvizdm.com", forwarded to EMAIL).
+# Leave empty until the address receives mail.
+PUBLIC_EMAIL = ""
+mail_link = lambda cls="": (f'<a class="{cls}" href="#" data-mail="{b64(PUBLIC_EMAIL)}">{t("Email")}</a>' if PUBLIC_EMAIL else "")
 # Public address of the site, no trailing slash (e.g. "https://archvizdm.com"). Needed for canonical URLs,
 # social previews, structured data and sitemap.xml. Leave empty until the domain is known.
 SITE_URL = "https://archvizdm.com"
@@ -313,6 +318,7 @@ def footer(base=""):
         <a class="ft-logo" href="{base}index.html" aria-label="{SITE_NAME}">{logo(base)}</a>
         <p>{t("Architectural visualization and 3D renders")}</p>
         <a class="ft-pdf" href="{base}{pg('download-portfolio.html')}">{t("Portfolio PDF")} ↓</a>
+        {mail_link("ft-pdf")}
       </div>
       {col(t("Explore"), explore)}
       {col(t("Who it’s for"), who)}
@@ -742,6 +748,7 @@ def contact_full(base=""):
     <h2 class="display rv">{t("Have a project in <em>mind?</em>")}</h2>
     <div class="contact-grid rv">
       <p class="contact-lead">{t("Send plans, a location and a deadline. You will receive a closed proposal with a week-by-week schedule.")}</p>
+      {f'<p class="contact-mail">{t("Prefer email? Write to")} {mail_link("ulink")}</p>' if PUBLIC_EMAIL else ""}
     </div>
     {quote_form()}
   </div>
@@ -1002,6 +1009,14 @@ def projects_page():
 
 
 # ---------------------------------------------------------------- project page
+def gallery_alt(p, name, title, k):
+    """Descriptive alt for a gallery image (data/alts.json), plus project and place for image search."""
+    pair = ALTS.get(p["folder"], {}).get(name)
+    if pair:
+        return f"{pair[0] if LANG == 'es' else pair[1]} — {p['title']}, {p['location']}"
+    return f"{p['title']}, {p['location']} — {t(title).lower()} {k}"
+
+
 def gallery_group(p, group, title, base, start_no):
     kinds = p[group]
     if not kinds:
@@ -1013,7 +1028,7 @@ def gallery_group(p, group, title, base, start_no):
         name = f"{group}-{k:02d}.jpg"
         items.append(
             f'      <figure class="gi s{kd["span"]} rv"><button class="zoom" type="button" data-full="{img(p, name, base)}" aria-label="{t("Open image")} {no}">'
-            f'<img src="{img(p, name, base)}"{rs(p, name, f"(max-width:700px) 100vw, {round(kd["span"] / 12 * 100)}vw", base)} alt="{e(p["title"])} — {t(title).lower()} {k}" width="{kd["w"]}" height="{kd["h"]}" loading="lazy" style="aspect-ratio:{kd["w"]}/{kd["h"]}"></button></figure>')
+            f'<img src="{img(p, name, base)}"{rs(p, name, f"(max-width:700px) 100vw, {round(kd["span"] / 12 * 100)}vw", base)} alt="{e(gallery_alt(p, name, title, k))}" width="{kd["w"]}" height="{kd["h"]}" loading="lazy" style="aspect-ratio:{kd["w"]}/{kd["h"]}"></button></figure>')
         no += 1
     if total % 12:
         print(f"  ! {p['slug']} {group}: row spans add up to {total} (not a multiple of 12)")

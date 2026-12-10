@@ -242,6 +242,7 @@ details p{padding:0 40px 28px 56px;max-width:60ch}
 .contact h2 em{font-style:normal;color:var(--blue)}
 .contact-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:36px;align-items:end}
 .contact-lead{grid-column:1/6;max-width:38ch}
+.contact-mail{grid-column:1/6;margin:0;font-size:15px}
 .contact-lead .btn{margin-top:28px}
 .contact-list{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap)}
 .cblock{display:flex;flex-direction:column;gap:8px}
@@ -249,7 +250,7 @@ details p{padding:0 40px 28px 56px;max-width:60ch}
 .reveal,.cblock .l{font-family:var(--display);font-stretch:106%;font-weight:300;font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em;color:var(--ink);text-align:left;width:max-content;max-width:100%}
 .reveal{background:linear-gradient(var(--blue),var(--blue)) 0 100%/100% 1px no-repeat;padding-bottom:3px}
 .reveal:hover{color:var(--blue)}
-@media (max-width:900px){.contact-lead,.contact-list{grid-column:1/-1}}
+@media (max-width:900px){.contact-lead,.contact-mail,.contact-list{grid-column:1/-1}}
 @media (max-width:480px){.contact-list{grid-template-columns:1fr}}
 
 /* Footer */

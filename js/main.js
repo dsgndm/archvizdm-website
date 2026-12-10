@@ -159,6 +159,13 @@ var DM_ES = document.documentElement.lang === "es";
     });
   }
 
+  /* Public email, assembled in the browser so it is not in the HTML for spam bots */
+  document.querySelectorAll("a[data-mail]").forEach(function (a) {
+    var v = atob(a.dataset.mail);
+    a.href = "mailto:" + v;
+    a.textContent = v;
+  });
+
   /* Click-to-reveal contact */
   document.querySelectorAll("[data-reveal]").forEach(function (b) {
     b.addEventListener("click", function () {
