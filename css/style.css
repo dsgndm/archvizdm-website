@@ -2227,3 +2227,10 @@ html{scroll-padding-top:84px}
 .lz-foot-in .ft-logo{margin-right:auto}
 .lz-foot-in .ft-logo img{height:26px;width:auto}
 .lz-top{opacity:.7}
+
+/* Home hero con vídeo: mismo barrido entre clips, sin zoom (el clip ya tiene movimiento) */
+.hs video.stk-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+@media (min-width:901px),(orientation:landscape){
+  .hs video.stk-img.on{animation:fcWipe 1.25s var(--wipe) both}
+  .hs video.stk-img.intro.on{animation:stkFade 1.6s var(--ease) both}
+}

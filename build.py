@@ -608,6 +608,7 @@ def pricing_hook():
 
 
 HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acacio"]
+HOME_CLIPS = [("villas-de-quintana", 1), ("penaherbosa-27", 2), ("villas-de-quintana", 3), ("penaherbosa-27", 4)]  # home hero: short clips (assets/lanzamiento/hero-N-960|1600.mp4 + hero-N.jpg); empty = still images of HOME_STACK
 HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
@@ -638,9 +639,21 @@ def more_work(skip):
 
 def hero_slider():
     """Home: one full-screen hero that cycles through the featured projects, one image each (js/main.js, .hs)."""
+    clips = [(next(x for x in DATA if x["folder"] == f), n) for f, n in HOME_CLIPS
+             if any(x["folder"] == f for x in DATA) and (ROOT / "assets" / "lanzamiento" / f"hero-{n}.jpg").exists()]
+    if clips:
+        B = ab("")
+        stack = [p for p, _ in clips]
+        ims = "".join(f'<video class="stk-img hs-v{" on intro" if k == 0 else ""}" muted playsinline preload="{"auto" if k == 0 else "none"}" '
+                      f'poster="{B}assets/lanzamiento/hero-{n}.jpg" data-src="{B}assets/lanzamiento/hero-{n}" aria-label="{e(p["title"])}"></video>' for k, (p, n) in enumerate(clips))
+        return hero_markup(stack, ims, skip=list(dict.fromkeys(p["folder"] for p in stack)))
     stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
     hi = lambda p: HOME_HERO_IMG.get(p["folder"], "hero.jpg")
     ims = "".join(f'<img class="stk-img{" on intro" if k == 0 else ""}" src="{img(p, hi(p))}"{rs(p, hi(p), "(max-width:900px) and (orientation:portrait) 170vh, 100vw")} alt="{e(p["title"])}" width="2400" height="1350"{" fetchpriority=\"high\"" if k == 0 else " loading=\"lazy\""} decoding="async">' for k, p in enumerate(stack))
+    return hero_markup(stack, ims, skip=[p["folder"] for p in stack])
+
+
+def hero_markup(stack, ims, skip):
     segs = "".join(f'<button type="button" class="hs-s{" on" if k == 0 else ""}" data-i="{k}" aria-label="{e(p["title"])}"><i></i></button>' for k, p in enumerate(stack))
     titles = "".join(f'<a class="hs-t{" on" if k == 0 else ""}" href="{href(p)}"{"" if k == 0 else " tabindex=\"-1\" aria-hidden=\"true\""}><span class="stk-t">{e(p["title"])}</span><span class="stk-go">{t("View project")} <span aria-hidden="true">→</span></span></a>' for k, p in enumerate(stack))
     return f"""<section class="hs on-img" id="top">
@@ -651,7 +664,7 @@ def hero_slider():
     <div class="hs-row"><div class="hs-titles">{titles}</div></div>
   </div>
 </section>
-{more_work([p["folder"] for p in stack])}"""
+{more_work(skip)}"""
 
 
 def work_stack(n_max=4):

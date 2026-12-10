@@ -1014,6 +1014,16 @@ var DM_ES = document.documentElement.lang === "es";
   hs.style.setProperty("--hs-dur", DUR / 1000 + "s");
   var zoomMQ = matchMedia("(min-width:901px),(orientation:landscape)");
   var t0 = [Date.now()];
+  /* video clips (HOME_CLIPS in build.py): small file on phones, larger on desktop; play the current one, pause the rest */
+  var vw = matchMedia("(max-width:900px)").matches ? "960" : "1600";
+  function isV(x) { return x && x.tagName === "VIDEO"; }
+  function vload(x) { if (isV(x) && !x.getAttribute("src")) { x.src = x.getAttribute("data-src") + "-" + vw + ".mp4"; x.preload = "auto"; } }
+  function vplay(i) {
+    var x = ims[i]; if (!isV(x)) return; vload(x); vload(ims[(i + 1) % n]);
+    if (reduce) return;
+    try { x.currentTime = 0; var pr = x.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {}
+    ims.forEach(function (y, j) { if (j !== i && isV(y)) setTimeout(function () { if (!y.classList.contains("on")) y.pause(); }, 1400); });
+  }
   function paint(restart) {
     ts.forEach(function (t, i) { var on = i === k; t.classList.toggle("on", on); if (on) { t.removeAttribute("tabindex"); t.removeAttribute("aria-hidden"); } else { t.setAttribute("tabindex", "-1"); t.setAttribute("aria-hidden", "true"); } });
     ss.forEach(function (s, i) {
@@ -1026,11 +1036,11 @@ var DM_ES = document.documentElement.lang === "es";
     if (i === k) return;
     ims.forEach(function (x) { x.classList.remove("was", "intro"); x.style.animation = ""; });
     /* the outgoing image keeps zooming while the next one wipes in: same animation, resumed where it was */
-    if (zoomMQ.matches && !reduce) ims[k].style.animation = "hsZoom 7.5s linear both";   /* same name: the running zoom carries on */
+    if (zoomMQ.matches && !reduce && !isV(ims[k])) ims[k].style.animation = "hsZoom 7.5s linear both";   /* same name: the running zoom carries on */
     ims[k].classList.remove("on"); ims[k].classList.add("was");
     k = (i + n) % n; ims[k].loading = "eager"; ims[k].classList.add("on"); t0[k] = Date.now();
     if (ims[(k + 1) % n]) ims[(k + 1) % n].loading = "eager";
-    left = DUR; paint(true); schedule();
+    left = DUR; paint(true); vplay(k); schedule();
   }
   function schedule() {
     clearTimeout(tm); tm = null;
@@ -1046,7 +1056,8 @@ var DM_ES = document.documentElement.lang === "es";
     var t = hs.nextElementSibling; while (t && !t.offsetHeight) t = t.nextElementSibling;
     window.scrollTo({ top: (t ? t.getBoundingClientRect().top + window.scrollY : window.innerHeight) - 60, behavior: reduce ? "auto" : "smooth" });
   });
-  paint(true); schedule();
+  paint(true); vplay(0); schedule();
+  document.addEventListener("visibilitychange", function () { if (!isV(ims[k])) return; if (document.hidden) ims[k].pause(); else if (!reduce) { var pr = ims[k].play(); if (pr && pr.catch) pr.catch(function () {}); } });
   /* fit the long titles on one line */
   function fit() { var room = hs.querySelector(".hs-titles").clientWidth; ts.forEach(function (t) { var el = t.querySelector(".stk-t"); el.style.fontSize = ""; if (el.scrollWidth > room) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * room / el.scrollWidth * .98 + "px"; }); }
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
