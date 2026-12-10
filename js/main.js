@@ -1008,14 +1008,16 @@ var DM_ES = document.documentElement.lang === "es";
 (function () {
   "use strict";
   var hs = document.querySelector(".hs"); if (!hs) return;
-  var ims = [].slice.call(hs.querySelectorAll(".stk-img")), ts = [].slice.call(hs.querySelectorAll(".hs-t")), ss = [].slice.call(hs.querySelectorAll(".hs-s"));
+  /* with clips there are two sets: videos for wide screens, stills for phones held upright (CSS hides the other) */
+  var still = hs.querySelector(".hs-still") && matchMedia("(max-width:900px) and (orientation:portrait)").matches;
+  var ims = [].slice.call(hs.querySelectorAll(hs.querySelector(".hs-still") ? (still ? ".hs-still" : ".hs-v") : ".stk-img")), ts = [].slice.call(hs.querySelectorAll(".hs-t")), ss = [].slice.call(hs.querySelectorAll(".hs-s"));
   var n = ims.length, k = 0, DUR = 5000, tm = null, left = DUR, started = 0, inView = true, hover = false;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   hs.style.setProperty("--hs-dur", DUR / 1000 + "s");
   var zoomMQ = matchMedia("(min-width:901px),(orientation:landscape)");
   var t0 = [Date.now()];
   /* video clips (HOME_CLIPS in build.py): small file on phones, larger on desktop; play the current one, pause the rest */
-  var vw = matchMedia("(max-width:900px)").matches ? "960" : "1600";
+  var vw = "1600";
   function isV(x) { return x && x.tagName === "VIDEO"; }
   function vload(x) { if (isV(x) && !x.getAttribute("src")) { x.src = x.getAttribute("data-src") + "-" + vw + ".mp4"; x.preload = "auto"; } }
   function vplay(i) {

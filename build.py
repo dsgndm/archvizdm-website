@@ -608,7 +608,7 @@ def pricing_hook():
 
 
 HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acacio"]
-HOME_CLIPS = [("acacio", 1), ("penaherbosa-27", 2), ("villas-de-quintana", 3), ("penaherbosa-27", 4)]  # home hero: short clips (assets/lanzamiento/hero-N-960|1600.mp4 + hero-N.jpg); empty = still images of HOME_STACK
+HOME_CLIPS = [("acacio", 1, "exterior-07.jpg"), ("penaherbosa-27", 2, "interior-12.jpg"), ("villas-de-quintana", 3, "hero.jpg"), ("penaherbosa-27", 4, "interior-07.jpg")]  # home hero: (project, clip assets/lanzamiento/hero-N-960|1600.mp4, still for phones held upright); empty = still images of HOME_STACK
 HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
@@ -639,13 +639,17 @@ def more_work(skip):
 
 def hero_slider():
     """Home: one full-screen hero that cycles through the featured projects, one image each (js/main.js, .hs)."""
-    clips = [(next(x for x in DATA if x["folder"] == f), n) for f, n in HOME_CLIPS
+    clips = [(next(x for x in DATA if x["folder"] == f), n, st) for f, n, st in HOME_CLIPS
              if any(x["folder"] == f for x in DATA) and (ROOT / "assets" / "lanzamiento" / f"hero-{n}.jpg").exists()]
     if clips:
+        # two sets: video for wide screens, still image (with the slow pan) for phones held upright; js/main.js uses the visible one
         B = ab("")
-        stack = [p for p, _ in clips]
-        ims = "".join(f'<video class="stk-img hs-v{" on intro" if k == 0 else ""}" muted playsinline preload="{"auto" if k == 0 else "none"}" '
-                      f'poster="{B}assets/lanzamiento/hero-{n}.jpg" data-src="{B}assets/lanzamiento/hero-{n}" aria-label="{e(p["title"])}"></video>' for k, (p, n) in enumerate(clips))
+        stack = [p for p, _, _ in clips]
+        on = lambda k: " on intro" if k == 0 else ""
+        stills = "".join(f'<img class="stk-img hs-still{on(k)}" src="{img(p, st)}"{rs(p, st, "170vh")} alt="{e(p["title"])}" loading="lazy" decoding="async">' for k, (p, n, st) in enumerate(clips))  # lazy: hidden on wide screens, so not downloaded there
+        vids = "".join(f'<video class="stk-img hs-v{on(k)}" muted playsinline preload="none" data-src="{B}assets/lanzamiento/hero-{n}" '
+                       f'style="background-image:url({B}assets/lanzamiento/hero-{n}.jpg)" aria-label="{e(p["title"])}"></video>' for k, (p, n, st) in enumerate(clips))
+        ims = stills + vids
         return hero_markup(stack, ims, skip=list(dict.fromkeys(p["folder"] for p in stack)))
     stack = [next(x for x in DATA if x["folder"] == f) for f in HOME_STACK if any(x["folder"] == f for x in DATA)]
     hi = lambda p: HOME_HERO_IMG.get(p["folder"], "hero.jpg")

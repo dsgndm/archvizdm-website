@@ -2234,3 +2234,10 @@ html{scroll-padding-top:84px}
   .hs video.stk-img.on{animation:fcWipe 1.25s var(--wipe) both}
   .hs video.stk-img.intro.on{animation:stkFade 1.6s var(--ease) both}
 }
+/* Home hero: vídeo en pantallas anchas; en móvil en vertical, imágenes fijas con paneo. La imagen de espera va detrás del vídeo con el mismo encuadre (sin salto al arrancar). */
+.hs video.stk-img{background-size:cover;background-position:center;background-repeat:no-repeat}
+.hs .hs-still{display:none}
+@media (max-width:900px) and (orientation:portrait){
+  .hs .hs-v{display:none}
+  .hs .hs-still{display:block}
+}
