@@ -608,7 +608,7 @@ def pricing_hook():
 
 
 HOME_STACK = ["villas-de-quintana", "penaherbosa-27", "abra-de-la-marina", "acacio"]
-HOME_CLIPS = [("villas-de-quintana", 1), ("penaherbosa-27", 2), ("villas-de-quintana", 3), ("penaherbosa-27", 4)]  # home hero: short clips (assets/lanzamiento/hero-N-960|1600.mp4 + hero-N.jpg); empty = still images of HOME_STACK
+HOME_CLIPS = [("acacio", 1), ("penaherbosa-27", 2), ("villas-de-quintana", 3), ("penaherbosa-27", 4)]  # home hero: short clips (assets/lanzamiento/hero-N-960|1600.mp4 + hero-N.jpg); empty = still images of HOME_STACK
 HOME_HERO_IMG = {"acacio": "exterior-07.jpg"}  # image used in the home hero when it is not the project's hero.jpg  # projects on the home, in this order
 
 
