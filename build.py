@@ -2115,7 +2115,7 @@ def service_page(sv):
 
 # ----- Página oculta para prospección: /lanzamiento -----
 # Solo en español. No se enlaza desde la web, no está en el sitemap y lleva noindex.
-# Se personaliza con el enlace: lanzamiento?para=quorum-promociones&tipo=promotora|arquitecto|reforma
+# Se adapta al público con el enlace: lanzamiento?tipo=promotora|arquitecto|reforma (sin nombres de cliente)
 LAUNCH_AUD = [
     ("promotora", "Promotoras e inmobiliarias", "Tu próxima promoción, lista para vender desde el primer día.",
      "Imágenes, vídeo, marca, catálogo y web con un solo proveedor, a tiempo para abrir la venta sobre plano.",
@@ -2154,23 +2154,7 @@ LAUNCH_PHASES = [
     ("Material de venta", "Todo listo para abrir la oficina de ventas.", ["Logo y marca", "Catálogo y folletos", "Valla y lona de obra", "Landing"],
      '<path d="M8 10h22l10 10v22H8z"/><path d="M30 10v10h10M14 28h20M14 34h14"/>'),
 ]
-LAUNCH_HERO_PL = {
-    "": ("Vended antes de construir", "Imágenes, vídeo y material de venta para vuestro próximo proyecto."),
-    "promotora": ("Vended antes de construir", "Imágenes, vídeo y material de venta para lanzar vuestra próxima promoción."),
-    "arquitecto": ("Vuestro proyecto, antes de existir", "Interiores y exteriores fieles a vuestros planos, para presentar y convencer."),
-    "reforma": ("Su casa, antes de la obra", "Interiores fotorrealistas para cerrar presupuestos con vuestros clientes."),
-}
-LAUNCH_CLIENT = {
-    "": ("Cuando arranque vuestro próximo proyecto, puedo teneros las imágenes y el material de venta listos antes de que empiece la obra.",
-         ["Infografías exteriores e interiores", "Vídeo y material de venta", "Un solo interlocutor, por fases"]),
-    "promotora": ("Cuando arranquéis vuestra próxima promoción, puedo teneros las imágenes y todo el material listos antes de abrir la venta.",
-                  ["Infografías y vídeo para vender sobre plano", "Marca, catálogo, valla y landing de la promoción", "Un solo interlocutor y entregas por fases"]),
-    "arquitecto": ("Cuando presentéis vuestro próximo proyecto, puedo ayudaros a que se entienda y convenza desde la primera imagen.",
-                   ["Imágenes para concurso, licencia o cliente", "Fieles a vuestros planos, materiales y criterio", "Material de venta si el promotor lo necesita"]),
-    "reforma": ("Cuando preparéis vuestro próximo presupuesto, vuestro cliente podrá ver su casa reformada antes de decidir.",
-                ["Interiores fotorrealistas de la reforma", "Alternativas de acabados para elegir", "Imágenes para vuestra web y vuestras redes"]),
-}
-LAUNCH_NAV = [("para-ti", "Para vosotros"), ("trabajos", "Trabajos"), ("para-quien", "Para quién"), ("formatos", "Formatos"), ("proceso", "Proceso")]
+LAUNCH_NAV = [("trabajos", "Trabajos"), ("para-quien", "Para quién"), ("formatos", "Formatos"), ("proceso", "Proceso")]
 LAUNCH_CLIPS = 4  # assets/lanzamiento/hero-N-{1600,960}.mp4 + hero-N.jpg
 
 
@@ -2270,7 +2254,7 @@ def launch_mockups():
 def launch_header():
     """Cabecera propia: logo a la web, secciones de esta página y botón de contacto (sin el menú general)."""
     h = header("", home="index.html")
-    links = "".join(f'<a href="#{k}" data-nav="{k}"{" hidden" if k == "para-ti" else ""}>{e(x)}</a>' for k, x in LAUNCH_NAV)
+    links = "".join(f'<a href="#{k}" data-nav="{k}">{e(x)}</a>' for k, x in LAUNCH_NAV)
     h = re.sub(r'<nav class="nav-desktop"[^>]*>.*?</nav>', f'<nav class="nav-desktop lz-nav" aria-label="Secciones">{links}</nav>', h, count=1, flags=re.S)
     h = re.sub(r'(<div class="mobile-menu"[^>]*>).*?(<div class="mm-prefs">)', lambda m: m.group(1) + links + m.group(2), h, count=1, flags=re.S)
     h = re.sub(r'(<a class="btn head-cta" href=")[^"]*(")', r'\1#contact\2', h, count=1)
@@ -2326,9 +2310,7 @@ def launch_page():
     </li>""" for n, (a, b, xs, ico) in enumerate(LAUNCH_PHASES))
     clips = "".join(f'<video class="lzh-v{" on" if i == 1 else ""}" muted playsinline preload="{"auto" if i == 1 else "none"}" poster="assets/lanzamiento/hero-{i}.jpg" data-src="assets/lanzamiento/hero-{i}"></video>' for i in range(1, LAUNCH_CLIPS + 1))
     segs = "".join(f'<i class="lzh-s{" run" if i == 1 else ""}"></i>' for i in range(1, LAUNCH_CLIPS + 1))
-    ct_pl = ("No hace falta que tengáis un proyecto ahora. Cuando arranque el siguiente, escribidme y os preparo una propuesta cerrada con calendario. "
-             f'Mientras tanto, podéis <a class="ulink" href="{pg("download-portfolio.html")}">descargar el portfolio en PDF</a>.')
-    copy_js = json.dumps({"hero": LAUNCH_HERO, "heroPl": LAUNCH_HERO_PL, "client": LAUNCH_CLIENT, "ct": ["Guardad este contacto", ct_pl]}, ensure_ascii=False)
+    copy_js = json.dumps({"hero": LAUNCH_HERO}, ensure_ascii=False)
     why = [("Un solo interlocutor", "Imágenes, diseño gráfico y web los hago yo. Nada se pierde entre proveedores."),
            ("Una imagen coherente", "El render, el catálogo, la valla y la web hablan el mismo idioma visual."),
            ("Plazos por fases", "Sabes desde el principio qué llega y cuándo."),
@@ -2345,7 +2327,6 @@ def launch_page():
     <div class="lzh-media" data-clips>{clips}</div>
     <span class="hx-shade" aria-hidden="true"></span>
     <div class="lzh-cap">
-      <span class="mono lzh-para" data-para hidden></span>
       <h1 class="lzh-h" data-h>{e(h0)}</h1>
       <p class="lzh-p" data-p>{e(p0)}</p>
       <div class="lzh-row">
@@ -2353,18 +2334,6 @@ def launch_page():
         <a class="lzh-more mono" href="#trabajos">Ver trabajos <span aria-hidden="true">↓</span></a>
         <span class="lzh-segs" aria-hidden="true">{segs}</span>
       </div>
-    </div>
-  </section>
-
-  <section id="para-ti" class="lz-client wrap" data-client hidden>
-    <div class="cl-grid rv">
-      <div class="cl-main">
-        <span class="mono label">(Para vosotros)</span>
-        <h2 class="display" data-cl-h>Hola</h2>
-        <p class="cl-p" data-cl-p></p>
-        <a class="btn" href="#contact" data-cl-cta>Contadme vuestro próximo proyecto <span class="ar" aria-hidden="true">→</span></a>
-      </div>
-      <ol class="cl-list" data-cl-list></ol>
     </div>
   </section>
 
@@ -2411,34 +2380,19 @@ def launch_page():
 </main>
 <script>(function(){{
   var C={copy_js};
-  var q=new URLSearchParams(location.search);
-  var raw=(q.get("para")||"").trim().slice(0,60), tipo=(q.get("tipo")||"").toLowerCase();
-  var nice=raw.replace(/[-_]+/g," ").replace(/\\s+/g," ").replace(/(^|\\s)\\S/g,function(m){{return m.toUpperCase()}});
-  if(nice){{var l=document.querySelector("[data-para]");l.textContent="Para "+nice;l.hidden=false;document.title=nice+" · archviz·dm";}}
-  if(nice){{
-    var cl=document.querySelector("[data-client]"),cc=C.client[tipo]||C.client[""];
-    cl.hidden=false;document.querySelector('[data-nav="para-ti"]').hidden=false;
-    [].forEach.call(document.querySelectorAll('.mobile-menu [data-nav="para-ti"]'),function(a){{a.hidden=false;}});
-    document.querySelector("[data-cl-h]").textContent="Hola, "+nice;
-    document.querySelector("[data-cl-p]").textContent=cc[0];
-    var ol=document.querySelector("[data-cl-list]");
-    cc[1].forEach(function(x,i){{var li=document.createElement("li");var n=document.createElement("span");n.className="mono cl-n";n.textContent="0"+(i+1);li.appendChild(n);li.appendChild(document.createTextNode(x));ol.appendChild(li);}});
-    document.querySelector("[data-cl-cta]").addEventListener("click",function(){{var m=document.querySelector('.quote textarea[name="message"]');if(m&&!m.value)m.value="Hola, te escribo de "+nice+". Nuestro próximo proyecto es ";}});
-  }}
+  var q=new URLSearchParams(location.search), tipo=(q.get("tipo")||"").toLowerCase();
   [].forEach.call(document.querySelectorAll(".mobile-menu a[href^='#']"),function(a){{a.addEventListener("click",function(){{var mm=document.querySelector(".mobile-menu.open"),mb=document.querySelector(".menu-btn");if(mm&&mb)mb.click();}});}});
   if("IntersectionObserver" in window){{
     var navs=[].slice.call(document.querySelectorAll(".lz-nav a"));
     var spy=new IntersectionObserver(function(es){{es.forEach(function(en){{if(en.isIntersecting)navs.forEach(function(a){{a.classList.toggle("on",a.getAttribute("data-nav")===en.target.id);}});}});}},{{rootMargin:"-45% 0px -50% 0px"}});
-    ["para-ti","trabajos","para-quien","formatos","proceso","contact"].forEach(function(id){{var el=document.getElementById(id);if(el)spy.observe(el);}});
+    ["trabajos","para-quien","formatos","proceso","contact"].forEach(function(id){{var el=document.getElementById(id);if(el)spy.observe(el);}});
   }}
-  var H=nice?C.heroPl:C.hero,hk=H[tipo]?tipo:"";
-  if(nice||C.hero[tipo]){{document.querySelector("[data-h]").textContent=H[hk][0];document.querySelector("[data-p]").textContent=H[hk][1];}}
-  if(nice){{document.querySelector("[data-ct-h]").textContent=C.ct[0];document.querySelector("[data-ct-p]").innerHTML=C.ct[1];}}
+  if(C.hero[tipo]){{document.querySelector("[data-h]").textContent=C.hero[tipo][0];document.querySelector("[data-p]").textContent=C.hero[tipo][1];}}
   var g=document.querySelector("[data-auds]"),a=g&&g.querySelector('[data-aud="'+tipo+'"]');
   if(a){{a.classList.add("on");g.insertBefore(a,g.firstChild);}}
   if(tipo==="arquitecto"||tipo==="reforma"){{var s=document.querySelector("[data-series]");s.insertBefore(s.querySelector('[data-ser="interiores"]'),s.firstChild);}}
   var o=document.querySelector("[data-origen]");
-  function origen(t){{if(o)o.value="lanzamiento"+(t?" · "+t:"")+(nice?" · "+nice:"");}}
+  function origen(t){{if(o)o.value="lanzamiento"+(t?" · "+t:"");}}
   origen(tipo);
   [].forEach.call(document.querySelectorAll("[data-aud-cta]"),function(b){{b.addEventListener("click",function(){{origen(b.getAttribute("data-aud-cta"));}});}});
 
